@@ -1,14 +1,14 @@
 {
-  "package": "cr-review-lj",
-  "generated_at": "2026-12-09T08:06:01Z",
+  "package": "3gpp-cr-review",
+  "generated_at": "2026-12-26T04:14:35Z",
   "bundled_handbook": "R2 Handbook 05/2026",
   "file_count": 27,
   "scope": "Hashes prove this copy is byte-identical to what was tested. They do not prove the bundled handbook is the latest version.",
   "files": [
     {
       "path": "agents/openai.yaml",
-      "bytes": 485,
-      "sha256": "b68e20b25aa4c099b79bdbd205891c563de60461207b052473c01c80f91a0925"
+      "bytes": 488,
+      "sha256": "bff5c507122682c8296dcf82be96f8c1ac10d6396fd0981ce08857e97ab5e04b"
     },
     {
       "path": "assets/content-example.json",
@@ -77,8 +77,8 @@
     },
     {
       "path": "references/style.md",
-      "bytes": 4867,
-      "sha256": "0736ff4b536037f2d43d1bcf1dba180153486facf032cb57e1fea3b7b0a65fab"
+      "bytes": 5160,
+      "sha256": "8893bcf227e7b67d99958c0cf7da62c761467a6f6d9fc00d61cb3b1e794404eb"
     },
     {
       "path": "requirements.txt",
@@ -87,8 +87,8 @@
     },
     {
       "path": "scripts/cr_review.py",
-      "bytes": 57962,
-      "sha256": "ec404cf25cf2e2bc4c7174ca00d9343fe0db76973fd0988d788c1f0e3e4f6497"
+      "bytes": 58128,
+      "sha256": "9e10e54ba5d178daad8b852607afc5749e16068bbbe70e3a73f200bf90f66e00"
     },
     {
       "path": "scripts/legacy_report.py",
@@ -102,8 +102,8 @@
     },
     {
       "path": "scripts/render_plain.py",
-      "bytes": 26255,
-      "sha256": "328d9f550194e7453cff8f094ca15e95dae39c1f2d9c0c9cf0ddad4543d8a038"
+      "bytes": 37726,
+      "sha256": "ed1e369a58d83a25ced1100b20b6e550d6e6f5acaa56870b3719248e6cdbbff4"
     },
     {
       "path": "scripts/selfcheck.py",
@@ -112,8 +112,8 @@
     },
     {
       "path": "scripts/test_cr_review.py",
-      "bytes": 9896,
-      "sha256": "0f55359ff1274355c35ce94f21a77ba78851f243d2495eb2429eb8870976f777"
+      "bytes": 9901,
+      "sha256": "99c6ba1320d3d93c24a372ec850503c3674189779b43065e800dfe8d8bbaabf1"
     },
     {
       "path": "scripts/test_make_manifest.py",
@@ -122,8 +122,8 @@
     },
     {
       "path": "scripts/test_render_plain.py",
-      "bytes": 15824,
-      "sha256": "94b91eadd253d11a5e99aeab16a6c4924bba0864a2a34e48f08fd6457bb00f72"
+      "bytes": 16027,
+      "sha256": "06d29adfb1f5d9c4316255d47353ce0332b1d3ee24887f89f50631bf55d0120f"
     },
     {
       "path": "selfcheck.cmd",
@@ -137,8 +137,8 @@
     },
     {
       "path": "SKILL.md",
-      "bytes": 2831,
-      "sha256": "e63b666cd9067ab008cd9b13865c7f3f96da1845a31978551b286d78625e9432"
+      "bytes": 2387,
+      "sha256": "e1038d61a400230f6e1f5abcd4f5719f491108fd671254a726f27436cd64e19a"
     }
   ]
 }
