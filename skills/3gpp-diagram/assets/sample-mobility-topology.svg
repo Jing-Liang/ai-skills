@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="780" viewBox="0 0 1400 780">
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0 0L10 4L0 8Z" fill="#174c75"/></marker>
+    <style>text{font-family:Arial,Helvetica,sans-serif;fill:#17212b} .body{font-size:25px} .label{font-size:28px;font-weight:600} .small{font-size:22px;fill:#445363} .line{fill:none;stroke:#667481;stroke-width:2.5}</style>
+  </defs>
+  <rect width="1400" height="780" fill="white"/>
+  <rect x="68" y="36" width="1264" height="443" rx="13" fill="#fafbfd" stroke="#647483" stroke-width="2.5"/>
+  <text x="100" y="80" class="label">Cells controlled by the same DU</text>
+  <rect x="482" y="108" width="436" height="93" rx="8" fill="#eaf1f7" stroke="#174c75" stroke-width="2.5"/>
+  <text x="700" y="148" text-anchor="middle" class="label">DU</text>
+  <text x="700" y="180" text-anchor="middle" class="small">Local resource coordination</text>
+  <path d="M700 201V242M282 294V242H1118V294M700 242V294" class="line"/>
+  <g>
+    <rect x="162" y="294" width="240" height="90" rx="8" fill="white" stroke="#425767" stroke-width="2.5"/>
+    <text x="282" y="348" text-anchor="middle" class="label">Cell A</text>
+    <rect x="580" y="294" width="240" height="90" rx="8" fill="white" stroke="#425767" stroke-width="2.5"/>
+    <text x="700" y="348" text-anchor="middle" class="label">Cell B</text>
+    <rect x="998" y="294" width="240" height="90" rx="8" fill="white" stroke="#425767" stroke-width="2.5"/>
+    <text x="1118" y="348" text-anchor="middle" class="label">Cell C</text>
+  </g>
+  <text x="700" y="437" text-anchor="middle" class="body">Candidate configurations retained at the UE while valid</text>
+  <text x="90" y="533" class="body">Example sequence of UE serving cells:</text>
+  <g fill="#eaf1f7" stroke="#174c75" stroke-width="2.5">
+    <rect x="98" y="562" width="207" height="73" rx="7"/>
+    <rect x="428" y="562" width="207" height="73" rx="7"/>
+    <rect x="758" y="562" width="207" height="73" rx="7"/>
+    <rect x="1088" y="562" width="207" height="73" rx="7"/>
+  </g>
+  <g class="label" text-anchor="middle"><text x="201" y="608">Cell A</text><text x="531" y="608">Cell B</text><text x="861" y="608">Cell A</text><text x="1191" y="608">Cell C</text></g>
+  <g fill="none" stroke="#174c75" stroke-width="3" marker-end="url(#arrow)"><path d="M318 598H412"/><path d="M648 598H742"/><path d="M978 598H1072"/></g>
+  <text x="700" y="689" text-anchor="middle" class="body">Reuse valid configurations for repeated handovers within the same DU</text>
+  <text x="700" y="739" text-anchor="middle" class="small">Conceptual example; CU and per-handover signalling are omitted.</text>
+</svg>

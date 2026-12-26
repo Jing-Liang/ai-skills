@@ -1,0 +1,4 @@
+interface:
+  display_name: "3GPP Agenda 文稿分析"
+  short_description: "简明归类公司观点，紧邻主张引用英文机制细节，附文稿号并生成可编辑 Word"
+  default_prompt: "Use $3gpp-agenda-analysis to summarize the agenda concisely by technical direction, with company names and TDoc numbers and adjacent English excerpts explaining mechanisms, conditions and examples in an editable Word document."

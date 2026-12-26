@@ -1,0 +1,19 @@
+{
+  "title": "RAN2 CR 合成例",
+  "subtitle": "合成文稿 · 格式问题示例",
+  "sections": [
+    {"heading": "问题与修改建议", "items": [
+      {"finding_id": "M001", "class": "item", "title": "字段称谓拼写错误",
+       "where": "封面 p1", "chip": "格式修订",
+       "blocks": [
+         {"type": "step", "label": "情况", "html": "配置项的英文称谓拼错。"},
+         {"type": "diff", "caption": "字段名称", "lines": [
+           {"label": "现在", "segs": [["x", "Configuraton"]]},
+           {"label": "改成", "segs": [["a", "Configuration"]]}
+         ]}
+       ]}
+    ]},
+    {"heading": "需要讨论的技术点", "items": []}
+  ],
+  "quick": [{"finding_id": "M001", "ref": 1, "where": "封面 p1", "now": "称谓拼写错误", "to": "更正拼写"}]
+}

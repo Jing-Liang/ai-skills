@@ -1,0 +1,2005 @@
+{
+  "schema_version": 1,
+  "handbook": "R2 Handbook 05/2026",
+  "source_docx_sha256": "4349fe863a604485e1fc0b1c191f4e7ef061d44339a9cc4768e674b6c3352af2",
+  "source_markdown_sha256": "fb12b36ca19f370bbc61e4d97594ca5bf44fef55f2fc64731f6746fb3becc3aa",
+  "scope": "§7.2 全部182个原文块，另含22项操作及相关章节检查；原文块不等于独立要求数。§8适用时须另建详细子清单。",
+  "rules": [
+    {
+      "id": "H001",
+      "section": "7.2.1 Overview",
+      "line": 657,
+      "end": 657,
+      "text": "As soon as the specification is under the \"change control\" (i.e., the specification is approved by the RAN plenary) only change requests (CRs) can be used to modify the specification. A CR has a standardized cover sheet (https://www.3gpp.org/ftp/Information/All\\_Templates/CR-Form.zip) and it modifies parts of the current specification or the complete current specification by showing the proposed changes with revision marks. The CR shall first be agreed by RAN WG2 and then approved by the RAN plenary before MCC can implement the changes and create a new version of the specification.",
+      "kind": "复合要求",
+      "basis": "handbook",
+      "source": "handbook-source.md"
+    },
+    {
+      "id": "H002",
+      "section": "7.2.1 Overview",
+      "line": 659,
+      "end": 659,
+      "text": "CRs are characterized by:",
+      "kind": "引导语",
+      "basis": "handbook",
+      "source": "handbook-source.md"
+    },
+    {
+      "id": "H003",
+      "section": "7.2.1 Overview",
+      "line": 661,
+      "end": 661,
+      "text": "- TDoc number (unique document number allocated by the 3GPP Portal, or by MCC)",
+      "kind": "检查项",
+      "basis": "handbook",
+      "source": "handbook-source.md"
+    },
+    {
+      "id": "H004",
+      "section": "7.2.1 Overview",
+      "line": 663,
+      "end": 663,
+      "text": "- specification number",
+      "kind": "检查项",
+      "basis": "handbook",
+      "source": "handbook-source.md"
+    },
+    {
+      "id": "H005",
+      "section": "7.2.1 Overview",
+      "line": 665,
+      "end": 665,
+      "text": "- version of the specification",
+      "kind": "检查项",
+      "basis": "handbook",
+      "source": "handbook-source.md"
+    },
+    {
+      "id": "H006",
+      "section": "7.2.1 Overview",
+      "line": 667,
+      "end": 667,
+      "text": "- CR number (4 digits, allocated by the 3GPP Portal, or by MCC)",
+      "kind": "检查项",
+      "basis": "handbook",
+      "source": "handbook-source.md"
+    },
+    {
+      "id": "H007",
+      "section": "7.2.1 Overview",
+      "line": 669,
+      "end": 669,
+      "text": "- revision number (-, 1, 2, 3,...) for updates of a CR",
+      "kind": "检查项",
+      "basis": "handbook",
+      "source": "handbook-source.md"
+    },
+    {
+      "id": "H008",
+      "section": "7.2.1 Overview",
+      "line": 671,
+      "end": 671,
+      "text": "- WI code (defined by MCC when the work item (WI) is created)",
+      "kind": "检查项",
+      "basis": "handbook",
+      "source": "handbook-source.md"
+    },
+    {
+      "id": "H009",
+      "section": "7.2.1 Overview",
+      "line": 673,
+      "end": 673,
+      "text": "- Release of the affected specification",
+      "kind": "检查项",
+      "basis": "handbook",
+      "source": "handbook-source.md"
+    },
+    {
+      "id": "H010",
+      "section": "7.2.1 Overview",
+      "line": 675,
+      "end": 675,
+      "text": "- Category (see clause 7.4.4.2)",
+      "kind": "检查项",
+      "basis": "handbook",
+      "source": "handbook-source.md"
+    },
+    {
+      "id": "H011",
+      "section": "7.2.1 Overview",
+      "line": 677,
+      "end": 677,
+      "text": "- CR title",
+      "kind": "检查项",
+      "basis": "handbook",
+      "source": "handbook-source.md"
+    },
+    {
+      "id": "H012",
+      "section": "7.2.1 Overview",
+      "line": 679,
+      "end": 679,
+      "text": "- Source to WG (submitting company name(s))",
+      "kind": "检查项",
+      "basis": "handbook",
+      "source": "handbook-source.md"
+    },
+    {
+      "id": "H013",
+      "section": "7.2.1 Overview",
+      "line": 681,
+      "end": 681,
+      "text": "- Source to TSG ('R2' for CRs agreed by RAN WG2)",
+      "kind": "检查项",
+      "basis": "handbook",
+      "source": "handbook-source.md"
+    },
+    {
+      "id": "H014",
+      "section": "7.2.1 Overview",
+      "line": 683,
+      "end": 683,
+      "text": "- Clauses affected (list all specification clauses that are to be modified as a result of this CR)",
+      "kind": "检查项",
+      "basis": "handbook",
+      "source": "handbook-source.md"
+    },
+    {
+      "id": "H015",
+      "section": "7.2.1 Overview",
+      "line": 685,
+      "end": 685,
+      "text": "The following three fields in the CR coversheet are important and should be filled with care:",
+      "kind": "引导语",
+      "basis": "handbook",
+      "source": "handbook-source.md"
+    },
+    {
+      "id": "H016",
+      "section": "7.2.1 Overview",
+      "line": 687,
+      "end": 687,
+      "text": "- Reason for change",
+      "kind": "检查项",
+      "basis": "handbook",
+      "source": "handbook-source.md"
+    },
+    {
+      "id": "H017",
+      "section": "7.2.1 Overview",
+      "line": 689,
+      "end": 689,
+      "text": "- Summary of change",
+      "kind": "检查项",
+      "basis": "handbook",
+      "source": "handbook-source.md"
+    },
+    {
+      "id": "H018",
+      "section": "7.2.1 Overview",
+      "line": 691,
+      "end": 691,
+      "text": "- Consequences if not approved",
+      "kind": "检查项",
+      "basis": "handbook",
+      "source": "handbook-source.md"
+    },
+    {
+      "id": "H019",
+      "section": "7.2.1 Overview",
+      "line": 693,
+      "end": 693,
+      "text": "3GPP specifications and therefore also 3GPP CRs use specific WORD styles that have to be respected:",
+      "kind": "检查项",
+      "basis": "handbook",
+      "source": "handbook-source.md"
+    },
+    {
+      "id": "H020",
+      "section": "7.2.1 Overview",
+      "line": 695,
+      "end": 695,
+      "text": "- see TR 21.801 [4] (especially Annex H) or the TS/TR templates (see https://ftp.3gpp.org/Information/All\\_Templates/3GPP\\_TS-TR\\_Template.zip) for the applicable styles;",
+      "kind": "检查项",
+      "basis": "handbook",
+      "source": "handbook-source.md"
+    },
+    {
+      "id": "H021",
+      "section": "7.2.1 Overview",
+      "line": 697,
+      "end": 697,
+      "text": "- for convenience you can also install a toolbar \"3GStyleBar.dotm\" with \"MCC\\_Ribbon.dotm\" so that you have an easy direct access to the styles instead of selecting the style from a long menu. The toolbar can be downloaded from https://ftp.3gpp.org/tsg\\_ran/WG2\\_RL2/Org/.",
+      "kind": "操作方法",
+      "basis": "handbook",
+      "source": "handbook-source.md"
+    },
+    {
+      "id": "H022",
+      "section": "7.2.1 Overview",
+      "line": 699,
+      "end": 699,
+      "text": "- the styles used in each paragraph can be seen by installing \"MCC\\_EXP.dotm\" toolbar, and using \"MCC Environment\" button, or alternatively:",
+      "kind": "操作方法",
+      "basis": "handbook",
+      "source": "handbook-source.md"
+    },
+    {
+      "id": "H023",
+      "section": "7.2.1 Overview",
+      "line": 701,
+      "end": 701,
+      "text": "- switch to Draft or Outline view.",
+      "kind": "操作方法",
+      "basis": "handbook",
+      "source": "handbook-source.md"
+    },
+    {
+      "id": "H024",
+      "section": "7.2.1 Overview",
+      "line": 703,
+      "end": 703,
+      "text": "- File | Options, select the Advanced tab. Scroll down to Display, where you will see “Style area pane width in Draft and Outline views.”",
+      "kind": "操作方法",
+      "basis": "handbook",
+      "source": "handbook-source.md"
+    },
+    {
+      "id": "H025",
+      "section": "7.2.1 Overview",
+      "line": 705,
+      "end": 705,
+      "text": "- set the width to something larger than zero, and then click OK to close the dialog.",
+      "kind": "操作方法",
+      "basis": "handbook",
+      "source": "handbook-source.md"
+    },
+    {
+      "id": "H026",
+      "section": "7.2.1 Overview",
+      "line": 707,
+      "end": 707,
+      "text": "Some reminders for tdoc/CR drafting:",
+      "kind": "引导语",
+      "basis": "handbook",
+      "source": "handbook-source.md"
+    },
+    {
+      "id": "H027",
+      "section": "7.2.1 Overview",
+      "line": 709,
+      "end": 709,
+      "text": "- Use the correct 3GPP defined Word styles.",
+      "kind": "检查项",
+      "basis": "handbook",
+      "source": "handbook-source.md"
+    },
+    {
+      "id": "H028",
+      "section": "7.2.1 Overview",
+      "line": 711,
+      "end": 711,
+      "text": "- Use the correct tdoc types.",
+      "kind": "检查项",
+      "basis": "handbook",
+      "source": "handbook-source.md"
+    },
+    {
+      "id": "H029",
+      "section": "7.2.1 Overview",
+      "line": 713,
+      "end": 713,
+      "text": "- The tdoc number should be the last piece of text on the top row of the CR cover sheet.",
+      "kind": "检查项",
+      "basis": "handbook",
+      "source": "handbook-source.md"
+    },
+    {
+      "id": "H030",
+      "section": "7.2.1 Overview",
+      "line": 715,
+      "end": 715,
+      "text": "- The tdoc number should not have extra spaces before or after the hyphen separating “R2” and the running tdoc number.",
+      "kind": "检查项",
+      "basis": "handbook",
+      "source": "handbook-source.md"
+    },
+    {
+      "id": "H031",
+      "section": "7.2.1 Overview",
+      "line": 717,
+      "end": 717,
+      "text": "- Use the latest specification version as a starting point for your CRs.",
+      "kind": "检查项",
+      "basis": "handbook",
+      "source": "handbook-source.md"
+    },
+    {
+      "id": "H032",
+      "section": "7.2.1 Overview",
+      "line": 719,
+      "end": 719,
+      "text": "- Remove changes-on-changes from CRs.",
+      "kind": "检查项",
+      "basis": "handbook",
+      "source": "handbook-source.md"
+    },
+    {
+      "id": "H033",
+      "section": "7.2.1 Overview",
+      "line": 721,
+      "end": 721,
+      "text": "- Do not use coloured fonts, highlighting, or underlining to show changes in a CR, please use revision marks only.",
+      "kind": "检查项",
+      "basis": "handbook",
+      "source": "handbook-source.md"
+    },
+    {
+      "id": "H034",
+      "section": "7.2.1 Overview",
+      "line": 723,
+      "end": 723,
+      "text": "- Existing clauses/notes in a specification should not be renumbered. If a clause or a note is no longer needed, it should be voided. It cannot be erased completely.",
+      "kind": "检查项",
+      "basis": "handbook",
+      "source": "handbook-source.md"
+    },
+    {
+      "id": "H035",
+      "section": "7.2.1 Overview",
+      "line": 725,
+      "end": 725,
+      "text": "- Do not leave MS Word comments in the final CR version.",
+      "kind": "检查项",
+      "basis": "handbook",
+      "source": "handbook-source.md"
+    },
+    {
+      "id": "H036",
+      "section": "7.2.1 Overview",
+      "line": 727,
+      "end": 727,
+      "text": "- Do not add the agenda item number or text “Draft” into the CR coversheet.",
+      "kind": "检查项",
+      "basis": "handbook",
+      "source": "handbook-source.md"
+    },
+    {
+      "id": "H037",
+      "section": "7.2.1 Overview",
+      "line": 729,
+      "end": 729,
+      "text": "- Keep the modified clauses in the correct numerical order in a CR.",
+      "kind": "检查项",
+      "basis": "handbook",
+      "source": "handbook-source.md"
+    },
+    {
+      "id": "H038",
+      "section": "7.2.1 Overview",
+      "line": 731,
+      "end": 731,
+      "text": "- Only one file inside a CR zip-file. In case you are an Apple-Mac user, please remove the “\\_MACOSX” folder from inside the zip-fie.",
+      "kind": "检查项",
+      "basis": "handbook",
+      "source": "handbook-source.md"
+    },
+    {
+      "id": "H039",
+      "section": "7.2.2 In Principle Agreed CRs",
+      "line": 735,
+      "end": 735,
+      "text": "During RAN WG2 bis meetings CRs will normally not be agreed. Instead, agreeable CRs will be \"Agreed in principle\" (AIP) and they need to be submitted to the next RAN WG2 non-bis meeting for agreement. The CR authors must handle the re-submission of AIP CRs.",
+      "kind": "后续流程",
+      "basis": "handbook",
+      "source": "handbook-source.md"
+    },
+    {
+      "id": "H040",
+      "section": "7.2.2 In Principle Agreed CRs",
+      "line": 737,
+      "end": 737,
+      "text": "For the AIP CR re-submission it is recommended to use the same CR number as the original AIP CR, and increase the revision field value by one. This can be achieved by requesting a revision of the AIP CR when reserving new TDoc numbers. In the bulk reservation form one should fill the \"is revision of\" column. If reserving individual documents, there is also a \"Is Revision of\" tick box in the reservation window. This way the portal will not allocate a new CR number for the CR. AIP CRs should be submitted to AIP specific agenda items (these are typically numbered as X.X.0).",
+      "kind": "后续流程",
+      "basis": "handbook",
+      "source": "handbook-source.md"
+    },
+    {
+      "id": "H041",
+      "section": "7.2.2 In Principle Agreed CRs",
+      "line": 739,
+      "end": 739,
+      "text": "If an agreed-in-principle CR requires modifications other than agreed in the bis-meeting, then they cannot be considered as agreed-in-principle CRs anymore, and have to be re-opened and discussed again in the meeting. Please submit such CRs to normal non-AIP agenda items.",
+      "kind": "后续流程",
+      "basis": "handbook",
+      "source": "handbook-source.md"
+    },
+    {
+      "id": "H042",
+      "section": "7.2.2 In Principle Agreed CRs",
+      "line": 741,
+      "end": 741,
+      "text": "Since the 3GPP Portal does not support status value \"Agreed in Principle\" for CRs, such CRs will be marked as \"Endorsed\" in the bis-meeting TDoclist, with an additional note in the TDoclist Abstract-field: \"Agreed in principle\". These markings are done by the MCC. The meeting report itself will use status value \"Agreed in principle\".",
+      "kind": "后续流程",
+      "basis": "handbook",
+      "source": "handbook-source.md"
+    },
+    {
+      "id": "H043",
+      "section": "7.2.2 In Principle Agreed CRs",
+      "line": 743,
+      "end": 743,
+      "text": "CRs for TS versions that shall not be created yet (typically a TS version for a new release) are also not agreed because agreeing new release CRs would result in the creation of the new TS version. Instead, agreeable CRs will be endorsed as running CRs and they need to be submitted for agreement to the RAN WG2 meeting immediately pre-ceding the TSG RAN meeting at which the applicable TS version is created. The CR authors must handle the re-submission of endorsed running CRs.",
+      "kind": "检查项",
+      "basis": "handbook",
+      "source": "handbook-source.md"
+    },
+    {
+      "id": "H044",
+      "section": "7.2.3 WI code/acronym",
+      "line": 747,
+      "end": 747,
+      "text": "The WI code or acronym needed for a CR can be found in:",
+      "kind": "引导语",
+      "basis": "handbook",
+      "source": "handbook-source.md"
+    },
+    {
+      "id": "H045",
+      "section": "7.2.3 WI code/acronym",
+      "line": 749,
+      "end": 749,
+      "text": "- the chair's agenda lists most of the relevant WI codes for each agenda.",
+      "kind": "证据来源",
+      "basis": "handbook",
+      "source": "handbook-source.md"
+    },
+    {
+      "id": "H046",
+      "section": "7.2.3 WI code/acronym",
+      "line": 751,
+      "end": 751,
+      "text": "- the workplan (see https://ftp.3gpp.org/Information/WORK\\_PLAN/) provides the complete listing of all WIs along with their WI codes (past and present)",
+      "kind": "证据来源",
+      "basis": "handbook",
+      "source": "handbook-source.md"
+    },
+    {
+      "id": "H047",
+      "section": "7.2.3 WI code/acronym",
+      "line": 753,
+      "end": 753,
+      "text": "A special acronym TEIx (where x is the release number) stands for small Technical Enhancements and improvements. TEIx should be used only when no related WI or feature can be identified, and it should only be used for small corrections. Any larger changes or new features require a new WI to be opened. Introducing large changes into specifications using a TEIx WI is considered to be improper use of it.",
+      "kind": "检查项",
+      "basis": "handbook",
+      "source": "handbook-source.md"
+    },
+    {
+      "id": "H048",
+      "section": "7.2.3 WI code/acronym",
+      "line": 755,
+      "end": 755,
+      "text": "A CR can use a WI code for a closed WI, e.g. from an earlier release.",
+      "kind": "许可规则",
+      "basis": "handbook",
+      "source": "handbook-source.md"
+    },
+    {
+      "id": "H049",
+      "section": "7.2.3 WI code/acronym",
+      "line": 757,
+      "end": 757,
+      "text": "A CR that corrects a function, uses the WI code of the Work Item in which the function was developed.",
+      "kind": "检查项",
+      "basis": "handbook",
+      "source": "handbook-source.md"
+    },
+    {
+      "id": "H050",
+      "section": "7.2.3 WI code/acronym",
+      "line": 759,
+      "end": 759,
+      "text": "A CR that corrects functionality that has been developed in multiple work items, uses the WI codes of these multiple work items.",
+      "kind": "检查项",
+      "basis": "handbook",
+      "source": "handbook-source.md"
+    },
+    {
+      "id": "H051",
+      "section": "7.2.3 WI code/acronym",
+      "line": 761,
+      "end": 761,
+      "text": "A CR that corrects a modification to functionality without correcting the original functionality uses the WI code of the Work Item in which the modification was developed (with higher precedence than cases above).",
+      "kind": "检查项",
+      "basis": "handbook",
+      "source": "handbook-source.md"
+    },
+    {
+      "id": "H052",
+      "section": "7.2.3 WI code/acronym",
+      "line": 763,
+      "end": 763,
+      "text": "A CR with a correction that should by intention have been done in a certain recent WI may use the WI code of this WI (with higher precedence than cases above).",
+      "kind": "检查项",
+      "basis": "handbook",
+      "source": "handbook-source.md"
+    },
+    {
+      "id": "H053",
+      "section": "7.2.3 WI code/acronym",
+      "line": 765,
+      "end": 765,
+      "text": "If a correction CR uses a WI code from an earlier release, and if the correction is not applied to the original release of the WI Code, but only to later release(s), it should be accompanied with another WI code: TEIx where 'x' shows the earliest release of the CR.",
+      "kind": "检查项",
+      "basis": "handbook",
+      "source": "handbook-source.md"
+    },
+    {
+      "id": "H054",
+      "section": "7.2.4.1 Overview",
+      "line": 771,
+      "end": 771,
+      "text": "A CR coversheet must have the following details correctly filled:",
+      "kind": "引导语",
+      "basis": "handbook",
+      "source": "handbook-source.md"
+    },
+    {
+      "id": "H055",
+      "section": "7.2.4.1 Overview",
+      "line": 773,
+      "end": 773,
+      "text": "- CR numbers have 4 digits. That is, small CR numbers should be padded with zeroes (e.g., '15' → '0015'.",
+      "kind": "检查项",
+      "basis": "handbook",
+      "source": "handbook-source.md"
+    },
+    {
+      "id": "H056",
+      "section": "7.2.4.1 Overview",
+      "line": 775,
+      "end": 775,
+      "text": "- Only CR number (4 digits) in CR number field, do not add extra text such as \"CR\" in front of the number",
+      "kind": "检查项",
+      "basis": "handbook",
+      "source": "handbook-source.md"
+    },
+    {
+      "id": "H057",
+      "section": "7.2.4.1 Overview",
+      "line": 777,
+      "end": 777,
+      "text": "- \"Source to TSG RAN\" should be R2 (unless the CR is a direct company contribution to RAN)",
+      "kind": "检查项",
+      "basis": "handbook",
+      "source": "handbook-source.md"
+    },
+    {
+      "id": "H058",
+      "section": "7.2.4.1 Overview",
+      "line": 779,
+      "end": 779,
+      "text": "- Only the specification number in format xx.xxx in the spec field, no preceding extra \"TS\" or \"TR\"",
+      "kind": "检查项",
+      "basis": "handbook",
+      "source": "handbook-source.md"
+    },
+    {
+      "id": "H059",
+      "section": "7.2.4.1 Overview",
+      "line": 781,
+      "end": 781,
+      "text": "- Do not add \"0\" in the Rev number field. Instead use '-' for the first version of a CR.",
+      "kind": "检查项",
+      "basis": "handbook",
+      "source": "handbook-source.md"
+    },
+    {
+      "id": "H060",
+      "section": "7.2.4.1 Overview",
+      "line": 783,
+      "end": 783,
+      "text": "- No revision marks on the CR coversheet.",
+      "kind": "检查项",
+      "basis": "handbook",
+      "source": "handbook-source.md"
+    },
+    {
+      "id": "H061",
+      "section": "7.2.4.1 Overview",
+      "line": 785,
+      "end": 785,
+      "text": "- Use only the official WI codes. Note that most RAN2 WIs end in \"-Core\"",
+      "kind": "检查项",
+      "basis": "handbook",
+      "source": "handbook-source.md"
+    },
+    {
+      "id": "H062",
+      "section": "7.2.4.1 Overview",
+      "line": 787,
+      "end": 787,
+      "text": "- Release field values should be of form \"Rel-XX\".",
+      "kind": "检查项",
+      "basis": "handbook",
+      "source": "handbook-source.md"
+    },
+    {
+      "id": "H063",
+      "section": "7.2.4.1 Overview",
+      "line": 789,
+      "end": 789,
+      "text": "If the TDoc author wants to change the TDoc details in 3GU, it can be done by the author before the TDoc is submitted. After the TDoc submission any changes have to be done on request by MCC. Please inform MCC on any discrepancies between the TDoclist and the actual TDoc coversheet as soon as possible before the error propagates more widely.",
+      "kind": "流程要求",
+      "basis": "handbook",
+      "source": "handbook-source.md"
+    },
+    {
+      "id": "H064",
+      "section": "7.2.4.2 Title",
+      "line": 793,
+      "end": 793,
+      "text": "The CR title should be descriptive of the CR. That is, what does the CR do. Do not include information that is already available from the coversheet such as specification number, CR number, release, category, work item, or indeed text \"CR\". This is all redundant information.",
+      "kind": "检查项",
+      "basis": "handbook",
+      "source": "handbook-source.md"
+    },
+    {
+      "id": "H065",
+      "section": "7.2.4.3 Filename convention",
+      "line": 797,
+      "end": 797,
+      "text": "RAN2 submitted CR filenames must start with a TDoc number. When submitting a CR to RAN2, the Word file should be named as tdoc\\_number.doc/docx plus some optional text describing the CR if this is considered necessary). The zip-file containing the Word file must be named as the TDoc number only.",
+      "kind": "检查项",
+      "basis": "handbook",
+      "source": "handbook-source.md"
+    },
+    {
+      "id": "H066",
+      "section": "7.2.4.4 Revision number",
+      "line": 801,
+      "end": 801,
+      "text": "The first version of a CR shall use '-' in the rev field, and thereafter the rev field value is to be incremented by one for each new revision. Note that draftCRs should not have any values in the rev field, and once a draftCR is converted into a CR, the first version of the CR shall have '-' in the rev field, regardless of how many draftCR versions have been submitted previously.",
+      "kind": "检查项",
+      "basis": "handbook",
+      "source": "handbook-source.md"
+    },
+    {
+      "id": "H067",
+      "section": "7.2.4.4 Revision number",
+      "line": 803,
+      "end": 803,
+      "text": "Once a CR version is reserved in the portal, it \"consumes\" one rev number. That is, if CR revision 2 is never submitted, the following version will use revision 3. This scenario may happen if revision 2 was reserved in the end of a meeting but not submitted, and in the following meeting the CR is revised again, to revision 3.",
+      "kind": "检查项",
+      "basis": "handbook",
+      "source": "handbook-source.md"
+    },
+    {
+      "id": "H068",
+      "section": "7.2.4.5 CR Categories",
+      "line": 807,
+      "end": 807,
+      "text": "The CR category indicates the nature of the CR. Allowed categories are:",
+      "kind": "引导语",
+      "basis": "handbook",
+      "source": "handbook-source.md"
+    },
+    {
+      "id": "H069",
+      "section": "7.2.4.5 CR Categories",
+      "line": 809,
+      "end": 809,
+      "text": "F - correction",
+      "kind": "定义",
+      "basis": "handbook",
+      "source": "handbook-source.md"
+    },
+    {
+      "id": "H070",
+      "section": "7.2.4.5 CR Categories",
+      "line": 811,
+      "end": 811,
+      "text": "A - mirror CR corresponding to a change in an earlier release",
+      "kind": "定义",
+      "basis": "handbook",
+      "source": "handbook-source.md"
+    },
+    {
+      "id": "H071",
+      "section": "7.2.4.5 CR Categories",
+      "line": 813,
+      "end": 813,
+      "text": "B - addition of feature",
+      "kind": "定义",
+      "basis": "handbook",
+      "source": "handbook-source.md"
+    },
+    {
+      "id": "H072",
+      "section": "7.2.4.5 CR Categories",
+      "line": 815,
+      "end": 815,
+      "text": "C - functional modification of feature",
+      "kind": "定义",
+      "basis": "handbook",
+      "source": "handbook-source.md"
+    },
+    {
+      "id": "H073",
+      "section": "7.2.4.5 CR Categories",
+      "line": 817,
+      "end": 817,
+      "text": "D - editorial modification",
+      "kind": "定义",
+      "basis": "handbook",
+      "source": "handbook-source.md"
+    },
+    {
+      "id": "H074",
+      "section": "7.2.4.5 CR Categories",
+      "line": 819,
+      "end": 819,
+      "text": "Normally a cat F CR and the associated cat A CR(s) should use the same WI code from the cat F CR. The \"standard\" CR category combination when correcting an error in an earlier release is: Cat F CR for the earliest affected release plus one or more cat A CRs for later releases",
+      "kind": "检查项",
+      "basis": "handbook",
+      "source": "handbook-source.md"
+    },
+    {
+      "id": "H075",
+      "section": "7.2.4.5 CR Categories",
+      "line": 821,
+      "end": 821,
+      "text": "A cat A CR does not mean that the changes in the CR have to be identical to the changes in the cat F CR. Rather, a cat A CR introduces the same functionality as a cat F CR. The actual text implementing this functionality can be different in different releases.",
+      "kind": "检查项",
+      "basis": "handbook",
+      "source": "handbook-source.md"
+    },
+    {
+      "id": "H076",
+      "section": "7.2.4.5 CR Categories",
+      "line": 823,
+      "end": 823,
+      "text": "If the cat A CR corrects some other errors in addition to the correction by the cat F CR, then it is recommended to split the cat A CR(s) into 2 separate sets: for example categories F-A-A (Rel-X/ Rel-X+1/ Rel-X+2) and F-A (Rel-X+1/ Rel-X+2), and use proper WI codes, which are not necessarily the same for these two sets of CRs.",
+      "kind": "检查项",
+      "basis": "handbook",
+      "source": "handbook-source.md"
+    },
+    {
+      "id": "H077",
+      "section": "7.2.4.5 CR Categories",
+      "line": 825,
+      "end": 825,
+      "text": "It is recommended to use the same title as in cat F CR for all mirror cat A CRs. If, for some reason, a cat A CR is not needed for a later release, this must be mentioned on the CR coversheet of the cat F CR.",
+      "kind": "检查项",
+      "basis": "handbook",
+      "source": "handbook-source.md"
+    },
+    {
+      "id": "H078",
+      "section": "7.2.4.6 Isolated impact analysis statement",
+      "line": 829,
+      "end": 829,
+      "text": "Isolated impact analysis statement should be provided for all CRs that are submitted towards frozen releases. Typically, this analysis is provided in the CR coversheet, in section \"Consequences if not approved\". See below for an isolated impact analysis template.",
+      "kind": "检查项",
+      "basis": "handbook",
+      "source": "handbook-source.md"
+    },
+    {
+      "id": "H079",
+      "section": "7.2.4.6 Isolated impact analysis statement",
+      "line": 831,
+      "end": 831,
+      "text": "Impact Analysis:",
+      "kind": "引导语",
+      "basis": "handbook",
+      "source": "handbook-source.md"
+    },
+    {
+      "id": "H080",
+      "section": "7.2.4.6 Isolated impact analysis statement",
+      "line": 833,
+      "end": 833,
+      "text": "Impacted 5G architecture options:",
+      "kind": "检查项",
+      "basis": "handbook",
+      "source": "handbook-source.md"
+    },
+    {
+      "id": "H081",
+      "section": "7.2.4.6 Isolated impact analysis statement",
+      "line": 835,
+      "end": 835,
+      "text": "<SA, (NG)EN-DC, NE-DC, NR-DC>",
+      "kind": "检查项",
+      "basis": "handbook",
+      "source": "handbook-source.md"
+    },
+    {
+      "id": "H082",
+      "section": "7.2.4.6 Isolated impact analysis statement",
+      "line": 837,
+      "end": 837,
+      "text": "Impacted functionality:",
+      "kind": "引导语",
+      "basis": "handbook",
+      "source": "handbook-source.md"
+    },
+    {
+      "id": "H083",
+      "section": "7.2.4.6 Isolated impact analysis statement",
+      "line": 839,
+      "end": 839,
+      "text": "<Identification of the specification functionality corrected in the CR, indicating as well whether the changes are isolated to this functionality or also impact other functionalities.>",
+      "kind": "检查项",
+      "basis": "handbook",
+      "source": "handbook-source.md"
+    },
+    {
+      "id": "H084",
+      "section": "7.2.4.6 Isolated impact analysis statement",
+      "line": 841,
+      "end": 841,
+      "text": "Inter-operability:",
+      "kind": "引导语",
+      "basis": "handbook",
+      "source": "handbook-source.md"
+    },
+    {
+      "id": "H085",
+      "section": "7.2.4.6 Isolated impact analysis statement",
+      "line": 843,
+      "end": 843,
+      "text": "1. if the Network supports the change and the UE/IAB-MT/NCR-MT/A-IoT device does not:",
+      "kind": "检查项",
+      "basis": "handbook",
+      "source": "handbook-source.md"
+    },
+    {
+      "id": "H086",
+      "section": "7.2.4.6 Isolated impact analysis statement",
+      "line": 845,
+      "end": 845,
+      "text": "<Description of the system consequences if the Network supports the change and the UE/IAB-MT/NCR-MT/A-IoT device does not>",
+      "kind": "检查项",
+      "basis": "handbook",
+      "source": "handbook-source.md"
+    },
+    {
+      "id": "H087",
+      "section": "7.2.4.6 Isolated impact analysis statement",
+      "line": 847,
+      "end": 847,
+      "text": "2. if the UE/IAB-MT/NCR-MT/A-IoT device supports the change and the network does not:",
+      "kind": "检查项",
+      "basis": "handbook",
+      "source": "handbook-source.md"
+    },
+    {
+      "id": "H088",
+      "section": "7.2.4.6 Isolated impact analysis statement",
+      "line": 849,
+      "end": 849,
+      "text": "<Description of the system consequences if the UE/IAB-MT/NCR-MT/A-IoT device supports the change and the network does not>",
+      "kind": "检查项",
+      "basis": "handbook",
+      "source": "handbook-source.md"
+    },
+    {
+      "id": "H089",
+      "section": "7.2.4.6 Isolated impact analysis statement",
+      "line": 851,
+      "end": 851,
+      "text": "If the changes from one IAB/NCR CR affect IAB-MT and/or NCR-MT, the ME box in the cover page should be also checked. It should be clarified in the \"Impact Analysis\" part whether IAB-MT or NCR-MT (or both) are affected.",
+      "kind": "检查项",
+      "basis": "handbook",
+      "source": "handbook-source.md"
+    },
+    {
+      "id": "H090",
+      "section": "7.2.4.6 Isolated impact analysis statement",
+      "line": 853,
+      "end": 853,
+      "text": "If the changes from one A-IoT CR affect either A-IoT device or UE, the ME box in the cover page should be also checked. It should be clarified in the \"Impact Analysis\" part whether A-IoT device or UE (or both) are affected.",
+      "kind": "检查项",
+      "basis": "handbook",
+      "source": "handbook-source.md"
+    },
+    {
+      "id": "H091",
+      "section": "7.2.4.7 Magic sentence",
+      "line": 857,
+      "end": 857,
+      "text": "The so called \"magic sentence\" (\"Implementation of this CR by a Release XX UE will not cause compatibility issues.\") is a RAN WG2 speciality. It is added on the CR cover sheet of CRs that implement corrections that can be introduced in a previous Release.",
+      "kind": "检查项",
+      "basis": "handbook",
+      "source": "handbook-source.md"
+    },
+    {
+      "id": "H092",
+      "section": "7.2.4.7 Magic sentence",
+      "line": 859,
+      "end": 859,
+      "text": "It is an indication for a manufacturer that the change could be included already into an earlier release without mandating the change.",
+      "kind": "检查项",
+      "basis": "handbook",
+      "source": "handbook-source.md"
+    },
+    {
+      "id": "H093",
+      "section": "7.2.4.7 Magic sentence",
+      "line": 861,
+      "end": 861,
+      "text": "Note that some specifications have an annex listing all such CRs that have the magic sentence in their cover sheet (\"CRs that have List of CRs Containing Early Implementable Features and Corrections\"). Such an annex can be found from 36.321, 36.331 and 38.331.",
+      "kind": "检查项",
+      "basis": "handbook",
+      "source": "handbook-source.md"
+    },
+    {
+      "id": "H094",
+      "section": "7.2.4.8 Mandatory CR",
+      "line": 865,
+      "end": 865,
+      "text": "RAN WG2 protocols are designed such that a protocol entity following one version of a specification can interoperate with a peer protocol entity following a different version of the same specification. A new protocol version is backwards compatible with previous protocol versions. This characteristic is essential for marketing of new functionality, ability to do corrections, and also helpful in test and development. In general, in RAN WG2, backwards compatibility is required for protocol versions after ASN.1 freeze.",
+      "kind": "检查项",
+      "basis": "handbook",
+      "source": "handbook-source.md"
+    },
+    {
+      "id": "H095",
+      "section": "7.2.4.8 Mandatory CR",
+      "line": 867,
+      "end": 867,
+      "text": "It is not specified in detail what technical changes are Backwards Compatible (BC) vs Non-Backwards-Compatible (NBC). The severity of interoperability issues for a change is dependent on implementation-specific behaviours. Significant parts of error handling are not specified. In general, for a high degree of interoperability an implementation should in all situations be liberal in what it accepts as input, be careful to not invoke too large scope error handling, and be restrictive in what it transmits as output. It is observed that implementations vary in these respects.",
+      "kind": "技术背景",
+      "basis": "handbook",
+      "source": "handbook-source.md"
+    },
+    {
+      "id": "H096",
+      "section": "7.2.4.8 Mandatory CR",
+      "line": 869,
+      "end": 869,
+      "text": "NBC Interoperability issues may be protocol level issues: a change of the structure of a structured Information Element (IE) may not be compatible with previous structure, making it non-comprehendible in case receiver and transmitter uses different TS versions. Such issue may impact all sub-IEs and possibly superior IEs depending on error handling. In the most serious cases, miscomprehension of some IEs may cause a UE to loose service. NBC protocol level issues are generally avoided for a release in the market. NBC Interoperability issues are more often on functional level, e.g. a clarification CR that clarifies earlier non-specified behaviour or meaning in procedure text or field descriptions may be an editorial clarification for implementations that already interpreted the TS the way the clarification prescribes. The same CR may change the behaviour for another implementation in significant ways which could be interpreted as NBC.",
+      "kind": "技术背景",
+      "basis": "handbook",
+      "source": "handbook-source.md"
+    },
+    {
+      "id": "H097",
+      "section": "7.2.4.8 Mandatory CR",
+      "line": 871,
+      "end": 871,
+      "text": "In principle, if taken to extreme, if very reactive error handling is assumed, any non-editorial CR might have NBC side effects, i.e. may cause interoperability issues in case protocol end points uses different TS versions. Whether a change in a CR is considered NBC or BC is often not determined only by its technical character but judged by comments received at 3GPP WG meetings, assuming that the comments represent the characteristics of most implementations.",
+      "kind": "技术背景",
+      "basis": "handbook",
+      "source": "handbook-source.md"
+    },
+    {
+      "id": "H098",
+      "section": "7.2.4.8 Mandatory CR",
+      "line": 873,
+      "end": 873,
+      "text": "Sometimes a function cannot work at all without correction, i.e. it is broken due to a bug. For such cases, it might not matter whether the correction CR is BC or NBC, as such CR is anyway mandatory to support said function. For changes that are considered NBC, changes are mandatory, to achieve interoperability between both protocol end points (don’t allow different versions).",
+      "kind": "检查项",
+      "basis": "handbook",
+      "source": "handbook-source.md"
+    },
+    {
+      "id": "H099",
+      "section": "7.2.4.8 Mandatory CR",
+      "line": 875,
+      "end": 875,
+      "text": "For each CR, it is intended that compatibility implications can be understood from its cover sheet, e.g. the category of the CR, the interoperability statement and magic sentence, if any.",
+      "kind": "检查项",
+      "basis": "handbook",
+      "source": "handbook-source.md"
+    },
+    {
+      "id": "H100",
+      "section": "7.2.4.8 Mandatory CR",
+      "line": 877,
+      "end": 877,
+      "text": "For Correction CRs for which it is clear that the specified functionality does not work without the CR, or it is clear that there are blocking interoperability issues for the functionality if the CR is not implemented in both/all impacted nodes, then the CR is considered mandatory, and the following text shall be appended to the interoperability statement:",
+      "kind": "检查项",
+      "basis": "handbook",
+      "source": "handbook-source.md"
+    },
+    {
+      "id": "H101",
+      "section": "7.2.4.8 Mandatory CR",
+      "line": 879,
+      "end": 879,
+      "text": "\"This CR is considered mandatory for XX\", where XX may be \"the impacted functionality\" or something more specific.",
+      "kind": "检查项",
+      "basis": "handbook",
+      "source": "handbook-source.md"
+    },
+    {
+      "id": "H102",
+      "section": "7.2.4.9 TEI CR Identifier",
+      "line": 883,
+      "end": 883,
+      "text": "A unique TEI identifier in square brackets [ ] at the end of the CR title on the CR cover sheet is used for TEI Cat.B/C CRs and TEI Cat.F/A CRs that corrects functionality related to one or several earlier TEI Cat.B/C CR.",
+      "kind": "检查项",
+      "basis": "handbook",
+      "source": "handbook-source.md"
+    },
+    {
+      "id": "H103",
+      "section": "7.2.4.9 TEI CR Identifier",
+      "line": 885,
+      "end": 885,
+      "text": "The identifier should be short (max 18 characters) but identify the change in the CR/set of CRs. A new identifier is allocated for New Cat.B/C CRs. Later Cat.F/A CRs use the identifier(s) that was earlier allocated for the related Cat B/C CR(s). TEI identifiers are strings composed of letters (upper and/or lower case), digits (0..9) and underscores (\\_). The usage of hyphens should be avoided.",
+      "kind": "检查项",
+      "basis": "handbook",
+      "source": "handbook-source.md"
+    },
+    {
+      "id": "H104",
+      "section": "7.2.4.9 TEI CR Identifier",
+      "line": 887,
+      "end": 887,
+      "text": "No blanks or special characters (like e.g. :;.,!?<>\"£%^&\\*(){}+=@#~'/\\|) shall be used in TEI identifiers.",
+      "kind": "检查项",
+      "basis": "handbook",
+      "source": "handbook-source.md"
+    },
+    {
+      "id": "H105",
+      "section": "7.2.4.9 TEI CR Identifier",
+      "line": 889,
+      "end": 889,
+      "text": "Cat.F/A CRs for TEI changes which did not have a unique identifier will not get one later, i.e. unique identifiers are not added retroactively.",
+      "kind": "条件规则",
+      "basis": "handbook",
+      "source": "handbook-source.md"
+    },
+    {
+      "id": "H106",
+      "section": "7.2.4.9 TEI CR Identifier",
+      "line": 891,
+      "end": 891,
+      "text": "The originating company creates the TEI identifier and takes care that related CRs in other WGs use the same TEI identifier.",
+      "kind": "检查项",
+      "basis": "handbook",
+      "source": "handbook-source.md"
+    },
+    {
+      "id": "H107",
+      "section": "7.2.4.9 TEI CR Identifier",
+      "line": 893,
+      "end": 893,
+      "text": "Note that the TEI identifier concept is internal to RAN. CRs triggered by Inter-TSG requests shall not use TEI identifiers but they require a proper (new) WI, except if the amount of required work in RAN is small in which case the CR can use the WI from the originating TSG.",
+      "kind": "检查项",
+      "basis": "handbook",
+      "source": "handbook-source.md"
+    },
+    {
+      "id": "H108",
+      "section": "7.2.4.10 CR Coversheet Parser",
+      "line": 897,
+      "end": 897,
+      "text": "The portal has an integrated CR coversheet parser which checks the uploaded CR coversheet field values against the reserved CR coversheet field values. If problems are found, the parser sends an email to the CR author and to MCC. Depending on the problem seriousness, the author may decide the resubmit the CR immediately with a new TDoc number, or alternatively wait until the CR is revised during the meeting, and include the corrections to the new CR version then.",
+      "kind": "检查项",
+      "basis": "handbook",
+      "source": "handbook-source.md"
+    },
+    {
+      "id": "H109",
+      "section": "7.2.4.10 CR Coversheet Parser",
+      "line": 899,
+      "end": 899,
+      "text": "The intention of the coversheet parser is not so much to force CR authors to make immediate CR revisions, but to highlight (recurring) problems in CR coversheets, which could be then avoided in the future.",
+      "kind": "流程背景",
+      "basis": "handbook",
+      "source": "handbook-source.md"
+    },
+    {
+      "id": "H110",
+      "section": "7.2.5 Guidelines on writing a CR",
+      "line": 903,
+      "end": 903,
+      "text": "This clause provides practical advice on how to write a CR. In principle, one should take the whole specification to be modified, copy the CR coversheet to the beginning of this Word file, and then remove the clauses/parts of the specification that are not needed in this CR. Each of the following four steps are explained in more detail below.",
+      "kind": "检查项",
+      "basis": "handbook",
+      "source": "handbook-source.md"
+    },
+    {
+      "id": "H111",
+      "section": "7.2.5 Guidelines on writing a CR",
+      "line": 905,
+      "end": 905,
+      "text": "1) Get the correct CR Cover page and fill the missing fields. The simplest way is to use the pre-filled CR cover page provided by the 3GPP Portal.",
+      "kind": "检查项",
+      "basis": "handbook",
+      "source": "handbook-source.md"
+    },
+    {
+      "id": "H112",
+      "section": "7.2.5 Guidelines on writing a CR",
+      "line": 907,
+      "end": 907,
+      "text": "2) Get the latest version of the spec to be modified, then copy the portal-generated CR cover page and paste it at the beginning of the modified specification.",
+      "kind": "检查项",
+      "basis": "handbook",
+      "source": "handbook-source.md"
+    },
+    {
+      "id": "H113",
+      "section": "7.2.5 Guidelines on writing a CR",
+      "line": 909,
+      "end": 909,
+      "text": "3) Delete all the spec sections not impacted by the CR",
+      "kind": "检查项",
+      "basis": "handbook",
+      "source": "handbook-source.md"
+    },
+    {
+      "id": "H114",
+      "section": "7.2.5 Guidelines on writing a CR",
+      "line": 911,
+      "end": 911,
+      "text": "4) With revision marks: provide all the proposed changes (‘track changes’ enabled in Word).",
+      "kind": "检查项",
+      "basis": "handbook",
+      "source": "handbook-source.md"
+    },
+    {
+      "id": "H115",
+      "section": "7.2.5 Guidelines on writing a CR",
+      "line": 913,
+      "end": 913,
+      "text": "Step 1: Download the pre-filled cover sheet. The download link is in the end of the \"Status\" row.",
+      "kind": "操作方法",
+      "basis": "handbook",
+      "source": "handbook-source.md"
+    },
+    {
+      "id": "H116",
+      "section": "7.2.5 Guidelines on writing a CR",
+      "line": 915,
+      "end": 915,
+      "text": "![](data:image/png;base64...)",
+      "kind": "图示",
+      "basis": "handbook",
+      "source": "handbook-source.md"
+    },
+    {
+      "id": "H117",
+      "section": "7.2.5 Guidelines on writing a CR",
+      "line": 917,
+      "end": 917,
+      "text": "7.2.5-1: Downloading the CR cover sheet",
+      "kind": "图示",
+      "basis": "handbook",
+      "source": "handbook-source.md"
+    },
+    {
+      "id": "H118",
+      "section": "7.2.5 Guidelines on writing a CR",
+      "line": 919,
+      "end": 919,
+      "text": "Step 2: Copy the CR cover page to the beginning of the specification:",
+      "kind": "操作方法",
+      "basis": "handbook",
+      "source": "handbook-source.md"
+    },
+    {
+      "id": "H119",
+      "section": "7.2.5 Guidelines on writing a CR",
+      "line": 921,
+      "end": 921,
+      "text": "a) Open the specification and put the cursor on page 1 before the first section break (directly after the 3GPP header)",
+      "kind": "操作方法",
+      "basis": "handbook",
+      "source": "handbook-source.md"
+    },
+    {
+      "id": "H120",
+      "section": "7.2.5 Guidelines on writing a CR",
+      "line": 923,
+      "end": 923,
+      "text": "b) Ctl-Shift-Home in order to mark the part before",
+      "kind": "操作方法",
+      "basis": "handbook",
+      "source": "handbook-source.md"
+    },
+    {
+      "id": "H121",
+      "section": "7.2.5 Guidelines on writing a CR",
+      "line": 925,
+      "end": 925,
+      "text": "c) Ctrl-x in order to temporarily remove this part",
+      "kind": "操作方法",
+      "basis": "handbook",
+      "source": "handbook-source.md"
+    },
+    {
+      "id": "H122",
+      "section": "7.2.5 Guidelines on writing a CR",
+      "line": 927,
+      "end": 927,
+      "text": "d) Alt-ibn Enter in order to insert a break (section break next page)",
+      "kind": "操作方法",
+      "basis": "handbook",
+      "source": "handbook-source.md"
+    },
+    {
+      "id": "H123",
+      "section": "7.2.5 Guidelines on writing a CR",
+      "line": 929,
+      "end": 929,
+      "text": "e) Ctrl-v in order to put back the temporarily removed part",
+      "kind": "操作方法",
+      "basis": "handbook",
+      "source": "handbook-source.md"
+    },
+    {
+      "id": "H124",
+      "section": "7.2.5 Guidelines on writing a CR",
+      "line": 931,
+      "end": 931,
+      "text": "f) Open the CR cover sheet",
+      "kind": "操作方法",
+      "basis": "handbook",
+      "source": "handbook-source.md"
+    },
+    {
+      "id": "H125",
+      "section": "7.2.5 Guidelines on writing a CR",
+      "line": 933,
+      "end": 933,
+      "text": "g) Ctrl-a, Ctrl-c in order to copy everything from the CR cover sheet",
+      "kind": "操作方法",
+      "basis": "handbook",
+      "source": "handbook-source.md"
+    },
+    {
+      "id": "H126",
+      "section": "7.2.5 Guidelines on writing a CR",
+      "line": 935,
+      "end": 935,
+      "text": "h) Put the cursor into the specification on the first page",
+      "kind": "操作方法",
+      "basis": "handbook",
+      "source": "handbook-source.md"
+    },
+    {
+      "id": "H127",
+      "section": "7.2.5 Guidelines on writing a CR",
+      "line": 937,
+      "end": 937,
+      "text": "i) Ctrl-v to paste the CR cover sheet into the specification.",
+      "kind": "操作方法",
+      "basis": "handbook",
+      "source": "handbook-source.md"
+    },
+    {
+      "id": "H128",
+      "section": "7.2.5 Guidelines on writing a CR",
+      "line": 939,
+      "end": 939,
+      "text": "Step 3: Delete all the specification clauses not impacted by the CR",
+      "kind": "检查项",
+      "basis": "handbook",
+      "source": "handbook-source.md"
+    },
+    {
+      "id": "H129",
+      "section": "7.2.5 Guidelines on writing a CR",
+      "line": 941,
+      "end": 941,
+      "text": "Step 4: Provide all the proposed changes with revision marks",
+      "kind": "检查项",
+      "basis": "handbook",
+      "source": "handbook-source.md"
+    },
+    {
+      "id": "H130",
+      "section": "7.2.5 Guidelines on writing a CR",
+      "line": 943,
+      "end": 943,
+      "text": "- This step should be done with Track Changes enabled",
+      "kind": "检查项",
+      "basis": "handbook",
+      "source": "handbook-source.md"
+    },
+    {
+      "id": "H131",
+      "section": "7.2.5 Guidelines on writing a CR",
+      "line": 945,
+      "end": 945,
+      "text": "![](data:image/png;base64...)",
+      "kind": "图示",
+      "basis": "handbook",
+      "source": "handbook-source.md"
+    },
+    {
+      "id": "H132",
+      "section": "7.2.5 Guidelines on writing a CR",
+      "line": 947,
+      "end": 947,
+      "text": "7.2.5-2: Enable \"Track Changes\"",
+      "kind": "图示",
+      "basis": "handbook",
+      "source": "handbook-source.md"
+    },
+    {
+      "id": "H133",
+      "section": "7.2.5 Guidelines on writing a CR",
+      "line": 949,
+      "end": 949,
+      "text": "Other issues on CR implementation:",
+      "kind": "引导语",
+      "basis": "handbook",
+      "source": "handbook-source.md"
+    },
+    {
+      "id": "H134",
+      "section": "7.2.5 Guidelines on writing a CR",
+      "line": 951,
+      "end": 951,
+      "text": "- Remove comments from the final version.",
+      "kind": "检查项",
+      "basis": "handbook",
+      "source": "handbook-source.md"
+    },
+    {
+      "id": "H135",
+      "section": "7.2.5 Guidelines on writing a CR",
+      "line": 953,
+      "end": 953,
+      "text": "- The impacted clauses have to be in the correct numerical order.",
+      "kind": "检查项",
+      "basis": "handbook",
+      "source": "handbook-source.md"
+    },
+    {
+      "id": "H136",
+      "section": "7.2.5 Guidelines on writing a CR",
+      "line": 955,
+      "end": 955,
+      "text": "- No changes on changes. The text is either added or removed but not both.",
+      "kind": "检查项",
+      "basis": "handbook",
+      "source": "handbook-source.md"
+    },
+    {
+      "id": "H137",
+      "section": "7.2.5 Guidelines on writing a CR",
+      "line": 957,
+      "end": 957,
+      "text": "- Use revision marks to show the changes to the specification. Do not use underlining, highlighting or coloured fonts.",
+      "kind": "检查项",
+      "basis": "handbook",
+      "source": "handbook-source.md"
+    },
+    {
+      "id": "H138",
+      "section": "7.2.5 Guidelines on writing a CR",
+      "line": 959,
+      "end": 959,
+      "text": "- it is preferable to show only one \"tracking user\"",
+      "kind": "检查项",
+      "basis": "handbook",
+      "source": "handbook-source.md"
+    },
+    {
+      "id": "H139",
+      "section": "7.2.5 Guidelines on writing a CR",
+      "line": 961,
+      "end": 961,
+      "text": "- this can achieved by using Word \"compare\" with two files:",
+      "kind": "操作方法",
+      "basis": "handbook",
+      "source": "handbook-source.md"
+    },
+    {
+      "id": "H140",
+      "section": "7.2.5 Guidelines on writing a CR",
+      "line": 963,
+      "end": 963,
+      "text": "- one with all tracked changes rejected",
+      "kind": "操作方法",
+      "basis": "handbook",
+      "source": "handbook-source.md"
+    },
+    {
+      "id": "H141",
+      "section": "7.2.5 Guidelines on writing a CR",
+      "line": 965,
+      "end": 965,
+      "text": "- one with all tracked changes accepted",
+      "kind": "操作方法",
+      "basis": "handbook",
+      "source": "handbook-source.md"
+    },
+    {
+      "id": "H142",
+      "section": "7.2.5 Guidelines on writing a CR",
+      "line": 967,
+      "end": 967,
+      "text": "=> the result will be a CR with revision marks showing only a single user",
+      "kind": "操作方法",
+      "basis": "handbook",
+      "source": "handbook-source.md"
+    },
+    {
+      "id": "H143",
+      "section": "7.2.5 Guidelines on writing a CR",
+      "line": 969,
+      "end": 969,
+      "text": "Checks for the CR correctness:",
+      "kind": "引导语",
+      "basis": "handbook",
+      "source": "handbook-source.md"
+    },
+    {
+      "id": "H144",
+      "section": "7.2.5 Guidelines on writing a CR",
+      "line": 971,
+      "end": 971,
+      "text": "1) Check the revision marks",
+      "kind": "引导语",
+      "basis": "handbook",
+      "source": "handbook-source.md"
+    },
+    {
+      "id": "H145",
+      "section": "7.2.5 Guidelines on writing a CR",
+      "line": 973,
+      "end": 973,
+      "text": "a) Go to Review/Tracking/select \"Original\"",
+      "kind": "操作方法",
+      "basis": "handbook",
+      "source": "handbook-source.md"
+    },
+    {
+      "id": "H146",
+      "section": "7.2.5 Guidelines on writing a CR",
+      "line": 975,
+      "end": 975,
+      "text": "![](data:image/png;base64...)",
+      "kind": "图示",
+      "basis": "handbook",
+      "source": "handbook-source.md"
+    },
+    {
+      "id": "H147",
+      "section": "7.2.5 Guidelines on writing a CR",
+      "line": 977,
+      "end": 977,
+      "text": "7.2.5-3: Show the original unmodified text",
+      "kind": "图示",
+      "basis": "handbook",
+      "source": "handbook-source.md"
+    },
+    {
+      "id": "H148",
+      "section": "7.2.5 Guidelines on writing a CR",
+      "line": 979,
+      "end": 979,
+      "text": "=> The screen will show the unmodified text of the impacted clause of the latest version of the specification. If not, there is a problem with the CR.",
+      "kind": "检查项",
+      "basis": "handbook",
+      "source": "handbook-source.md"
+    },
+    {
+      "id": "H149",
+      "section": "7.2.5 Guidelines on writing a CR",
+      "line": 981,
+      "end": 981,
+      "text": "b) Go to Review/Tracking/select \"Simple Markup\"",
+      "kind": "操作方法",
+      "basis": "handbook",
+      "source": "handbook-source.md"
+    },
+    {
+      "id": "H150",
+      "section": "7.2.5 Guidelines on writing a CR",
+      "line": 983,
+      "end": 983,
+      "text": "![](data:image/png;base64...)",
+      "kind": "图示",
+      "basis": "handbook",
+      "source": "handbook-source.md"
+    },
+    {
+      "id": "H151",
+      "section": "7.2.5 Guidelines on writing a CR",
+      "line": 985,
+      "end": 985,
+      "text": "7.2.5-4: Show the final text without revision marks",
+      "kind": "图示",
+      "basis": "handbook",
+      "source": "handbook-source.md"
+    },
+    {
+      "id": "H152",
+      "section": "7.2.5 Guidelines on writing a CR",
+      "line": 987,
+      "end": 987,
+      "text": "=> The screen will show the final modified text of the impacted clause. If not, there is a problem with the CR.",
+      "kind": "检查项",
+      "basis": "handbook",
+      "source": "handbook-source.md"
+    },
+    {
+      "id": "H153",
+      "section": "7.2.5 Guidelines on writing a CR",
+      "line": 989,
+      "end": 989,
+      "text": "2) Check that the CR uses correct 3GPP styles only:",
+      "kind": "检查项",
+      "basis": "handbook",
+      "source": "handbook-source.md"
+    },
+    {
+      "id": "H154",
+      "section": "7.2.5 Guidelines on writing a CR",
+      "line": 991,
+      "end": 991,
+      "text": "- Select File/Options/Advanced.",
+      "kind": "操作方法",
+      "basis": "handbook",
+      "source": "handbook-source.md"
+    },
+    {
+      "id": "H155",
+      "section": "7.2.5 Guidelines on writing a CR",
+      "line": 993,
+      "end": 993,
+      "text": "- In the \"Display\" section, set 2cm for \"Style area pane width in Draft and Outline views\".",
+      "kind": "操作方法",
+      "basis": "handbook",
+      "source": "handbook-source.md"
+    },
+    {
+      "id": "H156",
+      "section": "7.2.5 Guidelines on writing a CR",
+      "line": 995,
+      "end": 995,
+      "text": "- Then, in the \"View\" tab, select \"Draft\".",
+      "kind": "操作方法",
+      "basis": "handbook",
+      "source": "handbook-source.md"
+    },
+    {
+      "id": "H157",
+      "section": "7.2.5 Guidelines on writing a CR",
+      "line": 997,
+      "end": 997,
+      "text": "Now a narrow \"Style area pane\" is displayed in the left edge of the CR. Please check that the styles shown are correct 3GPP style:",
+      "kind": "检查项",
+      "basis": "handbook",
+      "source": "handbook-source.md"
+    },
+    {
+      "id": "H158",
+      "section": "7.2.5 Guidelines on writing a CR",
+      "line": 999,
+      "end": 999,
+      "text": "![](data:image/png;base64...)",
+      "kind": "图示",
+      "basis": "handbook",
+      "source": "handbook-source.md"
+    },
+    {
+      "id": "H159",
+      "section": "7.2.5 Guidelines on writing a CR",
+      "line": 1001,
+      "end": 1001,
+      "text": "7.2.5-5: Style area pane",
+      "kind": "图示",
+      "basis": "handbook",
+      "source": "handbook-source.md"
+    },
+    {
+      "id": "H160",
+      "section": "7.2.5 Guidelines on writing a CR",
+      "line": 1003,
+      "end": 1003,
+      "text": "NOTE: There is also a very good document from Ericsson on \"RRC CR Guidelines\" in R2-2503171 [6]. This document explains how to write CRs which contain ASN.1 code.",
+      "kind": "检查项",
+      "basis": "handbook",
+      "source": "handbook-source.md"
+    },
+    {
+      "id": "H161",
+      "section": "7.2.6 Running CRs",
+      "line": 1007,
+      "end": 1007,
+      "text": "A running CR is a RAN2 concept. It is a draftCR (though it can also submitted as a CR) which contains all changes needed to introduce a feature to a specification. Typically, a running CR collects the necessary changes for a feature over several RAN2 meeting periods, and it is then submitted as a \"real\" CR for agreement just before a release freeze.",
+      "kind": "检查项",
+      "basis": "handbook",
+      "source": "handbook-source.md"
+    },
+    {
+      "id": "H162",
+      "section": "7.2.6 Running CRs",
+      "line": 1009,
+      "end": 1009,
+      "text": "A running CR is typically a cat B or a cat C CR.",
+      "kind": "检查项",
+      "basis": "handbook",
+      "source": "handbook-source.md"
+    },
+    {
+      "id": "H163",
+      "section": "7.2.6 Running CRs",
+      "line": 1011,
+      "end": 1011,
+      "text": "Since a running CR is a working document, the coversheet details do not need to be strictly enforced in intermediate versions. The following text provide some guidelines, but it is up to the running CR rapporteur to decide how to use these guidelines.",
+      "kind": "检查项",
+      "basis": "handbook",
+      "source": "handbook-source.md"
+    },
+    {
+      "id": "H164",
+      "section": "7.2.6 Running CRs",
+      "line": 1013,
+      "end": 1013,
+      "text": "Comments by the editor (i.e. Editor's Notes) can exist in running CRs though it is up to the running CR editor to decide if they are used. Editor's Notes should be removed from the final CR. That is, frozen specifications should not have any Editor's Notes in them anymore. If the specification rapporteur believes there are still open issues requiring further discussion, it is possible to create a separate open issues list into which the existing Editor's Notes can be transferred.",
+      "kind": "检查项",
+      "basis": "handbook",
+      "source": "handbook-source.md"
+    },
+    {
+      "id": "H165",
+      "section": "7.2.6 Running CRs",
+      "line": 1015,
+      "end": 1015,
+      "text": "For specifications containing ASN.1, Editor's Notes can be kept in the specification until the ASN.1 freeze.",
+      "kind": "检查项",
+      "basis": "handbook",
+      "source": "handbook-source.md"
+    },
+    {
+      "id": "H166",
+      "section": "7.2.6 Running CRs",
+      "line": 1017,
+      "end": 1017,
+      "text": "A running CR editor should submit a new endorsed version of the running CR before each meeting. This CR should contain only revision marks from a single user; or if the running CR editor had made further changes over the endorsed version such as fixing typos or adding some parameters, those should be shown with a different set of revision marks (i.e. a different user). Further changes during the meeting should be added with different revision marks (using company names). This can lead to changes-on-changes and it is up to the rapporteur to decide how the endorsed version shows these. However, changes on changes and multiple different revision marks should be removed by the rapporteur submission to the next meeting.",
+      "kind": "检查项",
+      "basis": "handbook",
+      "source": "handbook-source.md"
+    },
+    {
+      "id": "H167",
+      "section": "7.2.6 Running CRs",
+      "line": 1019,
+      "end": 1019,
+      "text": "Running CRs can be either of type draftCR or CR. However, the running CR type should not be changed back and forth (e.g., draftCR -> CR -> draftCR) during its development path. The final submitted version should be of type CR though.",
+      "kind": "检查项",
+      "basis": "handbook",
+      "source": "handbook-source.md"
+    },
+    {
+      "id": "H168",
+      "section": "7.2.7 Common mistakes in CRs",
+      "line": 1023,
+      "end": 1023,
+      "text": "There are some recurring errors in CR contents which take a lot of time to fix during the implementation. This list includes:",
+      "kind": "引导语",
+      "basis": "handbook",
+      "source": "handbook-source.md"
+    },
+    {
+      "id": "H169",
+      "section": "7.2.7 Common mistakes in CRs",
+      "line": 1025,
+      "end": 1025,
+      "text": "- The new fields in information element field descriptions shall be added in alphabetical order.",
+      "kind": "检查项",
+      "basis": "handbook",
+      "source": "handbook-source.md"
+    },
+    {
+      "id": "H170",
+      "section": "7.2.7 Common mistakes in CRs",
+      "line": 1027,
+      "end": 1027,
+      "text": "- In pseudocode descriptions, e.g.,",
+      "kind": "检查项",
+      "basis": "handbook",
+      "source": "handbook-source.md"
+    },
+    {
+      "id": "H171",
+      "section": "7.2.7 Common mistakes in CRs",
+      "line": 1029,
+      "end": 1029,
+      "text": "\"1> If the UE supports PSCell mobility history information and upon addition of a PSCell:\", the \"1>\" part and the remaining part text part \" If the UE supports…\" are separated with one tab, not with a space(s).",
+      "kind": "检查项",
+      "basis": "handbook",
+      "source": "handbook-source.md"
+    },
+    {
+      "id": "H172",
+      "section": "7.2.7 Common mistakes in CRs",
+      "line": 1031,
+      "end": 1031,
+      "text": "- Similarly a \"NOTE:\" has to be followed by a tab - not by a space, not by 2 tabs",
+      "kind": "检查项",
+      "basis": "handbook",
+      "source": "handbook-source.md"
+    },
+    {
+      "id": "H173",
+      "section": "7.2.7 Common mistakes in CRs",
+      "line": 1033,
+      "end": 1033,
+      "text": "- Do not use autobullets in lists",
+      "kind": "检查项",
+      "basis": "handbook",
+      "source": "handbook-source.md"
+    },
+    {
+      "id": "H174",
+      "section": "7.2.7 Common mistakes in CRs",
+      "line": 1035,
+      "end": 1035,
+      "text": "- New figures should be visible in the \"Draft\" mode in MS Word, not only in the \"Print Layout\" mode.",
+      "kind": "检查项",
+      "basis": "handbook",
+      "source": "handbook-source.md"
+    },
+    {
+      "id": "H175",
+      "section": "7.2.7 Common mistakes in CRs",
+      "line": 1037,
+      "end": 1037,
+      "text": "- Add/modify clauses in the correct numerical order, i.e., in the same order as they exist in the specification.",
+      "kind": "检查项",
+      "basis": "handbook",
+      "source": "handbook-source.md"
+    },
+    {
+      "id": "H176",
+      "section": "7.2.8 Working with RRC specifications",
+      "line": 1041,
+      "end": 1041,
+      "text": "The NR RRC specification (38.331) is very large and difficult to work with. Drafting 38.331 CRs has become a time-consuming task.",
+      "kind": "性能建议",
+      "basis": "handbook",
+      "source": "handbook-source.md"
+    },
+    {
+      "id": "H177",
+      "section": "7.2.8 Working with RRC specifications",
+      "line": 1043,
+      "end": 1043,
+      "text": "The workaround is to remove the header part from the specification.",
+      "kind": "性能建议",
+      "basis": "handbook",
+      "source": "handbook-source.md"
+    },
+    {
+      "id": "H178",
+      "section": "7.2.8 Working with RRC specifications",
+      "line": 1045,
+      "end": 1045,
+      "text": "1. Delete the header from the document",
+      "kind": "性能建议",
+      "basis": "handbook",
+      "source": "handbook-source.md"
+    },
+    {
+      "id": "H179",
+      "section": "7.2.8 Working with RRC specifications",
+      "line": 1047,
+      "end": 1047,
+      "text": "2. Save and close the document",
+      "kind": "性能建议",
+      "basis": "handbook",
+      "source": "handbook-source.md"
+    },
+    {
+      "id": "H180",
+      "section": "7.2.8 Working with RRC specifications",
+      "line": 1049,
+      "end": 1049,
+      "text": "3. Wait while Word saves the document",
+      "kind": "性能建议",
+      "basis": "handbook",
+      "source": "handbook-source.md"
+    },
+    {
+      "id": "H181",
+      "section": "7.2.8 Working with RRC specifications",
+      "line": 1051,
+      "end": 1051,
+      "text": "4. Open the RRC specification. Now it can be read/edited/saved without long delays.",
+      "kind": "性能建议",
+      "basis": "handbook",
+      "source": "handbook-source.md"
+    },
+    {
+      "id": "H182",
+      "section": "7.2.8 Working with RRC specifications",
+      "line": 1053,
+      "end": 1053,
+      "text": "Note that at least for the moment the header part has to remain in the 38.331 specification. That is, the MCC officer will add the header back to the RRC specification before the new version is uploaded and thus you have to remove it again every time you start to work with a new RRC specification version.",
+      "kind": "性能建议",
+      "basis": "handbook",
+      "source": "handbook-source.md"
+    },
+    {
+      "id": "X01",
+      "section": "输入清单与范围",
+      "kind": "补充检查",
+      "basis": "操作检查",
+      "text": "每个输入已登记、哈希；区分 CR、非 CR、解析失败及未包含的关联 CR。",
+      "source": "review-method.md"
+    },
+    {
+      "id": "X02",
+      "section": "模板号及主要字段",
+      "kind": "补充检查",
+      "basis": "官方模板",
+      "text": "实际下载适用的官方模板，核对正文模板号及字段；保留 URL、日期、哈希和适用时点。",
+      "source": "review-method.md"
+    },
+    {
+      "id": "X03",
+      "section": "模板正文提示",
+      "kind": "补充检查",
+      "basis": "官方模板",
+      "text": "检查受影响条款上下文、分隔符及 Forge 等字段的适用性；区别模板提示和 handbook 硬性要求。",
+      "source": "review-method.md"
+    },
+    {
+      "id": "X04",
+      "section": "规范声明版本与时点",
+      "kind": "补充检查",
+      "basis": "handbook §7.1/§7.2",
+      "text": "分开核验封面 Current version、实际正文来源及目标提交时可用版本。",
+      "source": "review-method.md"
+    },
+    {
+      "id": "X05",
+      "section": "Original 段落及完整表格基线",
+      "kind": "补充检查",
+      "basis": "基线检查",
+      "text": "在正确条款中逐段及整表对比，检查无修订的漏行、缺表项、空格和标点差异。",
+      "source": "review-method.md"
+    },
+    {
+      "id": "X06",
+      "section": "修订及格式覆盖边界",
+      "kind": "补充检查",
+      "basis": "操作检查",
+      "text": "除正文外检查页眉页脚、评论、文本框及结构修订；处理解析器警告，不能把逻辑文本当完整 Word 修订还原。",
+      "source": "review-method.md"
+    },
+    {
+      "id": "X07",
+      "section": "实际页面显示",
+      "kind": "补充检查",
+      "basis": "可视检查",
+      "text": "渲染 CR 原稿检查页眉、分页、表格、编号、图和文字显示；未渲染明确待确认。",
+      "source": "review-method.md"
+    },
+    {
+      "id": "X08",
+      "section": "portal 类型及历史",
+      "kind": "补充检查",
+      "basis": "handbook §7.3",
+      "text": "核对 CR/draftCR/pCR/CR pack 类型、预约和修订历史；文件名 draft 不能证明类型。",
+      "source": "review-method.md"
+    },
+    {
+      "id": "X09",
+      "section": "会议提交条件",
+      "kind": "补充检查",
+      "basis": "handbook §4/§5",
+      "text": "根据目标会议核对截止时间、议题、提交包装、草稿与同意稿流程；无会议信息列待确认或按范围不适用。",
+      "source": "review-method.md"
+    },
+    {
+      "id": "X10",
+      "section": "公司及会议共识",
+      "kind": "补充检查",
+      "basis": "handbook §4/§7.3",
+      "text": "核对来源公司、共同署名、资格、TDoc 状态和批准依据；无法从封面文本证明。",
+      "source": "review-method.md"
+    },
+    {
+      "id": "X11",
+      "section": "ASN.1 与 RIL",
+      "kind": "补充检查",
+      "basis": "handbook §8",
+      "text": "涉及 ASN.1 时按第8章另建子清单，核对定义、扩展兼容性及适用审查流程；无改动说明不适用依据。",
+      "source": "review-method.md"
+    },
+    {
+      "id": "X12",
+      "section": "原始 WI 和跨 Release 链",
+      "kind": "补充检查",
+      "basis": "handbook §4.3/§7.2",
+      "text": "定位起源 CR/WI、Category 依据和镜像差异；一份 CR 未给关联文稿时不猜其他版本。",
+      "source": "review-method.md"
+    },
+    {
+      "id": "X13",
+      "section": "主张与修改对应",
+      "kind": "补充检查",
+      "basis": "技术初审",
+      "text": "Reason、Summary、Consequences 与所有 Accepted 改动逐项对应；核查全称主张、例外和未实现的承诺。",
+      "source": "review-method.md"
+    },
+    {
+      "id": "X14",
+      "section": "兼容性及适用场景",
+      "kind": "补充检查",
+      "basis": "技术初审",
+      "text": "验证旧 UE/新网络、新 UE/旧网络、模式和能力适用条件；ASN.1 不变不能替代分析。",
+      "source": "review-method.md"
+    },
+    {
+      "id": "X15",
+      "section": "关联条款与规范依赖",
+      "kind": "补充检查",
+      "basis": "技术初审",
+      "text": "核对相关 IE、表项、过程、核心/测试/O&M 规范依赖；存在同包 CR 不等于一定有实施依赖。",
+      "source": "review-method.md"
+    },
+    {
+      "id": "X16",
+      "section": "独立问题和报告验收",
+      "kind": "补充检查",
+      "basis": "操作检查",
+      "text": "同一缺陷关联多条规则只计一次；引文可追溯、原件哈希不变、筛选链接和窄屏可读。",
+      "source": "review-method.md"
+    },
+    {
+      "id": "X17",
+      "section": "封面日期有效性",
+      "kind": "补充检查",
+      "basis": "元数据一致性审查；具体强制要求以适用 handbook、官方模板及会议/Portal 记录为准",
+      "text": "读取 Date 原文及位置，核对字段是否填写、是否仍为模板/旧稿占位、是否为有效日历日期；存在月日歧义时结合适用官方模板及来源确认，不擅自规定唯一日期格式。",
+      "source": "front-matter.md"
+    },
+    {
+      "id": "X18",
+      "section": "封面日期与提交时点",
+      "kind": "补充检查",
+      "basis": "元数据一致性审查；具体强制要求以适用 handbook、官方模板及会议/Portal 记录为准",
+      "text": "将 Date、会议起止日期、目标提交时间及已确认的修订历史分别记录并交叉核对；未来日期、会议前后日期及跨年情况按上下文判断，不把会议首日或本机今天强制当 Date 正确值。无法解释的时序列待确认。",
+      "source": "front-matter.md"
+    },
+    {
+      "id": "X19",
+      "section": "文首会议信息",
+      "kind": "补充检查",
+      "basis": "元数据一致性审查；具体强制要求以适用 handbook、官方模板及会议/Portal 记录为准",
+      "text": "核对文首 WG 名称、会议编号（含 bis/后缀）、会议日期范围、地点或线上形式（出现时）与官方会议详情/通知；识别复制旧稿遗留。正式信息不可获取时列待确认，不凭记忆判通过。",
+      "source": "front-matter.md"
+    },
+    {
+      "id": "X20",
+      "section": "TDoc 编号与官方登记",
+      "kind": "补充检查",
+      "basis": "元数据一致性审查；具体强制要求以适用 handbook、官方模板及会议/Portal 记录为准",
+      "text": "核对文首 TDoc 的组别前缀、年份及流水号格式、连字符和空格、顶行位置；与文件名/压缩包、目标会议及 Portal 或官方文稿清单核对。区分格式合规和实际已分配；草稿占位记提交前补齐，不能当真实文稿号。跨年预约/会议须查证，不能仅凭年份不同判错。",
+      "source": "front-matter.md"
+    },
+    {
+      "id": "X21",
+      "section": "修订来源和编号关系",
+      "kind": "补充检查",
+      "basis": "元数据一致性审查；具体强制要求以适用 handbook、官方模板及会议/Portal 记录为准",
+      "text": "出现 revision of、revises、supersedes 或类似文首说明时，核对引用 TDoc 是否存在、关联会议及实际修订链；区分 TDoc 号、CR 四位号、CR Rev 和规范版本，不按流水号推导 CR Rev。无该说明且无要求时可不适用。",
+      "source": "front-matter.md"
+    },
+    {
+      "id": "X22",
+      "section": "文首与封面跨位置一致性",
+      "kind": "补充检查",
+      "basis": "元数据一致性审查；具体强制要求以适用 handbook、官方模板及会议/Portal 记录为准",
+      "text": "核对文首、封面表格、页眉页脚及文件名中重复的会议号、TDoc、日期、标题、规范号和版本。相同含义字段才要求一致；会议日期、Date、文稿修订时间不强行相等。各 Release/独立文稿应有独立身份，镜像 CR 不应误复用同一个真实 TDoc。",
+      "source": "front-matter.md"
+    }
+  ]
+}

@@ -1,0 +1,144 @@
+{
+  "package": "cr-review-lj",
+  "generated_at": "2026-12-09T08:06:01Z",
+  "bundled_handbook": "R2 Handbook 05/2026",
+  "file_count": 27,
+  "scope": "Hashes prove this copy is byte-identical to what was tested. They do not prove the bundled handbook is the latest version.",
+  "files": [
+    {
+      "path": "agents/openai.yaml",
+      "bytes": 485,
+      "sha256": "b68e20b25aa4c099b79bdbd205891c563de60461207b052473c01c80f91a0925"
+    },
+    {
+      "path": "assets/content-example.json",
+      "bytes": 807,
+      "sha256": "bd11e923b166c35aa4293a353785bba20d373fd5e98e9b77fa761b82c97082e9"
+    },
+    {
+      "path": "assets/README.md",
+      "bytes": 292,
+      "sha256": "723191887611e13211490e00d2c93f7967dd4875fb47fb5b783a7b24b6015f0a"
+    },
+    {
+      "path": "PORTABLE.md",
+      "bytes": 1197,
+      "sha256": "a4351a6c2f400e5af891c9fc65b8a5e2ce2e6cf5bffa92d521a4d3ff409e920a"
+    },
+    {
+      "path": "references/check-groups.json",
+      "bytes": 7354,
+      "sha256": "15848692981f22722140f716a0dc2e5e80252c448320c4096ef83c07ee25dbdd"
+    },
+    {
+      "path": "references/front-matter.md",
+      "bytes": 2739,
+      "sha256": "65a831aa32f25a348706556edea6192469153c5ea5d542af12afb9a76c745c0a"
+    },
+    {
+      "path": "references/handbook-source.md",
+      "bytes": 110380,
+      "sha256": "fb12b36ca19f370bbc61e4d97594ca5bf44fef55f2fc64731f6746fb3becc3aa"
+    },
+    {
+      "path": "references/handbook-update.md",
+      "bytes": 3968,
+      "sha256": "e6dd5e0b0273736ed9ca874cb706060a6b1e298db45eec83987e688a922d6196"
+    },
+    {
+      "path": "references/operations.md",
+      "bytes": 6855,
+      "sha256": "91f442e12563ef11846686ca32acc479917c44c277179e7138bcc780d1175446"
+    },
+    {
+      "path": "references/pitfalls.md",
+      "bytes": 4490,
+      "sha256": "347e30f28e88a65043d43a39b9728bdb3f7705dfbbc5bd008304a4b3a10e9976"
+    },
+    {
+      "path": "references/r2-handbook-05-26.docx",
+      "bytes": 263202,
+      "sha256": "4349fe863a604485e1fc0b1c191f4e7ef061d44339a9cc4768e674b6c3352af2"
+    },
+    {
+      "path": "references/review-method.md",
+      "bytes": 5248,
+      "sha256": "8eba73f424ed3004f9c703ce6f6a46aa2cb729a172512fb61d8fd9e6d7c99a3c"
+    },
+    {
+      "path": "references/rules-v1.json",
+      "bytes": 75303,
+      "sha256": "ac8f3e3c71f50c3a6d1ddd71733f7495fd297fc6c31c31e328577ab5dd7d7374"
+    },
+    {
+      "path": "references/rules.json",
+      "bytes": 75198,
+      "sha256": "7882816e4d0ddd90cdcd9bb5e72aa77f5af09b4917d00fd997e3b867485a0d80"
+    },
+    {
+      "path": "references/style.md",
+      "bytes": 4867,
+      "sha256": "0736ff4b536037f2d43d1bcf1dba180153486facf032cb57e1fea3b7b0a65fab"
+    },
+    {
+      "path": "requirements.txt",
+      "bytes": 10,
+      "sha256": "a3abb21f79835bc50a082e3df839b13d0a797e2efc2e3df4d3c71fb63f959863"
+    },
+    {
+      "path": "scripts/cr_review.py",
+      "bytes": 57962,
+      "sha256": "ec404cf25cf2e2bc4c7174ca00d9343fe0db76973fd0988d788c1f0e3e4f6497"
+    },
+    {
+      "path": "scripts/legacy_report.py",
+      "bytes": 7192,
+      "sha256": "e985e075d67cbb4f5d63d71976af0fcc9eb07e450ecb01751fb496ffea6dee04"
+    },
+    {
+      "path": "scripts/make_manifest.py",
+      "bytes": 6064,
+      "sha256": "3df32b20bb629e67005cdb2138c8755bda686e5a2a716299987311a1eb30732f"
+    },
+    {
+      "path": "scripts/render_plain.py",
+      "bytes": 26255,
+      "sha256": "328d9f550194e7453cff8f094ca15e95dae39c1f2d9c0c9cf0ddad4543d8a038"
+    },
+    {
+      "path": "scripts/selfcheck.py",
+      "bytes": 11102,
+      "sha256": "291ce0bfd0b042fb64d58dd524441180798a1342b3a63f899552449c87f7f32d"
+    },
+    {
+      "path": "scripts/test_cr_review.py",
+      "bytes": 9896,
+      "sha256": "0f55359ff1274355c35ce94f21a77ba78851f243d2495eb2429eb8870976f777"
+    },
+    {
+      "path": "scripts/test_make_manifest.py",
+      "bytes": 8730,
+      "sha256": "2f0b8519003d6e834079d794d0ad46948e8d64af4ad59affd10f0b1795495957"
+    },
+    {
+      "path": "scripts/test_render_plain.py",
+      "bytes": 15824,
+      "sha256": "94b91eadd253d11a5e99aeab16a6c4924bba0864a2a34e48f08fd6457bb00f72"
+    },
+    {
+      "path": "selfcheck.cmd",
+      "bytes": 596,
+      "sha256": "7e896123650e8941bce92f06fba3731faa92e9498638cae3d0340f1320741660"
+    },
+    {
+      "path": "selfcheck.sh",
+      "bytes": 633,
+      "sha256": "396c82d604c9597248dad27f1d3612b1043a0c0ac4f5c7fee796a9fc553363c6"
+    },
+    {
+      "path": "SKILL.md",
+      "bytes": 2831,
+      "sha256": "e63b666cd9067ab008cd9b13865c7f3f96da1845a31978551b286d78625e9432"
+    }
+  ]
+}

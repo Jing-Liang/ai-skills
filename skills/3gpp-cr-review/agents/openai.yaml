@@ -1,0 +1,4 @@
+interface:
+  display_name: "3GPP RAN2 CR 审查 (v2)"
+  short_description: "按 R2 Handbook 的 24 个检查组审查 CR，输出带顶部提交判定、可打勾修稿清单与一键复制改法的 v2 中文 HTML 报告"
+  default_prompt: "使用 3gpp-cr-review 审查附件中的 CR：先核验适用 R2 Handbook 与规范基线，跑 prepare 后按检查组填写 review.json，最后用 render_plain 输出 v2 交互式 HTML 报告与完整规则覆盖矩阵；原件保持不动。"
