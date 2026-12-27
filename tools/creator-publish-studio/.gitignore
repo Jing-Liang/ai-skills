@@ -1,0 +1,11 @@
+.venv/
+__pycache__/
+*.db
+*.db-*
+*.log
+.DS_Store
+studio_app/.thumb_cache/
+ops_center/qr_live/
+projects/
+cover_factory/fonts/
+cover_factory/bin/

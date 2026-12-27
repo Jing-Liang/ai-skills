@@ -1,0 +1,22 @@
+{
+  "name": "Publish Studio · 蓝移创作控制台",
+  "short_name": "Publish Studio",
+  "description": "多平台内容发布、跨平台数据汇总与评论聚合控制台",
+  "start_url": "/?view=ops",
+  "display": "standalone",
+  "background_color": "#f4f6f9",
+  "theme_color": "#1868ff",
+  "icons": [
+    {
+      "src": "/icon-180.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<title>Editorial Cinema Cover System (Zero-AI / Zero-Sticker)</title>
+<style>
+  @font-face {
+    font-family: 'LJHeavy';
+    src: url('./fonts/SourceHanSansCN-Heavy.ttf') format('truetype');
+    font-weight: 900;
+  }
+  @font-face {
+    font-family: 'LJInter';
+    src: url('./fonts/Inter-Medium.ttf') format('truetype');
+    font-weight: 500;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 1920px; height: 1080px;
+    overflow: hidden;
+    background: #05080f;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  #canvas {
+    position: relative;
+    width: 1920px;
+    height: 1080px;
+    overflow: hidden;
+    background: #05080f;
+  }
+
+  .photo {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  /* Subtle organic 35mm film grain (CSS SVG noise, very delicate 3% opacity) */
+  .grain {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.035;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    z-index: 30;
+  }
+
+  /* ===================================================================
+     VARIANT 1: 影视飓风 · 硬核机位剧照风 (G08 Balcony Tripod + Stage)
+     Left architectural lockup, zero stroke, zero tilt, pure breathing room
+     =================================================================== */
+  #canvas[data-variant="v1_yingshi_tripod"] .photo {
+    object-position: 62% 50%;
+    transform: scale(1.03);
+  }
+  #canvas[data-variant="v1_yingshi_tripod"] .scrim {
+    position: absolute; inset: 0; z-index: 5;
+    background:
+      linear-gradient(90deg, rgba(4, 8, 18, 0.84) 0%, rgba(4, 9, 20, 0.56) 36%, rgba(4, 9, 20, 0.12) 62%, rgba(4, 8, 18, 0.18) 100%),
+      linear-gradient(180deg, rgba(4, 8, 18, 0.32) 0%, transparent 25%, transparent 78%, rgba(4, 8, 18, 0.55) 100%);
+  }
+  #canvas .type-block { display: none; }
+  #canvas[data-variant="v1_yingshi_tripod"] .block-v1 {
+    display: flex;
+    position: absolute;
+    left: 268px; /* Strictly inside B站 4:3 safe zone (x >= 240) */
+    top: 235px;
+    z-index: 20;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .v1-kicker {
+    display: inline-flex;
+    align-items: center;
+    gap: 14px;
+    font-family: 'LJInter', sans-serif;
+    font-size: 21px;
+    letter-spacing: 0.24em;
+    color: #7BB8FF;
+    text-transform: uppercase;
+    margin-bottom: 24px;
+  }
+  .v1-kicker::before {
+    content: "";
+    width: 34px; height: 3px;
+    background: #1C75FF;
+    display: inline-block;
+  }
+  .v1-sub-top {
+    font-family: 'PingFang SC', 'Hiragino Sans GB', sans-serif;
+    font-weight: 600;
+    font-size: 46px;
+    letter-spacing: 0.14em;
+    color: rgba(255, 255, 255, 0.90);
+    margin-bottom: 14px;
+    text-shadow: 0 4px 20px rgba(0, 0, 0, 0.55);
+  }
+  .v1-hero {
+    font-family: 'LJHeavy', 'PingFang SC', sans-serif;
+    font-size: 132px;
+    line-height: 1.05;
+    letter-spacing: 0.04em;
+    color: #FFFFFF;
+    text-shadow: 0 12px 38px rgba(0, 0, 0, 0.65);
+  }
+  .v1-accent-line {
+    margin-top: 28px;
+    display: inline-flex;
+    align-items: center;
+    gap: 16px;
+  }
+  .v1-blue-tag {
+    padding: 9px 20px;
+    background: #0F62FE;
+    border-radius: 3px;
+    font-family: 'PingFang SC', sans-serif;
+    font-weight: 700;
+    font-size: 28px;
+    letter-spacing: 0.10em;
+    color: #FFFFFF;
+  }
+  .v1-meta {
+    font-family: 'LJInter', 'PingFang SC', sans-serif;
+    font-size: 22px;
+    letter-spacing: 0.12em;
+    color: rgba(230, 240, 255, 0.72);
+  }
+
+  /* ===================================================================
+     VARIANT 1B: 影视飓风 × 何同学 · 三屏导播台极简风 (F07)
+     Clean upper-left space over 3 glowing 3GPP monitors + deep blue hall
+     =================================================================== */
+  #canvas[data-variant="v1b_yingshi_desk"] .photo {
+    object-position: center 65%;
+  }
+  #canvas[data-variant="v1b_yingshi_desk"] .scrim {
+    position: absolute; inset: 0; z-index: 5;
+    background:
+      linear-gradient(180deg, rgba(4, 10, 24, 0.78) 0%, rgba(4, 10, 24, 0.42) 44%, rgba(4, 10, 24, 0.06) 72%, rgba(4, 8, 18, 0.35) 100%),
+      radial-gradient(ellipse at 35% 28%, rgba(8, 22, 54, 0.55) 0%, transparent 62%);
+  }
+  #canvas[data-variant="v1b_yingshi_desk"] .block-v1 {
+    display: flex;
+    position: absolute;
+    left: 268px;
+    top: 112px;
+    z-index: 20;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  /* ===================================================================
+     VARIANT 2: 亿点点不一样 · 奇观舞台纪录片海报风 (S01 R2 Blue Stage)
+     Upper 62% completely open glowing stage; lower-third museum poster type
+     =================================================================== */
+  #canvas[data-variant="v2_yidiandian_stage"] .photo {
+    object-position: center 32%;
+  }
+  #canvas[data-variant="v2_yidiandian_stage"] .scrim {
+    position: absolute; inset: 0; z-index: 5;
+    background:
+      linear-gradient(180deg, rgba(3, 8, 18, 0.25) 0%, transparent 24%, transparent 50%, rgba(4, 9, 20, 0.78) 76%, rgba(3, 7, 16, 0.94) 100%);
+  }
+  #canvas[data-variant="v2_yidiandian_stage"] .block-v2 {
+    display: flex;
+    position: absolute;
+    left: 240px; right: 240px; /* Strictly inside B站 4:3 safe zone */
+    bottom: 84px;
+    z-index: 20;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+  .v2-kicker {
+    display: inline-flex;
+    align-items: center;
+    gap: 18px;
+    font-family: 'LJInter', 'PingFang SC', sans-serif;
+    font-size: 23px;
+    font-weight: 500;
+    letter-spacing: 0.28em;
+    color: rgba(155, 205, 255, 0.92);
+    margin-bottom: 22px;
+  }
+  .v2-kicker .rule {
+    width: 48px; height: 1.5px;
+    background: rgba(120, 185, 255, 0.55);
+  }
+  .v2-title-row {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 28px;
+    font-family: 'LJHeavy', 'PingFang SC', sans-serif;
+    font-size: 112px;
+    line-height: 1.05;
+    letter-spacing: 0.08em;
+    text-shadow: 0 12px 36px rgba(0, 0, 0, 0.75);
+  }
+  .v2-w1 { color: #FFFFFF; }
+  .v2-sep {
+    display: inline-block;
+    width: 4px; height: 74px;
+    background: #1E7BFF;
+    transform: translateY(6px);
+  }
+  .v2-w2 { color: #5BB0FF; }
+  .v2-sub {
+    margin-top: 20px;
+    font-family: 'PingFang SC', sans-serif;
+    font-weight: 400;
+    font-size: 25px;
+    letter-spacing: 0.24em;
+    color: rgba(235, 244, 255, 0.74);
+  }
+
+  /* ===================================================================
+     VARIANT 3: 真实环境人像纪实风 (G02 Real Calgary Balcony, Zero Cutout/AI)
+     Refined documentary still — real low-key Alan on right, clean Swiss type on left
+     =================================================================== */
+  #canvas[data-variant="v3_real_portrait"] .photo {
+    /* Place real balcony shot cleanly with Alan on right-center and glowing R2 stage on left */
+    object-position: 30% 32%;
+    transform: scale(1.0);
+  }
+  #canvas[data-variant="v3_real_portrait"] .scrim {
+    position: absolute; inset: 0; z-index: 5;
+    background:
+      linear-gradient(90deg, rgba(4, 9, 20, 0.78) 0%, rgba(4, 10, 22, 0.45) 36%, rgba(4, 9, 20, 0.05) 58%, rgba(4, 8, 18, 0.28) 100%),
+      linear-gradient(180deg, rgba(4, 8, 18, 0.25) 0%, transparent 25%, transparent 65%, rgba(4, 8, 18, 0.72) 100%);
+  }
+  #canvas[data-variant="v3_real_portrait"] .block-v3 {
+    display: flex;
+    position: absolute;
+    left: 268px; /* Strictly inside B站 4:3 safe zone */
+    bottom: 132px;
+    z-index: 20;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .v3-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 18px;
+    background: #0F62FE;
+    border-radius: 3px;
+    font-family: 'PingFang SC', sans-serif;
+    font-weight: 700;
+    font-size: 25px;
+    letter-spacing: 0.12em;
+    color: #FFFFFF;
+    margin-bottom: 24px;
+  }
+  .v3-line1 {
+    font-family: 'PingFang SC', 'LJHeavy', sans-serif;
+    font-weight: 600;
+    font-size: 64px;
+    letter-spacing: 0.10em;
+    color: rgba(255, 255, 255, 0.92);
+    line-height: 1.15;
+    text-shadow: 0 8px 26px rgba(0, 0, 0, 0.65);
+  }
+  .v3-line2 {
+    font-family: 'LJHeavy', 'PingFang SC', sans-serif;
+    font-size: 118px;
+    letter-spacing: 0.04em;
+    color: #FFFFFF;
+    line-height: 1.08;
+    margin-top: 6px;
+    text-shadow: 0 12px 34px rgba(0, 0, 0, 0.72);
+  }
+  .v3-meta {
+    margin-top: 22px;
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    font-family: 'LJInter', sans-serif;
+    font-size: 20px;
+    letter-spacing: 0.22em;
+    color: #82BEFF;
+  }
+  .v3-meta::before {
+    content: "";
+    width: 24px; height: 2px;
+    background: #2C82FF;
+  }
+
+  /* Block visibility controlled cleanly above per variant */
+</style>
+</head>
+<body>
+<div id="canvas" data-variant="v1_yingshi_tripod">
+  <img id="photoEl" class="photo" alt="real photograph" />
+  <div class="scrim"></div>
+  <div class="grain"></div>
+
+  <!-- Variant 1 & 1B: 影视飓风极简架构 -->
+  <div class="type-block block-v1">
+    <div class="v1-kicker">CALGARY · CANADA · LIVE</div>
+    <div class="v1-sub-top">加拿大直播</div>
+    <div class="v1-hero">差点翻车</div>
+    <div class="v1-accent-line">
+      <span class="v1-blue-tag">跨国多机位实战</span>
+      <span class="v1-meta">THE PALACE THEATRE</span>
+    </div>
+  </div>
+
+  <!-- Variant 2: 亿点点不一样纪录片海报架构 -->
+  <div class="type-block block-v2">
+    <div class="v2-kicker">
+      <span class="rule"></span>
+      <span>CANADA · 跨国多机位实战</span>
+      <span class="rule"></span>
+    </div>
+    <div class="v2-title-row">
+      <span class="v2-w1">加拿大直播</span>
+      <span class="v2-sep"></span>
+      <span class="v2-w2">差点翻车</span>
+    </div>
+    <div class="v2-sub">THE PALACE THEATRE · CALGARY</div>
+  </div>
+
+  <!-- Variant 3: 真实环境人像纪实架构 -->
+  <div class="type-block block-v3">
+    <div class="v3-tag">跨国多机位实战</div>
+    <div class="v3-line1">加拿大直播</div>
+    <div class="v3-line2">差点翻车</div>
+    <div class="v3-meta">CALGARY · CANADA</div>
+  </div>
+</div>
+
+<script>
+  const p = new URLSearchParams(window.location.search);
+  const v = p.get('variant') || 'v1_yingshi_tripod';
+  const img = p.get('img') || '';
+  document.getElementById('canvas').dataset.variant = v;
+  if (img) document.getElementById('photoEl').src = img;
+</script>
+</body>
+</html>

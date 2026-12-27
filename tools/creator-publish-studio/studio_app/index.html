@@ -1,0 +1,2516 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="default" />
+<meta name="apple-mobile-web-app-title" content="Publish Studio" />
+<meta name="theme-color" content="#1868ff" />
+<title>Publish Studio · 可视化发布控制台</title>
+<link rel="manifest" href="/manifest.json" />
+<link rel="apple-touch-icon" href="/icon-180.png" />
+<link rel="icon" href="/icon-180.png" />
+<style>
+  :root {
+    --bg: #f4f6f9;
+    --sidebar: #ffffff;
+    --card: #ffffff;
+    --subtle: #f8fafc;
+    --border: #e5e9f0;
+    --border-strong: #d1d9e6;
+    --ink: #111827;
+    --ink-2: #4b5563;
+    --muted: #6b7280;
+    --blue: #1868ff;
+    --blue-dark: #0f52d6;
+    --blue-soft: #eef4ff;
+    --green: #059669;
+    --green-soft: #ecfdf5;
+    --amber: #d97706;
+    --amber-soft: #fffbeb;
+    --red: #dc2626;
+    --red-soft: #fef2f2;
+    --radius: 14px;
+    --shadow: 0 1px 2px rgba(15, 23, 42, 0.04), 0 6px 20px rgba(15, 23, 42, 0.04);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", sans-serif;
+    -webkit-font-smoothing: antialiased;
+    min-height: 100vh;
+    display: flex;
+  }
+
+  /* Sidebar */
+  aside {
+    width: 248px;
+    flex-shrink: 0;
+    background: var(--sidebar);
+    border-right: 1px solid var(--border);
+    padding: 20px 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    position: sticky;
+    top: 0;
+    height: 100vh;
+  }
+  .logo {
+    display: flex; align-items: center; gap: 10px;
+    padding: 4px 8px;
+  }
+  .logo-mark {
+    width: 34px; height: 34px; border-radius: 10px;
+    background: linear-gradient(135deg, #1c7cff, #0c4fd1);
+    display: flex; align-items: center; justify-content: center;
+    color: #fff; font-weight: 800; font-size: 16px;
+    box-shadow: 0 4px 12px rgba(24, 104, 255, 0.28);
+  }
+  .logo-text b { display: block; font-size: 15px; letter-spacing: -0.01em; }
+  .logo-text span { font-size: 11px; color: var(--muted); }
+
+  .proj-box {
+    background: var(--subtle);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 10px;
+  }
+  .proj-box label {
+    display: flex; justify-content: space-between; align-items: center;
+    font-size: 11px; font-weight: 600; color: var(--muted); margin-bottom: 6px;
+  }
+  .proj-box select {
+    width: 100%; padding: 7px 9px; border-radius: 8px;
+    border: 1px solid var(--border-strong); background: #fff;
+    color: var(--ink); font-size: 13px; font-weight: 600; outline: none;
+  }
+  .mini-link {
+    background: none; border: none; color: var(--blue); font-size: 11px;
+    font-weight: 600; cursor: pointer;
+  }
+  .mini-link:hover { text-decoration: underline; }
+
+  nav { display: flex; flex-direction: column; gap: 4px; flex: 1; }
+  .nav-item {
+    display: flex; align-items: center; gap: 10px;
+    padding: 10px 12px; border-radius: 10px; border: none;
+    background: transparent; color: var(--ink-2);
+    font-size: 14px; font-weight: 600; cursor: pointer; text-align: left;
+    transition: all 0.14s;
+  }
+  .nav-item:hover { background: var(--subtle); color: var(--ink); }
+  .nav-item.active { background: var(--blue-soft); color: var(--blue); }
+  .nav-icon { font-size: 16px; width: 20px; text-align: center; }
+
+  .safety-pill {
+    background: var(--green-soft);
+    border: 1px solid #a7f3d0;
+    border-radius: 12px;
+    padding: 11px 12px;
+    font-size: 12px;
+    color: #065f46;
+    line-height: 1.5;
+  }
+  .safety-pill b { display: block; margin-bottom: 2px; font-size: 12px; }
+
+  /* Main */
+  main {
+    flex: 1;
+    min-width: 0;
+    padding: 24px 32px 48px;
+    max-width: 1320px;
+  }
+  .topbar {
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 16px; margin-bottom: 22px; flex-wrap: wrap;
+  }
+  .topbar h1 { font-size: 22px; font-weight: 700; letter-spacing: -0.02em; }
+  .topbar p { font-size: 13px; color: var(--muted); margin-top: 3px; }
+  .topbar-actions { display: flex; align-items: center; gap: 10px; }
+
+  /* Buttons */
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    padding: 9px 15px; border-radius: 10px;
+    border: 1px solid var(--border-strong);
+    background: #fff; color: var(--ink);
+    font-size: 13px; font-weight: 600; cursor: pointer;
+    transition: all 0.14s; white-space: nowrap;
+  }
+  .btn:hover:not(:disabled) { border-color: #94a3b8; background: #f8fafc; }
+  .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+  .btn-primary {
+    background: var(--blue); border-color: var(--blue); color: #fff;
+    box-shadow: 0 2px 8px rgba(24, 104, 255, 0.25);
+  }
+  .btn-primary:hover:not(:disabled) { background: var(--blue-dark); border-color: var(--blue-dark); }
+  .btn-amber {
+    background: var(--amber); border-color: var(--amber); color: #fff;
+  }
+  .btn-amber:hover:not(:disabled) { background: #b45309; }
+  .btn-danger {
+    background: #fff; border-color: #fecaca; color: var(--red);
+  }
+  .btn-danger:hover:not(:disabled) { background: var(--red-soft); }
+  .btn-sm { padding: 6px 11px; font-size: 12px; border-radius: 8px; }
+
+  /* Cards */
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding: 20px;
+    margin-bottom: 18px;
+  }
+  .card-head {
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 12px; margin-bottom: 14px; flex-wrap: wrap;
+  }
+  .card-title { font-size: 15px; font-weight: 700; display: flex; align-items: center; gap: 8px; }
+  .card-sub { font-size: 12px; color: var(--muted); }
+
+  /* View switcher */
+  .view { display: none; }
+  .view.active { display: block; }
+
+  /* Video picker card */
+  .video-bar {
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 16px; flex-wrap: wrap;
+    background: var(--subtle); border: 1px dashed var(--border-strong);
+    border-radius: 12px; padding: 14px 16px;
+  }
+  .video-meta { flex: 1; min-width: 240px; }
+  .video-name { font-size: 14px; font-weight: 700; word-break: break-all; }
+  .video-specs { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px; }
+  .chip {
+    display: inline-flex; align-items: center; gap: 4px;
+    padding: 3px 9px; border-radius: 999px; font-size: 11px; font-weight: 600;
+    background: #edf2f7; color: var(--ink-2);
+  }
+  .chip.blue { background: var(--blue-soft); color: var(--blue); }
+  .chip.green { background: var(--green-soft); color: var(--green); }
+  .chip.amber { background: var(--amber-soft); color: var(--amber); }
+  .chip.red { background: var(--red-soft); color: var(--red); }
+
+  .video-path-row {
+    display: flex; gap: 8px; margin-top: 10px;
+  }
+  .input, textarea {
+    width: 100%; padding: 9px 12px; border-radius: 10px;
+    border: 1px solid var(--border-strong); background: #fff;
+    color: var(--ink); font-size: 13px; font-family: inherit;
+    outline: none; transition: border-color 0.14s;
+  }
+  .input:focus, textarea:focus { border-color: var(--blue); box-shadow: 0 0 0 3px rgba(24, 104, 255, 0.1); }
+  textarea { resize: vertical; line-height: 1.65; }
+
+  /* 5-Platform Selection Grid */
+  .plat-grid {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 12px;
+  }
+  @media (max-width: 1220px) {
+    .plat-grid { grid-template-columns: repeat(auto-fill, minmax(215px, 1fr)); }
+  }
+  .plat-card {
+    border: 1.5px solid var(--border);
+    border-radius: 13px;
+    padding: 13px;
+    background: #fff;
+    cursor: pointer;
+    transition: all 0.14s;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    position: relative;
+  }
+  .plat-card:hover { border-color: #93c5fd; }
+  .plat-card.selected {
+    border-color: var(--blue);
+    background: #fbfdff;
+    box-shadow: 0 0 0 3px rgba(24, 104, 255, 0.08);
+  }
+  .plat-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .plat-title-row { display: flex; align-items: center; gap: 8px; font-weight: 700; font-size: 14px; }
+  .plat-title-row input[type="checkbox"] { width: 16px; height: 16px; accent-color: var(--blue); cursor: pointer; }
+  .plat-thumb {
+    width: 100%; height: 118px; border-radius: 9px;
+    background: #0f172a; overflow: hidden;
+    display: flex; align-items: center; justify-content: center;
+    color: #94a3b8; font-size: 12px; padding: 10px; text-align: center;
+  }
+  .plat-thumb img { width: 100%; height: 100%; object-fit: contain; display: block; }
+  .plat-thumb.text-preview {
+    background: #f8fafc; color: var(--ink-2); border: 1px solid var(--border);
+    text-align: left; align-items: flex-start; font-size: 11.5px; line-height: 1.55;
+    overflow: hidden;
+  }
+  .plat-headline {
+    font-size: 12.5px; color: var(--ink); font-weight: 600;
+    display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+    min-height: 36px; line-height: 1.45;
+  }
+  .plat-foot { display: flex; align-items: center; justify-content: space-between; gap: 6px; flex-wrap: wrap; }
+
+  /* Action Bar & Human Pause Banner */
+  .action-bar {
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 12px; flex-wrap: wrap; padding-top: 14px; border-top: 1px solid var(--border);
+    margin-top: 14px;
+  }
+  .action-left, .action-right { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .mode-select {
+    padding: 8px 10px; border-radius: 10px; border: 1px solid var(--border-strong);
+    background: var(--subtle); font-size: 12.5px; font-weight: 600; color: var(--ink);
+  }
+
+  .human-banner {
+    display: none;
+    background: var(--amber-soft);
+    border: 1.5px solid #fcd34d;
+    border-radius: 12px;
+    padding: 14px 16px;
+    margin-bottom: 14px;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    flex-wrap: wrap;
+  }
+  .human-banner.show { display: flex; }
+  .human-banner b { color: #92400e; font-size: 14px; display: block; }
+  .human-banner span { color: #b45309; font-size: 12.5px; }
+
+  .log-box {
+    background: #0f172a;
+    color: #e2e8f0;
+    border-radius: 11px;
+    padding: 14px 16px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 12px;
+    line-height: 1.65;
+    max-height: 290px;
+    overflow-y: auto;
+    white-space: pre-wrap;
+    word-break: break-word;
+  }
+  .log-empty { color: #64748b; }
+
+  /* Copy Editor View */
+  .subtabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; }
+  .subtab {
+    padding: 8px 14px; border-radius: 10px; border: 1px solid var(--border-strong);
+    background: #fff; color: var(--ink-2); font-size: 13px; font-weight: 600;
+    cursor: pointer; transition: all 0.14s;
+  }
+  .subtab.active { background: var(--blue); border-color: var(--blue); color: #fff; }
+  .editor-grid { display: grid; grid-template-columns: 1.25fr 0.75fr; gap: 18px; align-items: start; }
+  @media (max-width: 1040px) { .editor-grid { grid-template-columns: 1fr; } }
+  .field { margin-bottom: 14px; }
+  .field-head {
+    display: flex; align-items: center; justify-content: space-between;
+    margin-bottom: 6px; font-size: 12.5px; font-weight: 600; color: var(--ink-2);
+  }
+  .field-tools { display: flex; align-items: center; gap: 8px; }
+  .note-block {
+    background: var(--subtle); border: 1px solid var(--border);
+    border-radius: 10px; padding: 10px; margin-bottom: 10px;
+  }
+  .note-block-row { display: grid; grid-template-columns: 220px 1fr; gap: 8px; }
+  @media (max-width: 720px) { .note-block-row { grid-template-columns: 1fr; } }
+
+  /* Gallery */
+  .asset-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 16px; }
+  .asset-card {
+    border: 1px solid var(--border); border-radius: 12px; overflow: hidden;
+    background: #fff; cursor: pointer; transition: transform 0.15s;
+  }
+  .asset-card:hover { transform: translateY(-2px); box-shadow: var(--shadow); }
+  .asset-card img { width: 100%; height: 210px; object-fit: contain; background: #0f172a; display: block; }
+  .asset-cap { padding: 10px 12px; font-size: 12.5px; font-weight: 600; color: var(--ink); display: flex; justify-content: space-between; }
+
+  /* Toast & Modal */
+  .toast {
+    position: fixed; right: 24px; bottom: 24px; z-index: 999;
+    background: #111827; color: #fff; padding: 11px 16px; border-radius: 10px;
+    font-size: 13px; font-weight: 600; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+    opacity: 0; transform: translateY(10px); transition: all 0.2s; pointer-events: none;
+  }
+  .toast.show { opacity: 1; transform: translateY(0); }
+
+  .lightbox {
+    position: fixed; inset: 0; z-index: 1000;
+    background: rgba(15, 23, 42, 0.85);
+    display: none; align-items: center; justify-content: center; padding: 28px;
+    cursor: zoom-out;
+  }
+  .lightbox.show { display: flex; }
+  .lightbox img { max-width: 92vw; max-height: 90vh; border-radius: 12px; box-shadow: 0 24px 60px rgba(0,0,0,0.5); }
+
+  .modal-bg {
+    position: fixed; inset: 0; z-index: 950;
+    background: rgba(15, 23, 42, 0.45);
+    display: none; align-items: center; justify-content: center; padding: 20px;
+  }
+  .modal-bg.show { display: flex; }
+  .modal {
+    background: #fff; border-radius: 16px; padding: 22px; width: 440px; max-width: 100%;
+    box-shadow: 0 24px 60px rgba(15, 23, 42, 0.22);
+  }
+  .modal h3 { font-size: 16px; margin-bottom: 14px; }
+  .modal-foot { display: flex; justify-content: flex-end; gap: 8px; margin-top: 16px; }
+
+  /* Phase 3 Ops Dashboard */
+  .nav-badge {
+    margin-left: auto;
+    padding: 1px 7px; border-radius: 999px;
+    background: var(--red); color: #fff;
+    font-size: 11px; font-weight: 700;
+    display: none;
+  }
+  .nav-badge.show { display: inline-block; }
+  .draft-strip {
+    display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+    margin-top: 12px; padding-top: 12px; border-top: 1px dashed var(--border);
+    font-size: 12px; color: var(--muted);
+  }
+  .kpi-grid {
+    display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px;
+    margin-bottom: 14px;
+  }
+  @media (max-width: 1050px) { .kpi-grid { grid-template-columns: repeat(2, 1fr); } }
+  .kpi-card {
+    background: var(--card); border: 1px solid var(--border); border-radius: 13px;
+    padding: 14px 16px; box-shadow: var(--shadow);
+  }
+  .kpi-label { font-size: 12px; color: var(--muted); font-weight: 600; margin-bottom: 4px; }
+  .kpi-val { font-size: 23px; font-weight: 800; letter-spacing: -0.02em; color: var(--ink); }
+  .kpi-sub { font-size: 11.5px; color: var(--muted); margin-top: 3px; }
+
+  .ops-pills-row {
+    display: flex; gap: 8px; flex-wrap: wrap; align-items: center;
+    margin-bottom: 14px;
+  }
+  .qr-quick-bar {
+    display: none; align-items: center; gap: 8px; flex-wrap: wrap;
+    background: var(--card); border: 1px solid var(--border); border-radius: 12px;
+    padding: 10px 14px; margin-bottom: 14px; box-shadow: var(--shadow);
+    font-size: 12.5px; color: var(--ink-2);
+  }
+  .qr-quick-bar.show { display: flex; }
+
+  .drawer-modal {
+    background: #fff; border-radius: 16px; padding: 20px 22px;
+    width: 540px; max-width: 100%; max-height: 86vh; overflow-y: auto;
+    box-shadow: 0 24px 60px rgba(15, 23, 42, 0.24);
+  }
+  .drawer-head {
+    display: flex; align-items: center; justify-content: space-between;
+    margin-bottom: 14px; padding-bottom: 10px; border-bottom: 1px solid var(--border);
+  }
+  .drawer-head h3 { font-size: 16px; margin: 0; }
+  .drawer-section { margin-bottom: 16px; padding-bottom: 14px; border-bottom: 1px solid #f1f5f9; }
+  .drawer-section:last-of-type { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+  .drawer-sec-title { font-size: 13px; font-weight: 700; color: var(--ink); margin-bottom: 10px; display: flex; align-items: center; justify-content: space-between; }
+
+  .fold-box {
+    border: 1px solid var(--border); border-radius: 11px;
+    padding: 10px 13px; background: var(--subtle); margin-top: 10px;
+  }
+  .fold-box > summary {
+    cursor: pointer; font-size: 12.5px; font-weight: 600; color: var(--ink-2);
+    user-select: none; list-style: none; display: flex; align-items: center; justify-content: space-between;
+  }
+  .fold-box > summary::-webkit-details-marker { display: none; }
+  .fold-box[open] > summary { margin-bottom: 10px; color: var(--ink); }
+
+  .m-summary-strip {
+    display: none; align-items: center; justify-content: space-between; gap: 8px;
+    background: var(--card); border: 1px solid var(--border); border-radius: 12px;
+    padding: 10px 13px; margin-bottom: 12px; font-size: 12.5px; color: var(--ink-2);
+    box-shadow: var(--shadow);
+  }
+  .m-summary-strip b { color: var(--ink); font-weight: 700; }
+  .m-studio-switcher {
+    display: none; gap: 8px; margin-bottom: 12px;
+  }
+  .m-studio-switcher .btn { flex: 1; }
+  .m-studio-switcher .btn.active { background: var(--blue); border-color: var(--blue); color: #fff; }
+
+  .cmt-list { display: flex; flex-direction: column; gap: 10px; max-height: 540px; overflow-y: auto; padding-right: 4px; }
+  .cmt-item {
+    border: 1px solid var(--border); border-radius: 11px; padding: 12px 14px;
+    background: #fff; transition: background 0.14s;
+  }
+  .cmt-item.unread { border-left: 3.5px solid var(--blue); background: #fcfdff; }
+  .cmt-item.replied { opacity: 0.68; background: var(--subtle); }
+  .cmt-meta { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 6px; flex-wrap: wrap; }
+  .cmt-author { font-size: 13px; font-weight: 700; display: flex; align-items: center; gap: 7px; }
+  .cmt-time { font-size: 11.5px; color: var(--muted); }
+  .cmt-body { font-size: 13.5px; line-height: 1.6; color: var(--ink); margin-bottom: 8px; word-break: break-word; }
+  .cmt-foot { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+  .cmt-work { font-size: 11.5px; color: var(--muted); max-width: 300px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+  .works-table-wrap { overflow-x: auto; }
+  table.works-tbl { width: 100%; border-collapse: collapse; font-size: 13px; }
+  table.works-tbl th {
+    text-align: left; font-size: 11.5px; font-weight: 700; color: var(--muted);
+    padding: 9px 10px; border-bottom: 1px solid var(--border); white-space: nowrap;
+  }
+  table.works-tbl td {
+    padding: 10px; border-bottom: 1px solid #f1f5f9; vertical-align: middle;
+  }
+  table.works-tbl tr:hover td { background: #f8fafc; }
+  .work-title-cell { max-width: 340px; }
+  .work-title-link { color: var(--ink); font-weight: 600; text-decoration: none; display: block; line-height: 1.4; }
+  .work-title-link:hover { color: var(--blue); text-decoration: underline; }
+  .work-dt { font-size: 11px; color: var(--muted); margin-top: 2px; }
+  .delta-up { font-size: 11px; color: var(--green); font-weight: 700; margin-left: 4px; }
+  .p-tag {
+    display: inline-block; padding: 2px 8px; border-radius: 6px;
+    font-size: 11px; font-weight: 700; white-space: nowrap;
+  }
+  .p-tag.bilibili { background: #fdf2f8; color: #db2777; }
+  .p-tag.douyin { background: #f3f4f6; color: #111827; }
+  .p-tag.shipinhao { background: #fff7ed; color: #ea580c; }
+  .p-tag.xiaohongshu { background: #fef2f2; color: #dc2626; }
+
+  .toggle-row {
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 12px; padding: 11px 13px; background: var(--subtle);
+    border: 1px solid var(--border); border-radius: 10px; margin-bottom: 12px;
+  }
+  .switch { position: relative; display: inline-block; width: 42px; height: 24px; flex-shrink: 0; }
+  .switch input { opacity: 0; width: 0; height: 0; }
+  .slider {
+    position: absolute; cursor: pointer; inset: 0; background: #cbd5e1;
+    border-radius: 999px; transition: 0.2s;
+  }
+  .slider:before {
+    content: ""; position: absolute; height: 18px; width: 18px; left: 3px; bottom: 3px;
+    background: #fff; border-radius: 50%; transition: 0.2s; box-shadow: 0 1px 3px rgba(0,0,0,0.2);
+  }
+  .switch input:checked + .slider { background: var(--blue); }
+  .switch input:checked + .slider:before { transform: translateX(18px); }
+
+  /* Mobile PWA Bottom Tab Bar (3 focused tabs!) & Responsive Rules */
+  .mobile-tabbar {
+    display: none;
+    position: fixed;
+    left: 0; right: 0; bottom: 0;
+    width: 100%; max-width: 100vw;
+    z-index: 800;
+    background: rgba(255, 255, 255, 0.94);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border-top: 1px solid var(--border);
+    padding: 6px 6px calc(8px + env(safe-area-inset-bottom));
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 2px;
+  }
+  .m-tab {
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    gap: 2px; padding: 6px 4px; border: none; background: transparent;
+    color: var(--muted); font-size: 11px; font-weight: 600; cursor: pointer;
+    position: relative; border-radius: 10px;
+  }
+  .m-tab.active { color: var(--blue); }
+  .m-tab-icon { font-size: 19px; line-height: 1.1; }
+  .m-badge {
+    position: absolute; top: 2px; right: 16%;
+    min-width: 17px; height: 17px; padding: 0 5px;
+    border-radius: 999px; background: var(--red); color: #fff;
+    font-size: 10px; font-weight: 700; display: none;
+    align-items: center; justify-content: center;
+  }
+  .m-badge.show { display: inline-flex; }
+
+  .mobile-works-list { display: none; flex-direction: column; gap: 10px; }
+  .m-work-card {
+    border: 1px solid var(--border); border-radius: 12px; padding: 12px 13px;
+    background: #fff; display: flex; flex-direction: column; gap: 8px;
+  }
+  .m-work-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .m-work-title { font-size: 14px; font-weight: 700; color: var(--ink); line-height: 1.45; }
+  .m-work-stats { display: flex; flex-wrap: wrap; gap: 10px; font-size: 12px; color: var(--ink-2); }
+
+  /* PIN Lock Screen for Mobile / LAN */
+  .pin-overlay {
+    position: fixed; inset: 0; z-index: 1200;
+    background: var(--bg);
+    display: none; align-items: center; justify-content: center; padding: 24px;
+  }
+  .pin-overlay.show { display: flex; }
+  .pin-card {
+    width: 100%; max-width: 360px; background: #fff;
+    border: 1px solid var(--border); border-radius: 20px;
+    padding: 28px 24px; text-align: center;
+    box-shadow: 0 18px 48px rgba(15, 23, 42, 0.1);
+  }
+  .pin-card img { width: 64px; height: 64px; border-radius: 16px; margin-bottom: 14px; box-shadow: 0 6px 18px rgba(24, 104, 255, 0.25); }
+  .pin-card h2 { font-size: 19px; margin-bottom: 6px; }
+  .pin-card p { font-size: 13px; color: var(--muted); margin-bottom: 18px; }
+  .pin-input {
+    width: 100%; padding: 13px 16px; font-size: 22px; text-align: center;
+    letter-spacing: 0.28em; border-radius: 12px; border: 1.5px solid var(--border-strong);
+    outline: none; margin-bottom: 12px;
+  }
+  .pin-input:focus { border-color: var(--blue); box-shadow: 0 0 0 3px rgba(24,104,255,0.12); }
+  .pin-err { color: var(--red); font-size: 12.5px; min-height: 18px; margin-bottom: 8px; }
+
+  .net-box {
+    background: var(--blue-soft); border: 1px solid #bfdbfe;
+    border-radius: 11px; padding: 12px 14px; margin-bottom: 14px;
+    font-size: 12.5px; color: #1e3a8a; line-height: 1.6;
+  }
+  .net-url-row {
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 8px; background: #fff; border: 1px solid #dbeafe;
+    border-radius: 8px; padding: 7px 10px; margin-top: 6px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 12px; color: var(--ink); word-break: break-all;
+  }
+
+  @media (max-width: 860px) {
+    html, body { max-width: 100%; overflow-x: hidden; }
+    body { display: block; }
+    aside { display: none; }
+    .mobile-tabbar { display: grid; }
+    main {
+      width: 100%;
+      padding: calc(12px + env(safe-area-inset-top)) 12px calc(82px + env(safe-area-inset-bottom));
+      max-width: 100%;
+      overflow-x: hidden;
+    }
+    .card, .cmt-item, .m-work-card { min-width: 0; max-width: 100%; }
+    .topbar { margin-bottom: 12px; gap: 8px; flex-wrap: nowrap; }
+    .topbar h1 { font-size: 17px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .topbar p { font-size: 11.5px; }
+    .topbar-actions { gap: 6px; flex-shrink: 0; }
+    .topbar-actions .desktop-only { display: none !important; }
+    .card { padding: 13px 12px; margin-bottom: 12px; border-radius: 14px; }
+    .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; }
+    .kpi-card { padding: 12px 13px; min-width: 0; }
+    .kpi-val { font-size: 20px; }
+    .plat-grid { grid-template-columns: 1fr; }
+    .works-table-wrap { display: none; }
+    .mobile-works-list { display: flex; }
+    .cmt-list { max-height: none; overflow-y: visible; padding-right: 0; }
+    .cmt-foot { flex-direction: column; align-items: flex-start; }
+    .cmt-work { max-width: 100%; }
+    .toast { left: 14px; right: 14px; bottom: calc(74px + env(safe-area-inset-bottom)); text-align: center; }
+
+    /* Dedicated Mobile Tab Visibility: Comments tab shows ONLY summary strip + comments! */
+    body.m-tab-comments .ops-stats-only { display: none !important; }
+    body.m-tab-comments .m-summary-strip { display: flex !important; }
+    body.m-tab-stats .ops-comments-only { display: none !important; }
+    body.m-tab-stats .m-summary-strip { display: none !important; }
+    body.m-tab-studio .m-studio-switcher { display: flex !important; }
+  }
+</style>
+</head>
+<body>
+
+<aside>
+  <div class="logo">
+    <div class="logo-mark">▶</div>
+    <div class="logo-text">
+      <b>Publish Studio</b>
+      <span>蓝移 · 跨平台工作台</span>
+    </div>
+  </div>
+
+  <nav>
+    <button class="nav-item active" data-view="ops" onclick="switchView('ops', this)">
+      <span class="nav-icon">📊</span> <span>数据与评论</span>
+      <span class="nav-badge" id="navUnreadBadge">0</span>
+    </button>
+    <button class="nav-item" data-view="hub" onclick="switchView('hub', this)">
+      <span class="nav-icon">🚀</span> 一键发布台
+    </button>
+    <button class="nav-item" data-view="copy" onclick="switchView('copy', this)">
+      <span class="nav-icon">✍️</span> 文案与标题
+    </button>
+    <button class="nav-item" data-view="assets" onclick="switchView('assets', this)">
+      <span class="nav-icon">🖼️</span> 封面与图文
+    </button>
+  </nav>
+
+  <div class="proj-box">
+    <label>
+      <span>当前创作项目</span>
+      <button class="mini-link" onclick="openNewProjModal()">+ 新建</button>
+    </label>
+    <select id="projectSelect" onchange="loadProject(this.value)"></select>
+  </div>
+
+  <div class="safety-pill">
+    <b>🛡️ 防风控已锁定</b>
+    只读同步 & 仅存草稿，绝不自动点最终发布。
+  </div>
+</aside>
+
+<main>
+  <div class="topbar">
+    <div style="min-width:0;">
+      <h1 id="topTitle">数据与评论</h1>
+      <p id="topSub">加载中...</p>
+    </div>
+    <!-- Ops Topbar Actions (clean & minimal on both Mac and iPhone) -->
+    <div class="topbar-actions" id="opsTopActions">
+      <button class="btn btn-sm" onclick="toggleQrBar()" title="扫码续登录">📲 <span class="desktop-only">扫码登录</span></button>
+      <button class="btn btn-sm" onclick="openSettingsModal()" title="提醒、定时与手机设置">⚙️ <span class="desktop-only">设置</span></button>
+      <button class="btn btn-primary btn-sm" id="btnOpsSync" onclick="runOpsSync(false)">🔄 同步</button>
+    </div>
+    <!-- Project Topbar Actions (only shown in Publish Hub / Copy / Assets) -->
+    <div class="topbar-actions" id="projTopActions" style="display:none;">
+      <span id="saveStateChip" class="chip green desktop-only">已同步</span>
+      <button class="btn btn-sm desktop-only" onclick="openFinder('exports')">📂 导出目录</button>
+      <button class="btn btn-primary btn-sm" onclick="saveBundle()">💾 保存</button>
+    </div>
+  </div>
+
+  <!-- Mobile-only sub-switcher for Tab 3 (文案 vs 封面素材) -->
+  <div class="m-studio-switcher" id="mStudioSwitcher">
+    <button class="btn btn-sm active" id="mSubCopy" onclick="switchMobileStudio('copy')">✍️ 文案与标题</button>
+    <button class="btn btn-sm" id="mSubAssets" onclick="switchMobileStudio('assets')">🖼️ 封面与小红书图</button>
+  </div>
+
+  <!-- VIEW 1: PUBLISH HUB (Desktop Publishing Workspace) -->
+  <section id="view-hub" class="view">
+    <div class="card" style="padding:16px 18px;">
+      <div class="video-bar">
+        <div class="video-meta">
+          <div class="video-name" id="videoName">尚未选择成片文件</div>
+          <div class="video-specs" id="videoSpecs"></div>
+        </div>
+        <button class="btn btn-primary btn-sm" onclick="pickVideoDialog()">📁 选择 MP4 成片</button>
+      </div>
+      <details class="fold-box">
+        <summary><span>📎 手动粘贴视频路径（可选）</span><span style="color:var(--muted); font-size:11px;">展开 ▾</span></summary>
+        <div class="video-path-row" style="margin-top:0;">
+          <input type="text" id="videoPathInput" class="input" placeholder="粘贴 MP4 完整路径..." />
+          <button class="btn btn-sm" onclick="probeManualVideo()">应用</button>
+        </div>
+      </details>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <div>
+          <div class="card-title">📡 选择本次存入草稿箱的平台</div>
+          <div class="card-sub">B站/抖音/视频号发视频；小红书发原生图文；即刻预填纯文字。</div>
+        </div>
+        <div style="display:flex; gap:6px; flex-wrap:wrap;">
+          <button class="btn btn-sm" onclick="selectPreset('all')">全选</button>
+          <button class="btn btn-sm" onclick="selectPreset('video')">仅视频 3 平台</button>
+          <button class="btn btn-sm" onclick="selectPreset('text')">仅小红书+即刻</button>
+        </div>
+      </div>
+
+      <div class="plat-grid" id="platGrid"></div>
+
+      <div class="action-bar">
+        <div class="action-left">
+          <button class="btn btn-sm" onclick="runLogin()">🔐 Chrome 登录</button>
+          <button class="btn btn-sm" onclick="runDryRun()">🧪 发布前自检</button>
+          <button class="btn btn-sm" onclick="runStatus()">🔎 查登录态</button>
+        </div>
+        <div class="action-right">
+          <select id="runModeSelect" class="mode-select">
+            <option value="draft">自动存草稿（Mode B+）</option>
+            <option value="review">仅填表供复核</option>
+          </select>
+          <button class="btn btn-primary" id="btnStartDraft" onclick="runPublishDraft()">🚀 一键存入草稿箱</button>
+        </div>
+      </div>
+
+      <details class="fold-box">
+        <summary><span>🔗 直达各平台草稿箱（4 个快捷入口）</span><span style="color:var(--muted); font-size:11px;">展开 ▾</span></summary>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button class="btn btn-sm" onclick="openStudioTab('https://member.bilibili.com/platform/upload-manager/article?group=draft')">B站草稿箱 ↗</button>
+          <button class="btn btn-sm" onclick="openStudioTab('https://creator.douyin.com/creator-micro/content/upload')">抖音暂存页 ↗</button>
+          <button class="btn btn-sm" onclick="openStudioTab('https://channels.weixin.qq.com/platform/post/list')">视频号草稿箱 ↗</button>
+          <button class="btn btn-sm" onclick="openStudioTab('https://creator.xiaohongshu.com/new/note-manager')">小红书笔记管理 ↗</button>
+        </div>
+      </details>
+    </div>
+
+    <div class="human-banner" id="humanBanner">
+      <div>
+        <b>⏸️ 浏览器正在等你完成扫码登录或安全验证</b>
+        <span id="humanReason">请在弹出的 Chrome 窗口中手动完成，再点击右侧按钮继续。</span>
+      </div>
+      <button class="btn btn-amber" onclick="continueTask()">✅ 我已完成 → 继续执行</button>
+    </div>
+
+    <details class="card" id="hubLogDetails" style="padding:14px 18px;">
+      <summary style="cursor:pointer; display:flex; align-items:center; justify-content:space-between; list-style:none;">
+        <div class="card-title">
+          <span>📟 执行日志</span>
+          <span id="taskStatusChip" class="chip">空闲</span>
+        </div>
+        <div style="display:flex; gap:8px; align-items:center;">
+          <button class="btn btn-danger btn-sm" id="btnStopTask" onclick="event.stopPropagation(); stopTask()" style="display:none;">⏹ 停止</button>
+          <span style="font-size:11.5px; color:var(--muted);">展开/收起 ▾</span>
+        </div>
+      </summary>
+      <div class="log-box" id="logBox" style="margin-top:12px;"><span class="log-empty">点击上方「自检」或「一键存入草稿箱」后，实时进度会自动展开显示在这里。</span></div>
+    </details>
+  </section>
+
+  <!-- VIEW 2: COPY EDITOR -->
+  <section id="view-copy" class="view">
+    <div class="subtabs" id="copySubtabs"></div>
+    <div id="copyEditorArea"></div>
+  </section>
+
+  <!-- VIEW 3: VISUAL ASSETS -->
+  <section id="view-assets" class="view">
+    <div class="card">
+      <div class="card-head">
+        <div>
+          <div class="card-title">🎞️ 视频三平台封面（16:9 / 3:4 / 6:7）</div>
+          <div class="card-sub">列表采用轻量化缩略图秒开，点击任意图片可查看原尺寸无损大图。</div>
+        </div>
+        <button class="btn btn-sm desktop-only" onclick="openFinder('exports')">📂 在 Finder 打开</button>
+      </div>
+      <div class="asset-grid" id="videoCoversGrid"></div>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <div>
+          <div class="card-title">📱 小红书原生实拍图文（5 张）</div>
+          <div class="card-sub">改完图 1 大字或图 5 备忘录文字后可一键重渲。</div>
+        </div>
+        <div style="display:flex; gap:8px;">
+          <button class="btn btn-sm desktop-only" onclick="openFinder('exports/xhs_native')">📂 原图目录</button>
+          <button class="btn btn-primary btn-sm" id="btnRenderXhs2" onclick="rerenderXhs()">🔄 重新生成</button>
+        </div>
+      </div>
+      <div class="asset-grid" id="xhsAssetsGrid"></div>
+    </div>
+  </section>
+
+  <!-- VIEW 4: PHASE 3 OPS CENTER (CLEAN, FOCUSED, HIGH-SIGNAL!) -->
+  <section id="view-ops" class="view active">
+    <!-- Collapsible QR Re-Login Bar (hidden by default; 1 click from topbar!) -->
+    <div class="qr-quick-bar" id="qrQuickBar">
+      <span style="font-weight:700;">📲 扫码续期登录：</span>
+      <button class="btn btn-sm" onclick="openQrLogin('shipinhao')">微信视频号</button>
+      <button class="btn btn-sm" onclick="openQrLogin('xiaohongshu')">小红书</button>
+      <button class="btn btn-sm" onclick="openQrLogin('douyin')">抖音</button>
+      <button class="btn btn-sm" onclick="openQrLogin('bilibili')">B站</button>
+      <button class="mini-link" style="margin-left:auto;" onclick="toggleQrBar(false)">收起</button>
+    </div>
+
+    <!-- Live Sync Log (ONLY visible while syncing!) -->
+    <div id="opsLiveLogWrap" class="card" style="display:none; padding:12px 14px;">
+      <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:8px;">
+        <span style="font-size:12.5px; font-weight:700;">🔄 同步进度</span>
+        <button class="mini-link" onclick="document.getElementById('opsLiveLogWrap').style.display='none'">隐藏</button>
+      </div>
+      <div class="log-box" id="opsLogBox" style="max-height:150px;"></div>
+    </div>
+
+    <!-- Mobile-only compact 1-row stats strip shown on Tab 1 (Comments) -->
+    <div class="m-summary-strip" id="mSummaryStrip" onclick="switchMobileTab('stats')">
+      <span>总播 <b id="mSumViews">-</b> · 赞 <b id="mSumLikes">-</b> · 藏 <b id="mSumCollects">-</b></span>
+      <span style="color:var(--blue); font-weight:600; font-size:12px;">数据详情 →</span>
+    </div>
+
+    <!-- Clean 4-Card KPI Strip (Desktop always visible; Mobile visible on Tab 2: 数据) -->
+    <div class="kpi-grid ops-stats-only" id="opsKpiGrid">
+      <div class="kpi-card"><div class="kpi-label">总播放 / 阅读</div><div class="kpi-val" id="kpiViews">-</div><div class="kpi-sub" id="kpiWorksSub">收录 - 篇作品</div></div>
+      <div class="kpi-card"><div class="kpi-label">总点赞</div><div class="kpi-val" id="kpiLikes">-</div><div class="kpi-sub" id="kpiLikeRate">赞播比 -</div></div>
+      <div class="kpi-card"><div class="kpi-label">总收藏</div><div class="kpi-val" id="kpiCollects">-</div><div class="kpi-sub">干货长尾价值</div></div>
+      <div class="kpi-card"><div class="kpi-label">待看新评论</div><div class="kpi-val" id="kpiUnread" style="color:var(--blue);">-</div><div class="kpi-sub" id="kpiCmtTotal">累计评论 -</div></div>
+    </div>
+
+    <!-- Compact 1-Row Per-Platform Pills -->
+    <div class="ops-pills-row ops-stats-only" id="opsPlatPills"></div>
+
+    <!-- Full-Width Spacious Comments Inbox (Desktop always; Mobile Tab 1: 评论) -->
+    <div class="card ops-comments-only">
+      <div class="card-head">
+        <div>
+          <div class="card-title">💬 评论聚合箱</div>
+          <div class="card-sub">已过滤自己的回复 · 点按钮直达官方 App / 后台回复</div>
+        </div>
+        <div style="display:flex; gap:6px; flex-wrap:wrap; align-items:center;">
+          <select id="cmtFilterStatus" class="mode-select" style="padding:5px 8px;" onchange="renderOpsComments()">
+            <option value="unread">未读</option>
+            <option value="all">全部</option>
+          </select>
+          <select id="cmtFilterPlat" class="mode-select" style="padding:5px 8px;" onchange="renderOpsComments()">
+            <option value="all">全平台</option>
+            <option value="bilibili">B站</option>
+            <option value="douyin">抖音</option>
+            <option value="shipinhao">视频号</option>
+            <option value="xiaohongshu">小红书</option>
+          </select>
+          <button id="btnMarkAllRead" class="btn btn-sm" style="display:none;" onclick="markAllCommentsRead()">✓ 一键已读</button>
+        </div>
+      </div>
+      <div class="cmt-list" id="opsCommentsList"></div>
+    </div>
+
+    <!-- Clean Works Performance Table (Progressive: top 12 + Expand button!) -->
+    <div class="card ops-stats-only">
+      <div class="card-head">
+        <div>
+          <div class="card-title">📈 作品数据榜</div>
+          <div class="card-sub">增量播放以绿色 +Δ 标出</div>
+        </div>
+        <div style="display:flex; gap:6px; flex-wrap:wrap;">
+          <select id="worksFilterPlat" class="mode-select" style="padding:5px 8px;" onchange="worksShowAll=false; renderOpsWorks()">
+            <option value="all">全平台</option>
+            <option value="bilibili">B站</option>
+            <option value="douyin">抖音</option>
+            <option value="shipinhao">视频号</option>
+            <option value="xiaohongshu">小红书</option>
+          </select>
+          <select id="worksSortBy" class="mode-select" style="padding:5px 8px;" onchange="renderOpsWorks()">
+            <option value="time">最新发布</option>
+            <option value="views">播放最高</option>
+            <option value="likes">点赞最高</option>
+            <option value="collects">收藏最高</option>
+          </select>
+        </div>
+      </div>
+      <div class="works-table-wrap">
+        <table class="works-tbl">
+          <thead>
+            <tr>
+              <th>平台</th>
+              <th>作品 / 时间</th>
+              <th>播放</th>
+              <th>点赞</th>
+              <th>收藏</th>
+              <th>评论</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody id="opsWorksBody"></tbody>
+        </table>
+      </div>
+      <div class="mobile-works-list" id="opsMobileWorks"></div>
+      <div id="worksExpandWrap" style="display:none; text-align:center; margin-top:12px;">
+        <button class="btn btn-sm" id="btnWorksExpand" onclick="worksShowAll=!worksShowAll; renderOpsWorks()">展开全部作品</button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- Settings, Notifications & Mobile Access Modal (Low-frequency settings live here — zero main-page clutter!) -->
+<div class="modal-bg" id="settingsModal" onclick="if(event.target===this) closeSettingsModal()">
+  <div class="drawer-modal">
+    <div class="drawer-head">
+      <h3>⚙️ 提醒、定时与手机连接设置</h3>
+      <button class="btn btn-sm" onclick="closeSettingsModal()">关闭</button>
+    </div>
+
+    <div class="drawer-section">
+      <div class="drawer-sec-title">
+        <span>🔄 同步平台范围</span>
+        <span id="opsLastSyncChip" class="chip">尚未同步</span>
+      </div>
+      <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:10px;">
+        <label class="chip" style="cursor:pointer;"><input type="checkbox" class="ops-plat-cb" value="bilibili" checked /> B站</label>
+        <label class="chip" style="cursor:pointer;"><input type="checkbox" class="ops-plat-cb" value="douyin" checked /> 抖音</label>
+        <label class="chip" style="cursor:pointer;"><input type="checkbox" class="ops-plat-cb" value="shipinhao" checked /> 视频号</label>
+        <label class="chip" style="cursor:pointer;"><input type="checkbox" class="ops-plat-cb" value="xiaohongshu" checked /> 小红书</label>
+      </div>
+      <div style="display:flex; gap:6px; flex-wrap:wrap;">
+        <button class="btn btn-sm" onclick="closeSettingsModal(); openQrLogin('shipinhao')">微信视频号扫码</button>
+        <button class="btn btn-sm" onclick="closeSettingsModal(); openQrLogin('xiaohongshu')">小红书扫码</button>
+        <button class="btn btn-sm" onclick="closeSettingsModal(); openQrLogin('douyin')">抖音扫码</button>
+        <button class="btn btn-sm" onclick="closeSettingsModal(); openQrLogin('bilibili')">B站扫码</button>
+      </div>
+    </div>
+
+    <div class="drawer-section">
+      <div class="drawer-sec-title">
+        <span>📱 手机实时提醒（企业微信 / Bark）</span>
+        <span id="schedStatusChip" class="chip">未开启定时</span>
+      </div>
+
+      <div class="field" style="margin-bottom:10px;">
+        <div class="field-head"><span>企业微信消息推送 Webhook</span></div>
+        <input type="text" id="inWecomWebhook" class="input" placeholder="https://qyapi.weixin.qq.com/cgi-bin/webhook/send?key=..." />
+      </div>
+
+      <details style="margin-bottom:12px; font-size:12px; color:var(--muted);">
+        <summary style="cursor:pointer; font-weight:600; color:var(--ink-2); user-select:none;">🔔 iPhone Bark 原生锁屏推送（可选）</summary>
+        <div class="field" style="margin-top:8px; margin-bottom:0;">
+          <input type="text" id="inBarkUrl" class="input" placeholder="https://api.day.app/你的专属Key/" />
+        </div>
+      </details>
+
+      <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:14px;">
+        <button class="btn btn-sm" onclick="testWecom()">🧪 发测试消息</button>
+        <button class="btn btn-sm" onclick="pushWecomSummary()">📨 推今日简报</button>
+        <button class="btn btn-primary btn-sm" onclick="saveOpsSettings()">💾 保存设置</button>
+      </div>
+
+      <div class="toggle-row">
+        <div>
+          <div style="font-size:13px; font-weight:700;">每天定时自动同步并推送</div>
+          <div style="font-size:11.5px; color:var(--muted); margin-top:2px;">macOS 原生后台定时，唤醒即补跑</div>
+        </div>
+        <label class="switch">
+          <input type="checkbox" id="chkAutoSync" onchange="saveOpsSettings()" />
+          <span class="slider"></span>
+        </label>
+      </div>
+
+      <div class="field" style="margin-bottom:0;">
+        <div class="field-head"><span>自动同步时间点（逗号分隔）</span></div>
+        <div style="display:flex; gap:8px;">
+          <input type="text" id="inAutoSyncTimes" class="input" value="09:30,21:30" placeholder="09:30,21:30" />
+          <button class="btn btn-sm" onclick="saveOpsSettings()">应用</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="drawer-section">
+      <div class="drawer-sec-title"><span>📲 iPhone 手机访问与口令</span></div>
+      <div class="net-box" style="margin-bottom:0;">
+        <div>iPhone Safari 打开下方地址 → 点分享 → <b>「添加到主屏幕」</b>即可像原生 App 使用：</div>
+        <div class="net-url-row">
+          <span id="netLanUrl">检测中...</span>
+          <button class="btn btn-sm" onclick="copyTextRaw(document.getElementById('netLanUrl').textContent)">复制</button>
+        </div>
+        <div id="netTsWrap" style="display:none;" class="net-url-row">
+          <span id="netTsUrl"></span>
+          <button class="btn btn-sm" onclick="copyTextRaw(document.getElementById('netTsUrl').textContent)">复制5G地址</button>
+        </div>
+        <div style="display:flex; align-items:center; gap:8px; margin-top:8px;">
+          <span style="white-space:nowrap; font-weight:700;">访问口令 PIN：</span>
+          <input type="text" id="inMobilePin" class="input" style="max-width:110px; padding:5px 9px;" value="2026" />
+          <button class="btn btn-sm" onclick="saveOpsSettings()">改口令</button>
+        </div>
+      </div>
+    </div>
+
+    <details class="fold-box" style="margin-top:0;">
+      <summary><span>🔗 本期作品发布链接备忘</span><span style="color:var(--muted); font-size:11px;">展开 ▾</span></summary>
+      <div id="urlsForm"></div>
+      <button class="btn btn-primary btn-sm" onclick="saveBundle()">💾 保存本期链接</button>
+    </details>
+  </div>
+</div>
+
+<!-- Lightbox -->
+<div class="lightbox" id="lightbox" onclick="this.classList.remove('show')">
+  <img id="lightboxImg" src="" alt="预览" />
+</div>
+
+<!-- Remote QR Re-Login Modal (works from phone / cloud server without VNC!) -->
+<div class="modal-bg" id="qrLoginModal">
+  <div class="modal" style="width:520px;">
+    <h3 id="qrModalTitle">扫码续期登录</h3>
+    <div id="qrModalHint" style="font-size:12.5px; color:var(--muted); margin-bottom:10px; line-height:1.5;"></div>
+    <div id="qrModalMsg" class="chip blue" style="margin-bottom:12px; display:inline-flex;">正在加载官方登录页...</div>
+    <div style="background:#0f172a; border-radius:12px; min-height:240px; display:flex; align-items:center; justify-content:center; overflow:hidden; border:1px solid var(--border);">
+      <img id="qrModalImg" src="" alt="登录二维码" style="display:none; width:100%; height:auto; max-height:420px; object-fit:contain;" />
+      <span id="qrModalPlaceholder" style="color:#94a3b8; font-size:13px; padding:24px;">正在截取登录二维码，请稍候 3 秒...</span>
+    </div>
+    <div class="modal-foot">
+      <button class="btn" onclick="closeQrLogin()">关闭 / 取消</button>
+    </div>
+  </div>
+</div>
+
+<!-- New Project Modal -->
+<div class="modal-bg" id="newProjModal">
+  <div class="modal">
+    <h3>新建一期内容项目</h3>
+    <div class="field">
+      <div class="field-head">项目目录编号（英文/数字/短横线）</div>
+      <input type="text" id="newProjId" class="input" placeholder="例如：2027-01-tokyo-vlog" />
+    </div>
+    <div class="field">
+      <div class="field-head">内部项目标题</div>
+      <input type="text" id="newProjTitle" class="input" placeholder="例如：东京出差随拍与设备复盘" />
+    </div>
+    <div class="modal-foot">
+      <button class="btn" onclick="closeNewProjModal()">取消</button>
+      <button class="btn btn-primary" onclick="createProject()">创建并切换</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<!-- iPhone / Mobile Bottom Tab Bar (3 clean focused tabs!) -->
+<div class="mobile-tabbar" id="mobileTabbar">
+  <button class="m-tab active" data-mtab="comments" onclick="switchMobileTab('comments')">
+    <span class="m-tab-icon">💬</span><span>评论</span>
+    <span class="m-badge" id="mobileUnreadBadge">0</span>
+  </button>
+  <button class="m-tab" data-mtab="stats" onclick="switchMobileTab('stats')">
+    <span class="m-tab-icon">📈</span><span>数据</span>
+  </button>
+  <button class="m-tab" data-mtab="studio" onclick="switchMobileTab('studio')">
+    <span class="m-tab-icon">✍️</span><span>文案素材</span>
+  </button>
+</div>
+
+<!-- PIN Unlock Screen (Mobile / LAN only; localhost Mac skips automatically) -->
+<div class="pin-overlay" id="pinOverlay">
+  <div class="pin-card">
+    <img src="/icon-180.png" alt="Publish Studio" />
+    <h2>Publish Studio</h2>
+    <p>请输入手机访问口令（本机已记住后 30 天免输）</p>
+    <input type="password" inputmode="numeric" id="pinInput" class="pin-input" placeholder="••••" onkeydown="if(event.key==='Enter') submitPin()" />
+    <div class="pin-err" id="pinErr"></div>
+    <button class="btn btn-primary" style="width:100%; padding:12px;" onclick="submitPin()">解锁进入</button>
+  </div>
+</div>
+
+<script>
+const PLAT_ORDER = ['bilibili', 'douyin', 'shipinhao', 'xiaohongshu', 'jike'];
+const PLAT_LIMITS = {
+  bilibili:    { name: 'B站',      typeLabel: '横屏视频 · 16:9封面', titleMax: 80,  descMax: 2000, tagsMax: 10 },
+  douyin:      { name: '抖音',     typeLabel: '视频 · 3:4竖屏封面',  titleMax: 30,  descMax: 1000, tagsMax: 5  },
+  shipinhao:   { name: '微信视频号', typeLabel: '视频 · 6:7封面',     titleMax: 60,  descMax: 1000, tagsMax: 5, shortRange: [6, 16] },
+  xiaohongshu: { name: '小红书',   typeLabel: '原生实拍图文',        titleMax: 20,  descMax: 1000, tagsMax: 10 },
+  jike:        { name: '即刻',     typeLabel: '纯文字动态',          titleMax: 120, descMax: 2000, tagsMax: 0  },
+};
+const AI_BANNED = ['硬核','燃爆','绝绝子','天花板','抄作业','排雷','干货速览','血泪经验','两大翻车瞬间','一键三连','点赞收藏','评论区告诉我','评论区聊聊','建议先收藏','左滑看下一页','极限救场','沉浸式','1️⃣','2️⃣','3️⃣','📌','💥','✅','🔥','🎸','👇','👉'];
+
+let currentProjectId = '';
+let projectData = null; // { project_id, bundle, video_info, assets, ai_smell }
+let opsData = null;
+let netInfo = null;
+let selectedPlatforms = new Set(PLAT_ORDER);
+let activeCopyPlat = 'xiaohongshu';
+let activeView = 'ops';
+let mobileTab = 'comments'; // comments | stats | studio
+let mobileStudioSub = 'copy'; // copy | assets
+let worksShowAll = false;
+let dirty = false;
+let lastLogLen = 0;
+let lastTaskStatus = 'idle';
+let _taskTimer = null;
+const _renderedViews = new Set();
+
+function toast(msg) {
+  const el = document.getElementById('toast');
+  el.textContent = msg;
+  el.classList.add('show');
+  clearTimeout(window._tTimer);
+  window._tTimer = setTimeout(() => el.classList.remove('show'), 2400);
+}
+
+function markDirty(isDirty = true) {
+  dirty = isDirty;
+  const chip = document.getElementById('saveStateChip');
+  if (!chip) return;
+  if (dirty) {
+    chip.textContent = '有未保存修改';
+    chip.className = 'chip amber desktop-only';
+  } else {
+    chip.textContent = '已同步';
+    chip.className = 'chip green desktop-only';
+  }
+}
+
+function toggleQrBar(forceState) {
+  const bar = document.getElementById('qrQuickBar');
+  if (!bar) return;
+  if (typeof forceState === 'boolean') bar.classList.toggle('show', forceState);
+  else bar.classList.toggle('show');
+}
+
+function openSettingsModal() {
+  renderOpsSettings();
+  renderUrlsForm();
+  document.getElementById('settingsModal').classList.add('show');
+}
+function closeSettingsModal() {
+  document.getElementById('settingsModal').classList.remove('show');
+}
+
+function updateTopbarForView() {
+  const opsAct = document.getElementById('opsTopActions');
+  const projAct = document.getElementById('projTopActions');
+  const titleEl = document.getElementById('topTitle');
+  const subEl = document.getElementById('topSub');
+  const isOps = activeView === 'ops';
+  if (opsAct) opsAct.style.display = isOps ? 'flex' : 'none';
+  if (projAct) projAct.style.display = isOps ? 'none' : 'flex';
+
+  if (isOps) {
+    const last = opsData && opsData.last_sync && opsData.last_sync.finished_at;
+    if (IS_MOBILE) {
+      titleEl.textContent = mobileTab === 'stats' ? '数据总览' : '评论收件箱';
+    } else {
+      titleEl.textContent = '数据与评论中心';
+    }
+    subEl.textContent = last ? `上次同步 ${last}` : '只读低频同步 · 零风控';
+  } else if (projectData && projectData.bundle) {
+    const b = projectData.bundle;
+    titleEl.textContent = b.video_title_internal || b.project_id;
+    subEl.textContent = IS_MOBILE ? `项目：${projectData.project_id}` : `项目目录：${projectData.project_id} · 本地运行`;
+  }
+}
+
+function ensureViewRendered(id) {
+  if (_renderedViews.has(id)) return;
+  if (id === 'hub' && projectData) {
+    renderVideoBar();
+    renderPlatformCards();
+    _renderedViews.add('hub');
+  } else if (id === 'copy' && projectData) {
+    renderCopyEditor();
+    _renderedViews.add('copy');
+  } else if (id === 'assets' && projectData) {
+    renderAssetsGallery();
+    _renderedViews.add('assets');
+  } else if (id === 'ops' && opsData) {
+    renderOpsOverview();
+    renderOpsComments();
+    renderOpsWorks();
+    _renderedViews.add('ops');
+  }
+}
+
+function switchView(id, btn) {
+  activeView = id;
+  document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+  document.querySelectorAll('.nav-item').forEach(b => b.classList.remove('active'));
+  const sec = document.getElementById('view-' + id);
+  if (sec) sec.classList.add('active');
+  const sideBtn = btn || document.querySelector(`.nav-item[data-view="${id}"]`);
+  if (sideBtn) sideBtn.classList.add('active');
+  updateTopbarForView();
+  window.scrollTo({ top: 0 });
+  ensureViewRendered(id);
+}
+
+function switchMobileTab(tab) {
+  mobileTab = tab;
+  document.body.classList.remove('m-tab-comments', 'm-tab-stats', 'm-tab-studio');
+  document.body.classList.add('m-tab-' + tab);
+  document.querySelectorAll('.m-tab').forEach(b => b.classList.toggle('active', b.dataset.mtab === tab));
+  if (tab === 'comments' || tab === 'stats') {
+    switchView('ops');
+    if (tab === 'stats' && opsData) renderOpsWorks();
+  } else {
+    switchMobileStudio(mobileStudioSub);
+  }
+}
+
+function switchMobileStudio(sub) {
+  mobileStudioSub = sub;
+  const b1 = document.getElementById('mSubCopy');
+  const b2 = document.getElementById('mSubAssets');
+  if (b1) b1.classList.toggle('active', sub === 'copy');
+  if (b2) b2.classList.toggle('active', sub === 'assets');
+  switchView(sub);
+}
+
+const IS_MOBILE = /iPhone|iPad|iPod|Android|Mobile/i.test(navigator.userAgent) || window.innerWidth <= 860;
+
+function copyTextRaw(txt) {
+  if (!txt) return;
+  navigator.clipboard.writeText(txt).then(() => toast('已复制：' + txt));
+}
+
+function openLightbox(src) {
+  document.getElementById('lightboxImg').src = src;
+  document.getElementById('lightbox').classList.add('show');
+}
+
+async function api(url, opts = {}) {
+  const res = await fetch(url, {
+    headers: { 'Content-Type': 'application/json' },
+    ...opts,
+  });
+  const data = await res.json();
+  if (!res.ok) throw new Error(data.error || `HTTP ${res.status}`);
+  return data;
+}
+
+function applyNetworkInfo(info) {
+  if (!info) return;
+  netInfo = info;
+  const lanEl = document.getElementById('netLanUrl');
+  if (lanEl) lanEl.textContent = info.lan_url || info.local_url;
+  if (info.tailscale_url) {
+    document.getElementById('netTsWrap').style.display = 'flex';
+    document.getElementById('netTsUrl').textContent = info.tailscale_url;
+  }
+  const pinEl = document.getElementById('inMobilePin');
+  if (pinEl && document.activeElement !== pinEl && info.mobile_pin) {
+    pinEl.value = info.mobile_pin;
+  }
+}
+
+function applyBootstrapPayload(boot, isFromCache = false) {
+  if (!boot) return;
+  if (Array.isArray(boot.projects)) {
+    const sel = document.getElementById('projectSelect');
+    if (sel) {
+      sel.innerHTML = '';
+      boot.projects.forEach(p => {
+        const opt = document.createElement('option');
+        opt.value = p.id;
+        opt.textContent = p.id;
+        sel.appendChild(opt);
+      });
+    }
+  }
+  if (boot.project) {
+    projectData = boot.project;
+    currentProjectId = boot.project.project_id;
+    const sel = document.getElementById('projectSelect');
+    if (sel) sel.value = currentProjectId;
+    if (!isFromCache) markDirty(false);
+    _renderedViews.delete('hub');
+    _renderedViews.delete('copy');
+    _renderedViews.delete('assets');
+  }
+  if (boot.ops) {
+    opsData = boot.ops;
+    _renderedViews.delete('ops');
+  }
+  if (boot.network) applyNetworkInfo(boot.network);
+  if (boot.task && !isFromCache) applyTaskSnapshot(boot.task);
+
+  updateTopbarForView();
+  ensureViewRendered(activeView);
+  if (activeView === 'ops' && opsData) {
+    renderOpsOverview();
+    renderOpsComments();
+    if (!IS_MOBILE || mobileTab === 'stats') renderOpsWorks();
+  }
+}
+
+async function init() {
+  if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.register('/sw.js').catch(() => {});
+  }
+
+  // Choose initial view cleanly before first paint
+  const qv = new URLSearchParams(window.location.search).get('view');
+  if (IS_MOBILE) {
+    mobileTab = (qv === 'copy' || qv === 'assets') ? 'studio' : 'comments';
+    if (qv === 'assets') mobileStudioSub = 'assets';
+    document.body.classList.add('m-tab-' + mobileTab);
+    document.querySelectorAll('.m-tab').forEach(b => b.classList.toggle('active', b.dataset.mtab === mobileTab));
+    activeView = mobileTab === 'studio' ? mobileStudioSub : 'ops';
+  } else {
+    activeView = (qv && ['hub', 'copy', 'assets', 'ops'].includes(qv)) ? qv : 'ops';
+  }
+  switchView(activeView);
+
+  // 0ms Instant SWR Paint from localStorage cache (zero blank screen!)
+  try {
+    const cached = localStorage.getItem('lps_boot_v2');
+    if (cached) applyBootstrapPayload(JSON.parse(cached), true);
+  } catch (_) {}
+
+  // Single gzipped bootstrap fetch (replaces 5-request startup waterfall!)
+  try {
+    const boot = await api('/api/bootstrap');
+    document.getElementById('pinOverlay').classList.remove('show');
+    applyBootstrapPayload(boot, false);
+    try { localStorage.setItem('lps_boot_v2', JSON.stringify(boot)); } catch (_) {}
+  } catch (e) {
+    if (String(e.message || '').includes('pin_required') || String(e.message || '').includes('401')) {
+      document.getElementById('pinOverlay').classList.add('show');
+      setTimeout(() => document.getElementById('pinInput').focus(), 100);
+    }
+  }
+}
+
+async function submitPin() {
+  const pin = document.getElementById('pinInput').value.trim();
+  const errEl = document.getElementById('pinErr');
+  errEl.textContent = '';
+  if (!pin) { errEl.textContent = '请输入访问口令'; return; }
+  try {
+    await api('/api/auth/login', { method: 'POST', body: JSON.stringify({ pin }) });
+    document.getElementById('pinOverlay').classList.remove('show');
+    await init();
+  } catch (e) {
+    errEl.textContent = e.message || '口令不正确';
+  }
+}
+
+async function loadNetworkInfo() {
+  try { applyNetworkInfo(await api('/api/network-info')); } catch (_) {}
+}
+
+async function loadProject(pid) {
+  currentProjectId = pid;
+  document.getElementById('projectSelect').value = pid;
+  projectData = await api('/api/project/' + encodeURIComponent(pid));
+  markDirty(false);
+  _renderedViews.delete('hub');
+  _renderedViews.delete('copy');
+  _renderedViews.delete('assets');
+  updateTopbarForView();
+  ensureViewRendered(activeView);
+}
+
+function renderHeader() {
+  updateTopbarForView();
+}
+
+function renderVideoBar() {
+  const v = projectData.video_info || {};
+  const input = document.getElementById('videoPathInput');
+  input.value = projectData.bundle.video_path || '';
+  const nameEl = document.getElementById('videoName');
+  const specsEl = document.getElementById('videoSpecs');
+  if (v.exists) {
+    nameEl.textContent = v.name;
+    let chips = [
+      `<span class="chip green">文件就绪</span>`,
+      v.width ? `<span class="chip blue">${v.width}×${v.height}</span>` : '',
+      v.codec ? `<span class="chip">${String(v.codec).toUpperCase()}</span>` : '',
+      v.fps ? `<span class="chip">${v.fps} fps</span>` : '',
+      v.duration_str ? `<span class="chip">时长 ${v.duration_str}</span>` : '',
+      v.size_mb ? `<span class="chip">${v.size_mb} MB</span>` : '',
+    ];
+    if (v.warning) chips.push(`<span class="chip amber">⚠️ ${v.warning}</span>`);
+    specsEl.innerHTML = chips.filter(Boolean).join('');
+  } else {
+    nameEl.textContent = '尚未选择成片 MP4（发 B站 / 抖音 / 视频号前点击右上角从 Finder 选择）';
+    specsEl.innerHTML = `<span class="chip">小红书图文与即刻纯文字无需视频，随时可直接运行</span>`;
+  }
+}
+
+function renderPlatformCards() {
+  const grid = document.getElementById('platGrid');
+  grid.innerHTML = '';
+  const platforms = projectData.bundle.platforms || {};
+  const assets = projectData.assets || {};
+
+  PLAT_ORDER.forEach(pk => {
+    const p = platforms[pk];
+    if (!p) return;
+    const meta = PLAT_LIMITS[pk];
+    const ctype = p.content_type || 'video';
+    const isSel = selectedPlatforms.has(pk);
+    const a = assets[pk] || {};
+
+    let thumbHtml = '';
+    let readyChip = '';
+    if (ctype === 'image_text') {
+      const cards = a.cards || [];
+      const okCount = cards.filter(c => c.exists).length;
+      if (cards[0] && cards[0].exists) {
+        thumbHtml = `<div class="plat-thumb"><img loading="lazy" decoding="async" src="${cards[0].thumb_url || cards[0].url}" alt="${meta.name}" /></div>`;
+      } else {
+        thumbHtml = `<div class="plat-thumb">尚未生成图文</div>`;
+      }
+      readyChip = okCount > 0 ? `<span class="chip green">${okCount} 张图文就绪</span>` : `<span class="chip red">缺少图文</span>`;
+    } else if (ctype === 'text') {
+      const preview = (p.description || '点击「文案与标题编辑」编写纯文字动态...').slice(0, 88);
+      thumbHtml = `<div class="plat-thumb text-preview">${escapeHtml(preview)}${(p.description||'').length > 88 ? '...' : ''}</div>`;
+      readyChip = (p.description || '').trim() ? `<span class="chip green">${(p.description||'').length} 字就绪</span>` : `<span class="chip red">正文为空</span>`;
+    } else {
+      if (a.cover_exists) {
+        thumbHtml = `<div class="plat-thumb"><img loading="lazy" decoding="async" src="${a.cover_thumb_url || a.cover_url}" alt="${meta.name}" /></div>`;
+        readyChip = `<span class="chip green">封面就绪</span>`;
+      } else {
+        thumbHtml = `<div class="plat-thumb">缺少封面图</div>`;
+        readyChip = `<span class="chip red">缺少封面</span>`;
+      }
+    }
+
+    const titleLen = (p.title || '').length;
+    const titleChip = ctype === 'text'
+      ? `<span class="chip blue">纯文字</span>`
+      : `<span class="chip ${titleLen > meta.titleMax || titleLen === 0 ? 'red' : ''}">标题 ${titleLen}/${meta.titleMax}</span>`;
+
+    const card = document.createElement('div');
+    card.className = 'plat-card' + (isSel ? ' selected' : '');
+    card.onclick = (e) => {
+      if (e.target.tagName === 'BUTTON') return;
+      if (selectedPlatforms.has(pk)) selectedPlatforms.delete(pk);
+      else selectedPlatforms.add(pk);
+      renderPlatformCards();
+    };
+    card.innerHTML = `
+      <div class="plat-top">
+        <div class="plat-title-row">
+          <input type="checkbox" ${isSel ? 'checked' : ''} />
+          <span>${meta.name}</span>
+        </div>
+        <button class="mini-link" onclick="jumpToCopy('${pk}')">改文案 →</button>
+      </div>
+      ${thumbHtml}
+      <div class="plat-headline">${escapeHtml(ctype === 'text' ? ((p.recommended_topics||[]).join(' · ') || '即刻纯文字动态') : (p.title || '（未填写标题）'))}</div>
+      <div class="plat-foot">
+        ${readyChip}
+        ${titleChip}
+      </div>
+    `;
+    grid.appendChild(card);
+  });
+}
+
+function selectPreset(kind) {
+  if (kind === 'all') selectedPlatforms = new Set(PLAT_ORDER);
+  if (kind === 'video') selectedPlatforms = new Set(['bilibili', 'douyin', 'shipinhao']);
+  if (kind === 'text') selectedPlatforms = new Set(['xiaohongshu', 'jike']);
+  renderPlatformCards();
+}
+
+function jumpToCopy(pk) {
+  activeCopyPlat = pk;
+  const navBtn = document.querySelector('.nav-item[data-view="copy"]');
+  switchView('copy', navBtn);
+}
+
+function escapeHtml(s) {
+  return String(s || '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+
+function checkAiHits(text) {
+  return AI_BANNED.filter(w => text.includes(w));
+}
+
+function renderCopyEditor() {
+  if (!projectData) return;
+  const tabs = document.getElementById('copySubtabs');
+  tabs.innerHTML = '';
+  PLAT_ORDER.forEach(pk => {
+    const p = projectData.bundle.platforms[pk];
+    if (!p) return;
+    const b = document.createElement('button');
+    b.className = 'subtab' + (pk === activeCopyPlat ? ' active' : '');
+    b.textContent = PLAT_LIMITS[pk].name;
+    b.onclick = () => { activeCopyPlat = pk; renderCopyEditor(); };
+    tabs.appendChild(b);
+  });
+
+  const pk = activeCopyPlat;
+  const p = projectData.bundle.platforms[pk];
+  const meta = PLAT_LIMITS[pk];
+  const ctype = p.content_type || 'video';
+  const combined = `${p.title || ''} ${p.short_title || ''} ${p.description || ''} ${p.pinned_comment || ''}`;
+  const aiHits = checkAiHits(combined);
+
+  const area = document.getElementById('copyEditorArea');
+  const aiBadge = aiHits.length === 0
+    ? `<span class="chip green">真人感体检通过（0 个 AI 营销词）</span>`
+    : `<span class="chip amber">⚠️ 检测到常见 AI 词：${aiHits.join('、')}</span>`;
+
+  let leftHtml = `
+    <div class="card">
+      <div class="card-head">
+        <div class="card-title">${meta.name} · 文案与标题</div>
+        ${aiBadge}
+      </div>
+  `;
+
+  if (ctype !== 'text') {
+    const tlen = (p.title || '').length;
+    leftHtml += `
+      <div class="field">
+        <div class="field-head">
+          <span>标题</span>
+          <div class="field-tools">
+            <span class="chip ${tlen > meta.titleMax ? 'red' : ''}" id="cntTitle">${tlen} / ${meta.titleMax} 字</span>
+            <button class="btn btn-sm" onclick="copyField('${pk}','title')">复制</button>
+          </div>
+        </div>
+        <input type="text" class="input" value="${escapeHtml(p.title || '')}" oninput="updatePlatField('${pk}','title',this.value)" />
+      </div>
+    `;
+  }
+
+  if (meta.shortRange) {
+    const slen = (p.short_title || '').length;
+    const ok = slen >= meta.shortRange[0] && slen <= meta.shortRange[1];
+    leftHtml += `
+      <div class="field">
+        <div class="field-head">
+          <span>视频号短标题（${meta.shortRange[0]}～${meta.shortRange[1]} 字）</span>
+          <div class="field-tools">
+            <span class="chip ${ok ? 'green' : 'red'}" id="cntShort">${slen} / ${meta.shortRange[1]} 字</span>
+            <button class="btn btn-sm" onclick="copyField('${pk}','short_title')">复制</button>
+          </div>
+        </div>
+        <input type="text" class="input" value="${escapeHtml(p.short_title || '')}" oninput="updatePlatField('${pk}','short_title',this.value)" />
+      </div>
+    `;
+  }
+
+  const dlen = (p.description || '').length;
+  leftHtml += `
+    <div class="field">
+      <div class="field-head">
+        <span>${ctype === 'text' ? '即刻纯文字正文' : '正文 / 简介'}</span>
+        <div class="field-tools">
+          <span class="chip ${dlen > meta.descMax ? 'red' : ''}" id="cntDesc">${dlen} / ${meta.descMax} 字</span>
+          <button class="btn btn-sm" onclick="copyField('${pk}','description')">复制</button>
+        </div>
+      </div>
+      <textarea rows="${ctype === 'text' ? 12 : 11}" oninput="updatePlatField('${pk}','description',this.value)">${escapeHtml(p.description || '')}</textarea>
+    </div>
+  `;
+
+  if (meta.tagsMax > 0) {
+    const tagStr = (p.tags || []).join(' ');
+    leftHtml += `
+      <div class="field">
+        <div class="field-head">
+          <span>话题标签（用空格或逗号分隔，上限 ${meta.tagsMax} 个）</span>
+          <div class="field-tools">
+            <span class="chip">${(p.tags||[]).length} / ${meta.tagsMax}</span>
+            <button class="btn btn-sm" onclick="copyTags('${pk}')">复制 #标签</button>
+          </div>
+        </div>
+        <input type="text" class="input" value="${escapeHtml(tagStr)}" oninput="updatePlatTags('${pk}',this.value)" placeholder="例如：OBS 多机位直播 加拿大" />
+      </div>
+    `;
+  }
+
+  if (pk === 'bilibili') {
+    leftHtml += `
+      <div class="field">
+        <div class="field-head">
+          <span>置顶评论（可选）</span>
+          <button class="btn btn-sm" onclick="copyField('bilibili','pinned_comment')">复制</button>
+        </div>
+        <textarea rows="2" oninput="updatePlatField('bilibili','pinned_comment',this.value)">${escapeHtml(p.pinned_comment || '')}</textarea>
+      </div>
+    `;
+  }
+
+  if (pk === 'jike') {
+    const topicsStr = (p.recommended_topics || []).join('，');
+    leftHtml += `
+      <div class="field">
+        <div class="field-head"><span>推荐投放圈子（逗号分隔，发送时手选）</span></div>
+        <input type="text" class="input" value="${escapeHtml(topicsStr)}" oninput="updateJikeTopics(this.value)" />
+      </div>
+    `;
+  }
+
+  leftHtml += `</div>`;
+
+  // Right pane: cover preview OR Xiaohongshu cover+notes live text editor
+  let rightHtml = '';
+  if (pk === 'xiaohongshu' && Array.isArray(p.native_slides) && p.native_slides.length > 0) {
+    const coverSlide = p.native_slides.find(s => s.type === 'photo_text');
+    const noteSlide = p.native_slides.find(s => s.type === 'apple_notes');
+    const assets = (projectData.assets.xiaohongshu || {}).cards || [];
+    rightHtml += `<div class="card">
+      <div class="card-head">
+        <div class="card-title">🎨 小红书图 1 封面字 & 图 5 备忘录</div>
+        <button class="btn btn-primary btn-sm" id="btnRenderXhs1" onclick="rerenderXhs()">🔄 保存并重渲</button>
+      </div>`;
+    if (coverSlide) {
+      rightHtml += `
+        <div class="field">
+          <div class="field-head"><span>图 1 实拍大字封面（每行一句，建议 3 行）</span></div>
+          <textarea rows="3" oninput="updateXhsCoverLines(this.value)">${escapeHtml((coverSlide.lines || []).join('\n'))}</textarea>
+        </div>
+      `;
+      if (assets[0] && assets[0].exists) {
+        rightHtml += `<img src="${assets[0].url}" onclick="openLightbox('${assets[0].url}')" style="width:100%; border-radius:10px; margin-bottom:14px; cursor:zoom-in; border:1px solid var(--border);" />`;
+      }
+    }
+    if (noteSlide) {
+      rightHtml += `
+        <div class="field">
+          <div class="field-head"><span>图 5 备忘录标题</span></div>
+          <input type="text" class="input" value="${escapeHtml(noteSlide.heading || '')}" oninput="updateXhsNoteMeta('heading', this.value)" />
+        </div>
+        <div class="field">
+          <div class="field-head"><span>图 5 备忘录导语</span></div>
+          <textarea rows="2" oninput="updateXhsNoteMeta('intro', this.value)">${escapeHtml(noteSlide.intro || '')}</textarea>
+        </div>
+        <div class="field">
+          <div class="field-head"><span>图 5 清单条目</span></div>
+          ${(noteSlide.blocks || []).map((blk, i) => `
+            <div class="note-block">
+              <input type="text" class="input" style="margin-bottom:6px; font-weight:600;" value="${escapeHtml(blk.title)}" oninput="updateXhsNoteBlock(${i},'title',this.value)" />
+              <textarea rows="2" oninput="updateXhsNoteBlock(${i},'body',this.value)">${escapeHtml(blk.body)}</textarea>
+            </div>
+          `).join('')}
+        </div>
+        <div class="field">
+          <div class="field-head"><span>图 5 底部结论</span></div>
+          <input type="text" class="input" value="${escapeHtml(noteSlide.footnote || '')}" oninput="updateXhsNoteMeta('footnote', this.value)" />
+        </div>
+      `;
+    }
+    rightHtml += `</div>`;
+  } else {
+    const a = (projectData.assets || {})[pk] || {};
+    rightHtml += `<div class="card">
+      <div class="card-head"><div class="card-title">👀 配套视觉预览</div></div>
+      ${a.cover_exists
+        ? `<img src="${a.cover_url}" onclick="openLightbox('${a.cover_url}')" style="width:100%; border-radius:10px; cursor:zoom-in; border:1px solid var(--border);" />`
+        : `<p style="font-size:13px; color:var(--muted); line-height:1.6;">${ctype === 'text' ? '即刻为纯文字动态，无需封面图。点右上角「一键存入草稿箱」时会自动预填网页版输入框并停在发送前，方便你挑选圈子。' : '暂未找到封面文件。'}</p>`
+      }
+    </div>`;
+  }
+
+  area.innerHTML = `<div class="editor-grid">${leftHtml}${rightHtml}</div>`;
+}
+
+function updatePlatField(pk, field, val) {
+  projectData.bundle.platforms[pk][field] = val;
+  markDirty(true);
+  const meta = PLAT_LIMITS[pk];
+  if (field === 'title') {
+    const el = document.getElementById('cntTitle');
+    if (el) {
+      el.textContent = `${val.length} / ${meta.titleMax} 字`;
+      el.className = 'chip ' + (val.length > meta.titleMax ? 'red' : '');
+    }
+  } else if (field === 'short_title' && meta.shortRange) {
+    const el = document.getElementById('cntShort');
+    const ok = val.length >= meta.shortRange[0] && val.length <= meta.shortRange[1];
+    if (el) {
+      el.textContent = `${val.length} / ${meta.shortRange[1]} 字`;
+      el.className = 'chip ' + (ok ? 'green' : 'red');
+    }
+  } else if (field === 'description') {
+    const el = document.getElementById('cntDesc');
+    if (el) {
+      el.textContent = `${val.length} / ${meta.descMax} 字`;
+      el.className = 'chip ' + (val.length > meta.descMax ? 'red' : '');
+    }
+  }
+  renderPlatformCards();
+}
+
+function updatePlatTags(pk, raw) {
+  const arr = raw.split(/[\s,，#]+/).map(s => s.trim()).filter(Boolean);
+  projectData.bundle.platforms[pk].tags = arr;
+  markDirty(true);
+}
+
+function updateJikeTopics(raw) {
+  projectData.bundle.platforms.jike.recommended_topics = raw.split(/[,，、]+/).map(s => s.trim()).filter(Boolean);
+  markDirty(true);
+}
+
+function updateXhsCoverLines(raw) {
+  const slide = (projectData.bundle.platforms.xiaohongshu.native_slides || []).find(s => s.type === 'photo_text');
+  if (slide) {
+    slide.lines = raw.split('\n').map(s => s.trim()).filter(Boolean);
+    markDirty(true);
+  }
+}
+
+function updateXhsNoteMeta(key, val) {
+  const slide = (projectData.bundle.platforms.xiaohongshu.native_slides || []).find(s => s.type === 'apple_notes');
+  if (slide) { slide[key] = val; markDirty(true); }
+}
+
+function updateXhsNoteBlock(idx, key, val) {
+  const slide = (projectData.bundle.platforms.xiaohongshu.native_slides || []).find(s => s.type === 'apple_notes');
+  if (slide && slide.blocks && slide.blocks[idx]) {
+    slide.blocks[idx][key] = val;
+    markDirty(true);
+  }
+}
+
+function copyField(pk, field) {
+  const val = projectData.bundle.platforms[pk][field] || '';
+  navigator.clipboard.writeText(val).then(() => toast('已复制到剪贴板'));
+}
+
+function copyTags(pk) {
+  const val = (projectData.bundle.platforms[pk].tags || []).map(t => '#' + t).join(' ');
+  navigator.clipboard.writeText(val).then(() => toast('已复制全部 #标签'));
+}
+
+function renderAssetsGallery() {
+  if (!projectData) return;
+  const vc = document.getElementById('videoCoversGrid');
+  vc.innerHTML = '';
+  const videoPlats = [
+    ['bilibili', 'B站 横屏封面 (16:9)'],
+    ['douyin', '抖音 竖屏封面 (3:4)'],
+    ['shipinhao', '微信视频号 封面 (6:7)'],
+  ];
+  videoPlats.forEach(([pk, label]) => {
+    const a = (projectData.assets || {})[pk] || {};
+    if (!a.cover_exists) return;
+    const d = document.createElement('div');
+    d.className = 'asset-card';
+    d.onclick = () => openLightbox(a.cover_url);
+    d.innerHTML = `<img loading="lazy" decoding="async" src="${a.cover_thumb_url || a.cover_url}" alt="${label}" /><div class="asset-cap"><span>${label}</span><span style="color:var(--blue);">看原图</span></div>`;
+    vc.appendChild(d);
+  });
+
+  const xg = document.getElementById('xhsAssetsGrid');
+  xg.innerHTML = '';
+  const xcards = ((projectData.assets || {}).xiaohongshu || {}).cards || [];
+  const xLabels = ['图1 · 实拍大字封面', '图2 · 二楼机位实拍', '图3 · 弹幕报错实证', '图4 · 乐队演出现场', '图5 · iPhone 备忘录清单'];
+  xcards.forEach((c, i) => {
+    if (!c.exists) return;
+    const d = document.createElement('div');
+    d.className = 'asset-card';
+    d.onclick = () => openLightbox(c.url);
+    d.innerHTML = `<img loading="lazy" decoding="async" src="${c.thumb_url || c.url}" alt="图${i+1}" /><div class="asset-cap"><span>${xLabels[i] || ('图' + (i+1))}</span><span style="color:var(--blue);">看原图</span></div>`;
+    xg.appendChild(d);
+  });
+}
+
+function renderUrlsForm() {
+  if (!projectData) return;
+  const wrap = document.getElementById('urlsForm');
+  const urls = projectData.bundle.published_urls || {};
+  wrap.innerHTML = PLAT_ORDER.map(pk => `
+    <div class="field">
+      <div class="field-head"><span>${PLAT_LIMITS[pk].name} 作品链接</span></div>
+      <input type="text" class="input" value="${escapeHtml(urls[pk] || '')}" placeholder="发布后粘贴作品 URL..."
+             oninput="projectData.bundle.published_urls['${pk}']=this.value; markDirty(true);" />
+    </div>
+  `).join('');
+}
+
+/* Backend Actions */
+async function saveBundle(silent = false) {
+  if (!projectData) return;
+  try {
+    const res = await api('/api/project/' + encodeURIComponent(currentProjectId) + '/save', {
+      method: 'POST',
+      body: JSON.stringify({ bundle: projectData.bundle }),
+    });
+    projectData.video_info = res.video_info;
+    projectData.ai_smell = res.ai_smell;
+    markDirty(false);
+    renderVideoBar();
+    renderPlatformCards();
+    if (!silent) toast('已保存到本地 publish_bundle.json');
+  } catch (e) {
+    toast('保存失败：' + e.message);
+  }
+}
+
+async function pickVideoDialog() {
+  toast('已弹出 macOS Finder 选择框，请挑选剪映导出的 MP4...');
+  try {
+    const res = await api('/api/pick-video', {
+      method: 'POST',
+      body: JSON.stringify({ project_id: currentProjectId }),
+    });
+    if (res.cancelled) return;
+    projectData.video_info = res.video_info;
+    projectData.bundle.video_path = res.video_info.path;
+    renderVideoBar();
+    markDirty(false);
+    toast('已选中成片：' + res.video_info.name);
+  } catch (e) {
+    toast('选择视频失败：' + e.message);
+  }
+}
+
+async function probeManualVideo() {
+  const val = document.getElementById('videoPathInput').value.trim();
+  try {
+    const res = await api('/api/probe-video', {
+      method: 'POST',
+      body: JSON.stringify({ video_path: val }),
+    });
+    projectData.bundle.video_path = val;
+    projectData.video_info = res.video_info;
+    await saveBundle(true);
+    toast(res.video_info.exists ? '成片检测通过并已保存' : '未找到该路径的文件，请检查路径');
+  } catch (e) {
+    toast('检测失败：' + e.message);
+  }
+}
+
+async function openFinder(subpath) {
+  try {
+    await api('/api/open-finder', {
+      method: 'POST',
+      body: JSON.stringify({ project_id: currentProjectId, subpath }),
+    });
+  } catch (e) {
+    toast('打开目录失败：' + e.message);
+  }
+}
+
+async function rerenderXhs() {
+  const b1 = document.getElementById('btnRenderXhs1');
+  const b2 = document.getElementById('btnRenderXhs2');
+  [b1, b2].forEach(b => { if (b) { b.disabled = true; b.textContent = '渲染中...'; } });
+  try {
+    await api('/api/render-xhs', {
+      method: 'POST',
+      body: JSON.stringify({ project_id: currentProjectId, bundle: projectData.bundle }),
+    });
+    await loadProject(currentProjectId);
+    toast('小红书 5 张图文已重新生成！');
+  } catch (e) {
+    toast('重渲失败：' + e.message);
+  } finally {
+    [b1, b2].forEach(b => { if (b) { b.disabled = false; b.textContent = '🔄 重新生成小红书图文'; } });
+  }
+}
+
+async function ensureSavedBeforeRun() {
+  if (dirty) await saveBundle(true);
+}
+
+async function runLogin() {
+  const plats = Array.from(selectedPlatforms);
+  if (!plats.length) return toast('请至少勾选一个平台');
+  try {
+    const res = await api('/api/login', { method: 'POST', body: JSON.stringify({ platforms: plats }) });
+    if (!res.ok) return toast(res.message);
+    toast('正在打开专用 Chrome 供你扫码登录...');
+    pollTask();
+  } catch (e) { toast(e.message); }
+}
+
+async function runStatus() {
+  const plats = Array.from(selectedPlatforms);
+  if (!plats.length) return toast('请至少勾选一个平台');
+  try {
+    const res = await api('/api/status', { method: 'POST', body: JSON.stringify({ platforms: plats }) });
+    if (!res.ok) return toast(res.message);
+    pollTask();
+  } catch (e) { toast(e.message); }
+}
+
+async function runDryRun() {
+  await ensureSavedBeforeRun();
+  const plats = Array.from(selectedPlatforms);
+  if (!plats.length) return toast('请至少勾选一个平台');
+  try {
+    const res = await api('/api/dry-run', {
+      method: 'POST',
+      body: JSON.stringify({
+        project_id: currentProjectId,
+        platforms: plats,
+        video_path: projectData.bundle.video_path || '',
+      }),
+    });
+    if (!res.ok) return toast(res.message);
+    pollTask();
+  } catch (e) { toast(e.message); }
+}
+
+async function runPublishDraft() {
+  await ensureSavedBeforeRun();
+  const plats = Array.from(selectedPlatforms);
+  if (!plats.length) return toast('请至少勾选一个平台');
+  const needsVideo = plats.some(pk => ['bilibili', 'douyin', 'shipinhao'].includes(pk));
+  if (needsVideo && !(projectData.video_info && projectData.video_info.exists)) {
+    return toast('你勾选了视频平台，请先点击「从 Finder 选择 MP4」选好剪映导出的成片！');
+  }
+  const mode = document.getElementById('runModeSelect').value;
+  try {
+    const res = await api('/api/publish-draft', {
+      method: 'POST',
+      body: JSON.stringify({
+        project_id: currentProjectId,
+        platforms: plats,
+        mode,
+        video_path: projectData.bundle.video_path || '',
+      }),
+    });
+    if (!res.ok) return toast(res.message);
+    toast('已启动安全存草稿任务，请关注 Chrome 窗口与下方日志');
+    pollTask();
+  } catch (e) { toast(e.message); }
+}
+
+async function continueTask() {
+  try {
+    await api('/api/task/continue', { method: 'POST', body: '{}' });
+    pollTask();
+  } catch (e) { toast(e.message); }
+}
+
+async function stopTask() {
+  try {
+    await api('/api/task/stop', { method: 'POST', body: '{}' });
+    pollTask();
+  } catch (e) { toast(e.message); }
+}
+
+function ensureTaskPolling(active) {
+  if (active && !_taskTimer) {
+    _taskTimer = setInterval(pollTask, 1000);
+  } else if (!active && _taskTimer) {
+    clearInterval(_taskTimer);
+    _taskTimer = null;
+  }
+}
+
+function applyTaskSnapshot(t) {
+  if (!t) return;
+  const chip = document.getElementById('taskStatusChip');
+  const stopBtn = document.getElementById('btnStopTask');
+  const banner = document.getElementById('humanBanner');
+  const reason = document.getElementById('humanReason');
+  const syncBtn = document.getElementById('btnOpsSync');
+  const hubLogDet = document.getElementById('hubLogDetails');
+
+  const map = {
+    idle: ['空闲', 'chip'],
+    running: [`运行中 · ${t.kind}`, 'chip blue'],
+    waiting_human: [`等待操作 · ${t.kind}`, 'chip amber'],
+    done: [`已完成 · ${t.kind}`, 'chip green'],
+    error: [`异常结束 · ${t.kind}`, 'chip red'],
+    stopped: ['已停止', 'chip'],
+  };
+  const [txt, cls] = map[t.status] || [t.status, 'chip'];
+  if (chip) { chip.textContent = txt; chip.className = cls; }
+
+  const active = t.status === 'running' || t.status === 'waiting_human';
+  if (stopBtn) stopBtn.style.display = active ? 'inline-flex' : 'none';
+  if (syncBtn) {
+    const syncing = active && t.kind && t.kind.includes('同步');
+    syncBtn.disabled = !!syncing;
+    syncBtn.textContent = syncing ? '⏳ 同步中' : '🔄 同步';
+  }
+  if (active && hubLogDet && !(t.kind && t.kind.includes('同步'))) {
+    hubLogDet.open = true;
+  }
+
+  if (banner) {
+    if (t.status === 'waiting_human') {
+      banner.classList.add('show');
+      if (reason) reason.textContent = t.waiting_reason || '请在 Chrome 窗口完成操作后点击右侧按钮继续。';
+    } else {
+      banner.classList.remove('show');
+    }
+  }
+
+  if (t.logs && t.logs.length > 0) {
+    const box = document.getElementById('logBox');
+    const opsBox = document.getElementById('opsLogBox');
+    const opsWrap = document.getElementById('opsLiveLogWrap');
+    if (active && t.kind && t.kind.includes('同步') && opsWrap) {
+      opsWrap.style.display = 'block';
+    }
+    if (t.logs.length !== lastLogLen) {
+      lastLogLen = t.logs.length;
+      const txtAll = t.logs.join('\n');
+      if (box) { box.textContent = txtAll; box.scrollTop = box.scrollHeight; }
+      if (opsBox) { opsBox.textContent = txtAll; opsBox.scrollTop = opsBox.scrollHeight; }
+    }
+  }
+
+  // Auto-refresh Phase 3 dashboard immediately when a sync task finishes
+  if (lastTaskStatus === 'running' && t.status === 'done' && t.kind && t.kind.includes('同步')) {
+    loadOpsDashboard();
+    toast('跨平台数据与评论同步完成！');
+  }
+  lastTaskStatus = t.status;
+  // Adaptive zero-idle polling: stop polling completely when no task is active!
+  ensureTaskPolling(active);
+}
+
+async function pollTask() {
+  try {
+    applyTaskSnapshot(await api('/api/task'));
+  } catch (_) {}
+}
+
+/* ==================== Phase 3 Ops Center JS ==================== */
+async function openStudioTab(url) {
+  if (IS_MOBILE) {
+    window.open(url, '_blank');
+    return;
+  }
+  try {
+    await api('/api/open-studio-tab', { method: 'POST', body: JSON.stringify({ url }) });
+    toast('已在专用 Chrome 中打开页面');
+  } catch (e) {
+    window.open(url, '_blank');
+  }
+}
+
+function openForReply(platform, workId, fallbackUrl, workTitle) {
+  if (!IS_MOBILE) {
+    openStudioTab(fallbackUrl);
+    return;
+  }
+  // iPhone / Android native App Deep Links (with graceful web fallback)
+  let appUrl = '';
+  let webUrl = fallbackUrl || '';
+  if (platform === 'bilibili' && workId && workId.startsWith('BV')) {
+    appUrl = `bilibili://video/${workId}`;
+    webUrl = `https://www.bilibili.com/video/${workId}`;
+  } else if (platform === 'douyin' && workId && /^\d+$/.test(workId)) {
+    appUrl = `snssdk1128://aweme/detail/${workId}`;
+    webUrl = `https://www.douyin.com/video/${workId}`;
+  } else if (platform === 'xiaohongshu' && workId) {
+    appUrl = `xhsdiscover://item/${workId}`;
+    webUrl = `https://www.xiaohongshu.com/explore/${workId}`;
+  } else if (platform === 'shipinhao') {
+    if (workTitle && navigator.clipboard) {
+      navigator.clipboard.writeText(workTitle).catch(() => {});
+    }
+    toast('已复制作品名并唤起微信，点「视频号 → 创作者中心」回复');
+    window.location.href = 'weixin://';
+    return;
+  }
+
+  if (appUrl) {
+    toast('正在唤起官方 App 直达作品页...');
+    const t0 = Date.now();
+    window.location.href = appUrl;
+    setTimeout(() => {
+      if (!document.hidden && Date.now() - t0 < 2200 && webUrl) {
+        window.open(webUrl, '_blank');
+      }
+    }, 1300);
+  } else if (webUrl) {
+    window.open(webUrl, '_blank');
+  }
+}
+
+async function loadOpsDashboard() {
+  try {
+    opsData = await api('/api/ops/dashboard');
+    renderOpsOverview();
+    renderOpsComments();
+    if (!IS_MOBILE || mobileTab === 'stats') renderOpsWorks();
+    renderOpsSettings();
+    updateTopbarForView();
+    // Refresh SWR cache quietly
+    try {
+      const prev = JSON.parse(localStorage.getItem('lps_boot_v2') || '{}');
+      prev.ops = opsData;
+      localStorage.setItem('lps_boot_v2', JSON.stringify(prev));
+    } catch (_) {}
+  } catch (_) {}
+}
+
+function fmtNum(n) {
+  const v = Number(n || 0);
+  if (v >= 10000) return (v / 10000).toFixed(1).replace(/\.0$/, '') + '万';
+  return v.toLocaleString('zh-CN');
+}
+
+function renderOpsOverview() {
+  if (!opsData) return;
+  const t = opsData.totals || {};
+  const setTxt = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
+  setTxt('kpiViews', fmtNum(t.views));
+  setTxt('kpiWorksSub', `收录 ${t.works_count ?? 0} 篇作品`);
+  setTxt('kpiLikes', fmtNum(t.likes));
+  setTxt('kpiCollects', fmtNum(t.collects));
+  setTxt('kpiUnread', t.unread_comments ?? 0);
+  setTxt('kpiCmtTotal', `累计评论 ${fmtNum(t.comments_total)}`);
+  const rate = t.views > 0 ? ((t.likes / t.views) * 100).toFixed(2) + '%' : '-';
+  setTxt('kpiLikeRate', `赞播比 ${rate}`);
+
+  // Mobile compact summary strip on Tab 1
+  setTxt('mSumViews', fmtNum(t.views));
+  setTxt('mSumLikes', fmtNum(t.likes));
+  setTxt('mSumCollects', fmtNum(t.collects));
+
+  const u = Number(t.unread_comments || 0);
+  const uTxt = u > 99 ? '99+' : String(u);
+  ['navUnreadBadge', 'mobileUnreadBadge'].forEach(id => {
+    const b = document.getElementById(id);
+    if (b) {
+      b.textContent = uTxt;
+      b.className = (id === 'mobileUnreadBadge' ? 'm-badge' : 'nav-badge') + (u > 0 ? ' show' : '');
+    }
+  });
+
+  const last = opsData.last_sync;
+  const syncChip = document.getElementById('opsLastSyncChip');
+  if (syncChip && last && last.finished_at) {
+    syncChip.textContent = `上次：${last.finished_at}`;
+    syncChip.className = 'chip green';
+  }
+
+  const pills = document.getElementById('opsPlatPills');
+  const byp = opsData.by_platform || {};
+  const pNames = { bilibili: 'B站', douyin: '抖音', shipinhao: '视频号', xiaohongshu: '小红书' };
+  if (pills) {
+    pills.innerHTML = ['bilibili', 'xiaohongshu', 'shipinhao', 'douyin'].map(pk => {
+      const s = byp[pk];
+      if (!s) return `<span class="chip">${pNames[pk]}：暂无</span>`;
+      return `<span class="chip blue">${pNames[pk]} ${fmtNum(s.views)}播 · ${s.works}篇</span>`;
+    }).join('');
+  }
+}
+
+function renderOpsComments() {
+  if (!opsData) return;
+  const list = document.getElementById('opsCommentsList');
+  const stFilter = document.getElementById('cmtFilterStatus').value;
+  const pFilter = document.getElementById('cmtFilterPlat').value;
+  const pNames = { bilibili: 'B站', douyin: '抖音', shipinhao: '微信视频号', xiaohongshu: '小红书' };
+
+  const items = (opsData.comments || []).filter(c => {
+    if (stFilter === 'unread' && c.status !== 'unread') return false;
+    if (pFilter !== 'all' && c.platform !== pFilter) return false;
+    return true;
+  });
+
+  const unreadMatchCount = (opsData.comments || []).filter(c =>
+    c.status === 'unread' && (pFilter === 'all' || c.platform === pFilter)
+  ).length;
+  const markBtn = document.getElementById('btnMarkAllRead');
+  if (markBtn) {
+    if (unreadMatchCount > 0) {
+      markBtn.style.display = 'inline-flex';
+      markBtn.textContent = pFilter === 'all'
+        ? `✓ 一键已读 (${unreadMatchCount})`
+        : `✓ ${pNames[pFilter] || pFilter}一键已读 (${unreadMatchCount})`;
+    } else {
+      markBtn.style.display = 'none';
+    }
+  }
+
+  if (!items.length) {
+    list.innerHTML = `<div style="padding:28px; text-align:center; color:var(--muted); font-size:13px;">${stFilter === 'unread' ? '🎉 暂无待看未读评论！' : '暂无已同步评论，点击上方「立即同步数据与评论」拉取。'}</div>`;
+    return;
+  }
+
+  const replyBtnText = IS_MOBILE ? '📱 去 App 回复' : '↗ 去后台回复';
+  list.innerHTML = items.map(c => {
+    const isUnread = c.status === 'unread';
+    const nextStatus = isUnread ? 'replied' : 'unread';
+    const btnLabel = isUnread ? '✓ 标为已回' : '↺ 恢复未读';
+    return `
+      <div class="cmt-item ${c.status}">
+        <div class="cmt-meta">
+          <div class="cmt-author">
+            <span class="p-tag ${c.platform}">${pNames[c.platform] || c.platform}</span>
+            <span>${escapeHtml(c.author)}</span>
+          </div>
+          <span class="cmt-time">${escapeHtml(c.comment_time || c.first_seen_at)}</span>
+        </div>
+        <div class="cmt-body">${escapeHtml(c.content)}</div>
+        <div class="cmt-foot">
+          <span class="cmt-work" title="${escapeHtml(c.work_title)}">出自：${escapeHtml(c.work_title || '作品')}</span>
+          <div style="display:flex; gap:6px; flex-wrap:wrap;">
+            <button class="btn btn-primary btn-sm" onclick="openForReply('${c.platform}','${escapeHtml(c.work_id || '')}','${escapeHtml(c.reply_url || '')}','${escapeHtml(c.work_title || '')}')">${replyBtnText}</button>
+            <button class="btn btn-sm" onclick="setCommentStatus('${c.platform}','${escapeHtml(c.comment_id)}','${nextStatus}')">${btnLabel}</button>
+          </div>
+        </div>
+      </div>
+    `;
+  }).join('');
+}
+
+function renderOpsWorks() {
+  if (!opsData) return;
+  const tbody = document.getElementById('opsWorksBody');
+  const pFilter = document.getElementById('worksFilterPlat').value;
+  const sortBy = document.getElementById('worksSortBy').value;
+  const pNames = { bilibili: 'B站', douyin: '抖音', shipinhao: '微信视频号', xiaohongshu: '小红书' };
+
+  let rows = (opsData.works || []).filter(w => pFilter === 'all' || w.platform === pFilter);
+  if (sortBy === 'views') rows.sort((a, b) => (b.views || 0) - (a.views || 0));
+  else if (sortBy === 'likes') rows.sort((a, b) => (b.likes || 0) - (a.likes || 0));
+  else if (sortBy === 'collects') rows.sort((a, b) => (b.collects || 0) - (a.collects || 0));
+  else rows.sort((a, b) => String(b.publish_time || '').localeCompare(String(a.publish_time || '')));
+
+  const mWrap = document.getElementById('opsMobileWorks');
+  const expWrap = document.getElementById('worksExpandWrap');
+  const expBtn = document.getElementById('btnWorksExpand');
+  if (!rows.length) {
+    if (tbody) tbody.innerHTML = `<tr><td colspan="7" style="text-align:center; padding:26px; color:var(--muted);">暂无作品数据，请点击右上角「🔄 同步」。</td></tr>`;
+    if (mWrap) mWrap.innerHTML = `<div style="text-align:center; padding:22px; color:var(--muted); font-size:13px;">暂无作品数据，请点击右上角「🔄 同步」。</div>`;
+    if (expWrap) expWrap.style.display = 'none';
+    return;
+  }
+
+  const limit = worksShowAll ? rows.length : 12;
+  const slice = rows.slice(0, limit);
+  if (expWrap && expBtn) {
+    if (rows.length > 12) {
+      expWrap.style.display = 'block';
+      expBtn.textContent = worksShowAll ? '收起列表' : `展开全部 ${rows.length} 篇作品 ▾`;
+    } else {
+      expWrap.style.display = 'none';
+    }
+  }
+
+  // Render ONLY desktop table OR mobile cards (never waste CPU building both!)
+  if (IS_MOBILE) {
+    if (mWrap) {
+      mWrap.innerHTML = slice.map(w => {
+        const dv = (w.views || 0) - (w.prev_views || 0);
+        const deltaHtml = dv > 0 ? `<span class="delta-up">+${fmtNum(dv)}</span>` : '';
+        return `
+          <div class="m-work-card">
+            <div class="m-work-top">
+              <div><span class="p-tag ${w.platform}">${pNames[w.platform] || w.platform}</span> <span style="font-size:11px; color:var(--muted); margin-left:4px;">${escapeHtml(w.publish_time || '')}</span></div>
+              <button class="btn btn-sm" onclick="openForReply('${w.platform}','${escapeHtml(w.work_id)}','${escapeHtml(w.url || '')}','${escapeHtml(w.title || '')}')">打开 App ↗</button>
+            </div>
+            <div class="m-work-title">${escapeHtml(w.title || '未命名')}</div>
+            <div class="m-work-stats">
+              <span>播 <b>${fmtNum(w.views)}</b>${deltaHtml}</span>
+              <span>赞 <b>${fmtNum(w.likes)}</b></span>
+              <span>藏 <b>${fmtNum(w.collects)}</b></span>
+              <span>评 <b>${fmtNum(w.comments_count)}</b></span>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+  } else if (tbody) {
+    tbody.innerHTML = slice.map(w => {
+      const dv = (w.views || 0) - (w.prev_views || 0);
+      const deltaHtml = dv > 0 ? `<span class="delta-up">+${fmtNum(dv)}</span>` : '';
+      const likeRate = w.views > 0 ? ` <span style="color:var(--muted); font-size:11px;">(${((w.likes / w.views) * 100).toFixed(1)}%)</span>` : '';
+      return `
+        <tr>
+          <td><span class="p-tag ${w.platform}">${pNames[w.platform] || w.platform}</span></td>
+          <td class="work-title-cell">
+            <a class="work-title-link" href="javascript:void(0)" onclick="openForReply('${w.platform}','${escapeHtml(w.work_id)}','${escapeHtml(w.url || '')}','${escapeHtml(w.title || '')}')">${escapeHtml(w.title || '未命名')}</a>
+            <div class="work-dt">${escapeHtml(w.publish_time || '')}</div>
+          </td>
+          <td><b>${fmtNum(w.views)}</b>${deltaHtml}</td>
+          <td>${fmtNum(w.likes)}${likeRate}</td>
+          <td>${fmtNum(w.collects)}</td>
+          <td>${fmtNum(w.comments_count)}</td>
+          <td><button class="btn btn-sm" onclick="openForReply('${w.platform}','${escapeHtml(w.work_id)}','${escapeHtml(w.url || '')}','${escapeHtml(w.title || '')}')">查看 ↗</button></td>
+        </tr>
+      `;
+    }).join('');
+  }
+}
+
+function renderOpsSettings() {
+  if (!opsData) return;
+  const s = opsData.settings || {};
+  const sched = opsData.schedule || {};
+  const bk = document.getElementById('inBarkUrl');
+  if (bk && document.activeElement !== bk) bk.value = s.bark_url || '';
+  const wb = document.getElementById('inWecomWebhook');
+  if (wb && document.activeElement !== wb) wb.value = s.wecom_webhook || '';
+  const tm = document.getElementById('inAutoSyncTimes');
+  if (tm && document.activeElement !== tm) tm.value = s.auto_sync_times || '09:30,21:30';
+  document.getElementById('chkAutoSync').checked = s.auto_sync_enabled === '1' && !!sched.loaded;
+  const chip = document.getElementById('schedStatusChip');
+  if (sched.loaded) {
+    chip.textContent = `定时已启用 (${s.auto_sync_times || '09:30,21:30'})`;
+    chip.className = 'chip green';
+  } else {
+    chip.textContent = '定时未开启';
+    chip.className = 'chip';
+  }
+}
+
+async function runOpsSync(withNotify = false) {
+  const plats = Array.from(document.querySelectorAll('.ops-plat-cb:checked')).map(cb => cb.value);
+  if (!plats.length) return toast('请至少勾选一个要同步的平台');
+  try {
+    const res = await api('/api/ops/sync', {
+      method: 'POST',
+      body: JSON.stringify({ platforms: plats, notify: withNotify }),
+    });
+    if (!res.ok) return toast(res.message);
+    document.getElementById('opsLiveLogWrap').style.display = 'block';
+    toast('正在低频只读同步创作者后台数据与评论...');
+    pollTask();
+  } catch (e) { toast('启动同步失败：' + e.message); }
+}
+
+async function setCommentStatus(platform, comment_id, status) {
+  try {
+    await api('/api/ops/comment-status', {
+      method: 'POST',
+      body: JSON.stringify({ platform, comment_id, status }),
+    });
+    await loadOpsDashboard();
+    toast(status === 'replied' ? '已标为已回复' : '已恢复为未读');
+  } catch (e) { toast(e.message); }
+}
+
+async function markAllCommentsRead() {
+  const pFilter = document.getElementById('cmtFilterPlat').value || 'all';
+  const pNames = { all: '全部', bilibili: 'B站', douyin: '抖音', shipinhao: '视频号', xiaohongshu: '小红书' };
+  try {
+    const res = await api('/api/ops/comments-mark-all-read', {
+      method: 'POST',
+      body: JSON.stringify({ platform: pFilter }),
+    });
+    await loadOpsDashboard();
+    toast(`已将 ${res.updated || 0} 条${pNames[pFilter] || ''}未读评论标为已读（切「全部评论」可随时恢复）`);
+  } catch (e) { toast('操作失败：' + e.message); }
+}
+
+async function saveOpsSettings() {
+  const pinVal = (document.getElementById('inMobilePin')?.value || '').trim();
+  const payload = {
+    bark_url: (document.getElementById('inBarkUrl')?.value || '').trim(),
+    wecom_webhook: (document.getElementById('inWecomWebhook')?.value || '').trim(),
+    auto_sync_enabled: document.getElementById('chkAutoSync').checked,
+    auto_sync_times: document.getElementById('inAutoSyncTimes').value.trim() || '09:30,21:30',
+  };
+  if (pinVal) payload.mobile_pin = pinVal;
+  try {
+    const res = await api('/api/ops/settings', {
+      method: 'POST',
+      body: JSON.stringify(payload),
+    });
+    await loadOpsDashboard();
+    loadNetworkInfo();
+    toast(res.message || '推送与定时配置已保存');
+  } catch (e) {
+    toast('保存失败：' + e.message);
+    await loadOpsDashboard();
+  }
+}
+
+async function testWecom() {
+  const bark_url = (document.getElementById('inBarkUrl')?.value || '').trim();
+  const wecom_webhook = (document.getElementById('inWecomWebhook')?.value || '').trim();
+  if (!bark_url && !wecom_webhook) return toast('请先粘贴 iPhone Bark 推送地址（或企业微信 Webhook）');
+  try {
+    const res = await api('/api/ops/test-push', {
+      method: 'POST',
+      body: JSON.stringify({ bark_url, wecom_webhook }),
+    });
+    toast(res.message);
+  } catch (e) { toast(e.message); }
+}
+
+async function pushWecomSummary() {
+  const bark_url = (document.getElementById('inBarkUrl')?.value || '').trim();
+  const wecom_webhook = (document.getElementById('inWecomWebhook')?.value || '').trim();
+  if (!bark_url && !wecom_webhook) return toast('请先粘贴 iPhone Bark 推送地址（或企业微信 Webhook）');
+  try {
+    const res = await api('/api/ops/push-summary', {
+      method: 'POST',
+      body: JSON.stringify({ bark_url, wecom_webhook }),
+    });
+    toast(res.message);
+  } catch (e) { toast(e.message); }
+}
+
+/* ==================== Remote QR Re-Login Modal ==================== */
+let _qrTimer = null;
+async function openQrLogin(platform) {
+  const names = { bilibili: 'B站', douyin: '抖音', shipinhao: '微信视频号', xiaohongshu: '小红书' };
+  document.getElementById('qrModalTitle').textContent = `📲 ${names[platform] || platform} · 扫码续期登录`;
+  document.getElementById('qrModalHint').textContent = '服务器正在打开该平台官方登录页，二维码每 2 秒自动刷新；扫码确认后会自动保存登录态。';
+  document.getElementById('qrModalMsg').textContent = '正在打开登录页...';
+  document.getElementById('qrModalMsg').className = 'chip blue';
+  document.getElementById('qrModalImg').style.display = 'none';
+  document.getElementById('qrModalPlaceholder').style.display = 'inline';
+  document.getElementById('qrLoginModal').classList.add('show');
+
+  try {
+    const res = await api('/api/ops/qr-login/start', {
+      method: 'POST',
+      body: JSON.stringify({ platform }),
+    });
+    if (!res.ok) {
+      document.getElementById('qrModalMsg').textContent = res.message;
+      document.getElementById('qrModalMsg').className = 'chip amber';
+    }
+    clearInterval(_qrTimer);
+    _qrTimer = setInterval(pollQrLogin, 1600);
+    pollQrLogin();
+  } catch (e) {
+    document.getElementById('qrModalMsg').textContent = '启动失败：' + e.message;
+    document.getElementById('qrModalMsg').className = 'chip red';
+  }
+}
+
+async function pollQrLogin() {
+  try {
+    const st = await api('/api/ops/qr-login/status');
+    const msgEl = document.getElementById('qrModalMsg');
+    const hintEl = document.getElementById('qrModalHint');
+    const imgEl = document.getElementById('qrModalImg');
+    const phEl = document.getElementById('qrModalPlaceholder');
+
+    if (st.app_hint) hintEl.textContent = st.app_hint;
+    msgEl.textContent = st.message || st.status;
+    if (st.status === 'ready_qr' && st.has_image) {
+      msgEl.className = 'chip blue';
+      imgEl.src = '/api/ops/qr-login/image?t=' + Date.now();
+      imgEl.style.display = 'block';
+      phEl.style.display = 'none';
+    } else if (st.status === 'success') {
+      msgEl.className = 'chip green';
+      imgEl.style.display = 'none';
+      phEl.style.display = 'inline';
+      phEl.textContent = st.message;
+      clearInterval(_qrTimer);
+      toast(st.message);
+      // Automatically trigger a quick 1-platform sync so the user immediately sees live data appear!
+      if (st.platform) {
+        api('/api/ops/sync', {
+          method: 'POST',
+          body: JSON.stringify({ platforms: [st.platform], notify: false }),
+        }).then(r => {
+          if (r && r.ok) {
+            const lw = document.getElementById('opsLiveLogWrap');
+            if (lw) lw.style.display = 'block';
+            pollTask();
+          }
+        }).catch(() => {});
+      }
+      setTimeout(() => {
+        document.getElementById('qrLoginModal').classList.remove('show');
+      }, 2200);
+    } else if (['timeout', 'error', 'cancelled'].includes(st.status)) {
+      msgEl.className = st.status === 'error' ? 'chip red' : 'chip amber';
+      clearInterval(_qrTimer);
+    }
+  } catch (_) {}
+}
+
+async function closeQrLogin() {
+  clearInterval(_qrTimer);
+  document.getElementById('qrLoginModal').classList.remove('show');
+  try { await api('/api/ops/qr-login/cancel', { method: 'POST', body: '{}' }); } catch (_) {}
+}
+
+function openNewProjModal() {
+  document.getElementById('newProjModal').classList.add('show');
+}
+function closeNewProjModal() {
+  document.getElementById('newProjModal').classList.remove('show');
+}
+async function createProject() {
+  const pid = document.getElementById('newProjId').value.trim();
+  const title = document.getElementById('newProjTitle').value.trim();
+  if (!pid) return toast('请输入项目目录编号');
+  try {
+    const res = await api('/api/projects/create', {
+      method: 'POST',
+      body: JSON.stringify({ project_id: pid, title }),
+    });
+    closeNewProjModal();
+    await init();
+    await loadProject(res.project_id);
+    toast('已创建并切换到新项目：' + res.project_id);
+  } catch (e) {
+    toast(e.message);
+  }
+}
+
+window.addEventListener('keydown', e => {
+  if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 's') {
+    e.preventDefault();
+    saveBundle();
+  }
+});
+
+init();
+</script>
+</body>
+</html>

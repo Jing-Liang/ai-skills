@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<style>
+  @font-face {
+    font-family: 'JiangHu';
+    src: url('file:///Users/yourname/Movies/JianyingPro/User%20Data/Cache/AITextTemplate/Resource/4478690849081421460/HelloFont%20ID%20JiangHuTi.ttf') format('truetype');
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body {
+    width: 1280px; height: 920px;
+    background: transparent;
+    overflow: hidden;
+  }
+</style>
+</head>
+<body>
+<!-- Giant Reference-Matched Dry-Brush Blue-White Calligraphy (Zero AI, 100% Reusable!) -->
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="920" viewBox="0 0 1280 920">
+  <defs>
+    <!-- Deep Rich Cobalt Blue Ink Gradient (matching 极限救直播 exactly!) -->
+    <linearGradient id="cobaltBrush" x1="0%" y1="0%" x2="8%" y2="100%">
+      <stop offset="0%" stop-color="#1E62D8" />
+      <stop offset="50%" stop-color="#1046B2" />
+      <stop offset="100%" stop-color="#093085" />
+    </linearGradient>
+
+    <!-- Subtle Organic Fine Dry-Brush Bristle Texture (deep saturated blue ink, zero zebra stripes!) -->
+    <filter id="dryBrushInk" x="-5%" y="-5%" width="110%" height="110%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.009 0.42" numOctaves="4" seed="11" result="noise" />
+      <feColorMatrix type="matrix" values="
+        0 0 0 0 0
+        0 0 0 0 0
+        0 0 0 0 0
+        0 0 0 3.2 -1.65" in="noise" result="bristleAlpha" />
+      <feFlood flood-color="#CBE4FF" flood-opacity="0.16" result="bristleTint" />
+      <feComposite in="bristleTint" in2="bristleAlpha" operator="in" result="coloredBristle" />
+      <feComposite in="coloredBristle" in2="SourceGraphic" operator="in" result="maskedBristle" />
+      <feMerge>
+        <feMergeNode in="SourceGraphic" />
+        <feMergeNode in="maskedBristle" />
+      </feMerge>
+    </filter>
+
+    <!-- Buttery-Smooth Thick Puffy Pure-White Outer Sticker Silhouette -->
+    <filter id="puffyWhiteBig" x="-15%" y="-15%" width="130%" height="130%" color-interpolation-filters="sRGB">
+      <feMorphology in="SourceAlpha" operator="dilate" radius="18" result="dilated" />
+      <feGaussianBlur in="dilated" stdDeviation="3.2" result="smoothed" />
+      <feComponentTransfer in="smoothed" result="solidMask">
+        <feFuncA type="discrete" tableValues="0 1 1 1 1 1 1 1 1 1" />
+      </feComponentTransfer>
+      <feFlood flood-color="#FFFFFF" result="whiteFill" />
+      <feComposite in="whiteFill" in2="solidMask" operator="in" result="whiteBorder" />
+      <feDropShadow in="whiteBorder" dx="0" dy="12" stdDeviation="15" flood-color="#020B24" flood-opacity="0.68" result="shadowBorder" />
+      <feMerge>
+        <feMergeNode in="shadowBorder" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+
+    <filter id="puffyWhiteMed" x="-18%" y="-18%" width="136%" height="136%" color-interpolation-filters="sRGB">
+      <feMorphology in="SourceAlpha" operator="dilate" radius="12" result="dilated" />
+      <feGaussianBlur in="dilated" stdDeviation="2.2" result="smoothed" />
+      <feComponentTransfer in="smoothed" result="solidMask">
+        <feFuncA type="discrete" tableValues="0 1 1 1 1 1 1 1 1 1" />
+      </feComponentTransfer>
+      <feFlood flood-color="#FFFFFF" result="whiteFill" />
+      <feComposite in="whiteFill" in2="solidMask" operator="in" result="whiteBorder" />
+      <feDropShadow in="whiteBorder" dx="0" dy="9" stdDeviation="11" flood-color="#020B24" flood-opacity="0.60" result="shadowBorder" />
+      <feMerge>
+        <feMergeNode in="shadowBorder" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- Tilted dynamic calligraphy lockup matching 极限⚡ / 救直播 / [神操作] 跨界大挑战 -->
+  <g transform="translate(24, 30) rotate(-6.0, 580, 420)">
+
+    <!-- ROW 1: MASSIVE 加拿大直播 (giant bold brush strokes!) -->
+    <g filter="url(#puffyWhiteBig)">
+      <text x="48" y="302" fill="url(#cobaltBrush)" filter="url(#dryBrushInk)"
+            font-family="JiangHu" font-size="224" letter-spacing="-8">加拿大直播</text>
+    </g>
+
+    <!-- ROW 2: EVEN BIGGER 差点翻车 (massive punchy centerpiece!) -->
+    <g filter="url(#puffyWhiteBig)">
+      <text x="72" y="560" fill="url(#cobaltBrush)" filter="url(#dryBrushInk)"
+            font-family="JiangHu" font-size="266" letter-spacing="-4">差点翻车</text>
+    </g>
+
+    <!-- ROW 3: Exact visual rhythm of [神操作] 跨界大挑战 -> [🍁 现场] 跨国多机位实战 -->
+    <g transform="translate(0, 22)">
+      <!-- Left tilted white parallelogram badge -->
+      <g filter="url(#puffyWhiteMed)">
+        <polygon points="88,618 338,608 318,704 68,714" fill="#FFFFFF" />
+        <path d="M126,640 L131,652 L142,648 L137,660 L148,663 L139,669 L142,676 L129,673 L129,684 L123,684 L123,673 L110,676 L113,669 L104,663 L115,660 L110,648 L121,652 Z" fill="#E02F3E" />
+        <text x="234" y="683" text-anchor="middle" fill="#1044AE" font-family="JiangHu" font-size="68" letter-spacing="2">实录</text>
+      </g>
+      <!-- Right bold blue-white brush line: 跨国多机位实战 -->
+      <g filter="url(#puffyWhiteMed)">
+        <text x="360" y="698" fill="url(#cobaltBrush)" filter="url(#dryBrushInk)"
+              font-family="JiangHu" font-size="112" letter-spacing="-2">跨国多机位实战</text>
+      </g>
+    </g>
+
+    <!-- Hand-drawn energetic blue-white sparks at top-right (matching reference image!) -->
+    <g filter="url(#puffyWhiteMed)" stroke="#1046B2" stroke-width="13" stroke-linecap="round" fill="none">
+      <line x1="1126" y1="158" x2="1158" y2="74" />
+      <line x1="1158" y1="194" x2="1220" y2="142" />
+      <line x1="1170" y1="238" x2="1234" y2="222" />
+    </g>
+  </g>
+</svg>
+</body>
+</html>

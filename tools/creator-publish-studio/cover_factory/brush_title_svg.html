@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<style>
+  @font-face {
+    font-family: 'JiangHu';
+    src: url('file:///Users/yourname/Movies/JianyingPro/User%20Data/Cache/AITextTemplate/Resource/4478690849081421460/HelloFont%20ID%20JiangHuTi.ttf') format('truetype');
+  }
+  @font-face {
+    font-family: 'LieJin';
+    src: url('file:///Users/yourname/Movies/JianyingPro/User%20Data/Cache/AITextTemplate/Resource/3861299495065733215/Hellofont%20ID%20LieJinTi.ttf') format('truetype');
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body {
+    width: 1100px; height: 780px;
+    background: transparent;
+    overflow: hidden;
+  }
+</style>
+</head>
+<body>
+<!-- Pure SVG with buttery-smooth puffy white sticker outline (feMorphology dilate + Gaussian smooth) matching user's original reference! -->
+<svg id="svgRoot" xmlns="http://www.w3.org/2000/svg" width="1100" height="780" viewBox="0 0 1100 780">
+  <defs>
+    <!-- Cobalt Blue Brush Ink Gradient (deep rich royal blue like 极限救直播!) -->
+    <linearGradient id="blueInk" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#2266DC" />
+      <stop offset="52%" stop-color="#1148B5" />
+      <stop offset="100%" stop-color="#0A328A" />
+    </linearGradient>
+
+    <!-- Ultra-smooth rounded puffy white sticker border (zero CSS spiky miter artifacts!) -->
+    <filter id="whiteStickerBig" x="-15%" y="-15%" width="130%" height="130%" color-interpolation-filters="sRGB">
+      <feMorphology in="SourceAlpha" operator="dilate" radius="14" result="dilated" />
+      <feGaussianBlur in="dilated" stdDeviation="2.5" result="smoothed" />
+      <feComponentTransfer in="smoothed" result="solidMask">
+        <feFuncA type="discrete" tableValues="0 1 1 1 1 1 1 1 1 1" />
+      </feComponentTransfer>
+      <feFlood flood-color="#FFFFFF" result="whiteColor" />
+      <feComposite in="whiteColor" in2="solidMask" operator="in" result="whiteStroke" />
+      <!-- Crisp soft outer drop shadow behind white sticker -->
+      <feDropShadow in="whiteStroke" dx="0" dy="10" stdDeviation="12" flood-color="#020E2E" flood-opacity="0.62" result="shadowedStroke" />
+      <feMerge>
+        <feMergeNode in="shadowedStroke" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+
+    <filter id="whiteStickerSm" x="-20%" y="-20%" width="140%" height="140%" color-interpolation-filters="sRGB">
+      <feMorphology in="SourceAlpha" operator="dilate" radius="9" result="dilated" />
+      <feGaussianBlur in="dilated" stdDeviation="1.8" result="smoothed" />
+      <feComponentTransfer in="smoothed" result="solidMask">
+        <feFuncA type="discrete" tableValues="0 1 1 1 1 1 1 1 1 1" />
+      </feComponentTransfer>
+      <feFlood flood-color="#FFFFFF" result="whiteColor" />
+      <feComposite in="whiteColor" in2="solidMask" operator="in" result="whiteStroke" />
+      <feDropShadow in="whiteStroke" dx="0" dy="7" stdDeviation="9" flood-color="#020E2E" flood-opacity="0.55" result="shadowedStroke" />
+      <feMerge>
+        <feMergeNode in="shadowedStroke" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+  </defs>
+
+  <g transform="translate(36, 48) rotate(-5.5, 480, 340)">
+    <!-- Top angled white parallelogram ribbon badge (like 神操作 in original ref, with 跨国多机位实战 + subtle red maple leaf!) -->
+    <g filter="url(#whiteStickerSm)">
+      <polygon points="105,62 670,48 648,128 83,142" fill="#FFFFFF" />
+      <text id="badgeTxt" x="350" y="114" text-anchor="middle" fill="#1044AE" font-family="JiangHu" font-size="56" letter-spacing="3">跨国多机位实战</text>
+      <!-- Clean minimal maple leaf on right of badge -->
+      <path d="M600,66 L605,78 L616,74 L611,86 L622,89 L613,95 L616,102 L603,99 L603,110 L597,110 L597,99 L584,102 L587,95 L578,89 L589,86 L584,74 L595,78 Z" fill="#E02F3E" />
+    </g>
+
+    <!-- Main Line 1: 加拿大直播 (huge energetic calligraphy with puffy smooth white sticker border!) -->
+    <text id="line1Txt" x="50" y="346" fill="url(#blueInk)" font-family="JiangHu" font-size="184" letter-spacing="-4" filter="url(#whiteStickerBig)">加拿大直播</text>
+
+    <!-- Main Line 2: 差点翻车 (even bolder punchy second line!) -->
+    <text id="line2Txt" x="92" y="566" fill="url(#blueInk)" font-family="JiangHu" font-size="214" letter-spacing="-2" filter="url(#whiteStickerBig)">差点翻车</text>
+
+    <!-- Hand-drawn energetic blue-white motion sparks matching original reference! -->
+    <g filter="url(#whiteStickerSm)" stroke="#1148B5" stroke-width="11" stroke-linecap="round" fill="none">
+      <line x1="948" y1="158" x2="972" y2="86" />
+      <line x1="978" y1="186" x2="1032" y2="140" />
+      <line x1="988" y1="224" x2="1044" y2="210" />
+    </g>
+  </g>
+</svg>
+
+<script>
+  const p = new URLSearchParams(window.location.search);
+  const f = p.get('font') || 'JiangHu';
+  document.getElementById('badgeTxt').setAttribute('font-family', f);
+  document.getElementById('line1Txt').setAttribute('font-family', f);
+  document.getElementById('line2Txt').setAttribute('font-family', f);
+</script>
+</body>
+</html>

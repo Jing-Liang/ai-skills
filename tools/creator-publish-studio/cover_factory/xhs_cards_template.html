@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<title>Creator XHS Knowledge Card Renderer (1080×1440)</title>
+<style>
+  @font-face {
+    font-family: 'LJHeavy';
+    src: url('./fonts/SourceHanSansCN-Heavy.ttf') format('truetype');
+    font-weight: 900;
+  }
+  @font-face {
+    font-family: 'LJInter';
+    src: url('./fonts/Inter-Medium.ttf') format('truetype');
+    font-weight: 500;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 1080px;
+    height: 1440px;
+    overflow: hidden;
+    background: #F6F9FF;
+    -webkit-font-smoothing: antialiased;
+    font-family: 'PingFang SC', 'Hiragino Sans GB', -apple-system, sans-serif;
+  }
+
+  #card {
+    position: relative;
+    width: 1080px;
+    height: 1440px;
+    padding: 76px 76px 72px 76px;
+    display: flex;
+    flex-direction: column;
+    background:
+      radial-gradient(circle at 92% 6%, rgba(18, 102, 255, 0.11) 0%, transparent 42%),
+      radial-gradient(circle at 6% 96%, rgba(18, 102, 255, 0.08) 0%, transparent 38%),
+      linear-gradient(180deg, #FFFFFF 0%, #F4F8FF 100%);
+    color: #0B1933;
+    overflow: hidden;
+  }
+
+  /* Subtle blueprint dot texture */
+  #card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image: radial-gradient(rgba(15, 92, 232, 0.10) 1.5px, transparent 1.5px);
+    background-size: 36px 36px;
+    opacity: 0.45;
+    pointer-events: none;
+  }
+
+  /* Top subtle cobalt accent bar */
+  .top-stripe {
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 12px;
+    background: linear-gradient(90deg, #0F5CE8 0%, #3A8DFF 65%, #7BC0FF 100%);
+  }
+
+  .inner {
+    position: relative;
+    z-index: 2;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* Header row: Eyebrow + Page Counter */
+  .header-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 34px;
+  }
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 22px;
+    border-radius: 999px;
+    background: rgba(15, 92, 232, 0.10);
+    border: 1.5px solid rgba(15, 92, 232, 0.22);
+    color: #0F5CE8;
+    font-size: 26px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+  }
+  .eyebrow-dot {
+    width: 11px; height: 11px;
+    border-radius: 50%;
+    background: #0F5CE8;
+  }
+  .page-num {
+    font-family: 'LJInter', monospace;
+    font-size: 26px;
+    font-weight: 700;
+    color: #6B82A8;
+    letter-spacing: 0.10em;
+  }
+
+  /* Footer brand signature */
+  .footer-row {
+    margin-top: auto;
+    padding-top: 26px;
+    border-top: 2px solid rgba(15, 92, 232, 0.14);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: #5E7499;
+    font-size: 23px;
+    font-weight: 600;
+  }
+  .footer-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    color: #0F5CE8;
+    font-weight: 700;
+  }
+
+  /* Typography */
+  .h-title {
+    font-family: 'LJHeavy', 'PingFang SC', sans-serif;
+    font-size: 68px;
+    line-height: 1.20;
+    letter-spacing: -0.01em;
+    color: #0B1933;
+    margin-bottom: 18px;
+  }
+  .h-title .accent { color: #0F5CE8; }
+  .h-sub {
+    font-size: 31px;
+    line-height: 1.52;
+    color: #465B7E;
+    font-weight: 500;
+    margin-bottom: 34px;
+  }
+
+  /* ==================== CARD TYPE: cover ==================== */
+  .cover-hero {
+    font-family: 'LJHeavy', 'PingFang SC', sans-serif;
+    font-size: 98px;
+    line-height: 1.14;
+    letter-spacing: -0.02em;
+    color: #0B1933;
+    margin-top: 8px;
+    margin-bottom: 24px;
+  }
+  .cover-hero .blue-highlight {
+    color: #0F5CE8;
+    position: relative;
+    display: inline-block;
+  }
+  .cover-lead {
+    font-size: 33px;
+    line-height: 1.52;
+    color: #445A7D;
+    font-weight: 500;
+    margin-bottom: 34px;
+  }
+  .photo-frame {
+    position: relative;
+    width: 100%;
+    border-radius: 26px;
+    overflow: hidden;
+    border: 4px solid #FFFFFF;
+    box-shadow: 0 22px 48px rgba(11, 35, 88, 0.18), 0 0 0 1.5px rgba(15, 92, 232, 0.16);
+    background: #081226;
+  }
+  .photo-frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+  .photo-caption {
+    position: absolute;
+    left: 20px; bottom: 18px;
+    padding: 8px 18px;
+    border-radius: 999px;
+    background: rgba(7, 17, 38, 0.80);
+    border: 1.5px solid rgba(255, 255, 255, 0.35);
+    color: #FFFFFF;
+    font-family: 'LJInter', 'PingFang SC', sans-serif;
+    font-size: 21px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+  }
+  .cover-chips {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    margin-top: 28px;
+  }
+  .cover-chip {
+    background: #FFFFFF;
+    border: 2px solid rgba(15, 92, 232, 0.18);
+    border-radius: 18px;
+    padding: 18px 16px;
+    text-align: center;
+    box-shadow: 0 8px 20px rgba(15, 55, 130, 0.06);
+  }
+  .cover-chip .num {
+    font-family: 'LJInter', sans-serif;
+    font-size: 22px;
+    font-weight: 800;
+    color: #0F5CE8;
+    margin-bottom: 6px;
+  }
+  .cover-chip .txt {
+    font-size: 25px;
+    font-weight: 700;
+    color: #0B1933;
+  }
+
+  /* ==================== CARD TYPE: steps (3-part architecture) ==================== */
+  .step-list {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    flex: 1;
+  }
+  .step-card {
+    background: #FFFFFF;
+    border: 2px solid rgba(15, 92, 232, 0.15);
+    border-radius: 24px;
+    padding: 30px 32px;
+    display: flex;
+    gap: 24px;
+    align-items: flex-start;
+    box-shadow: 0 10px 28px rgba(12, 46, 118, 0.06);
+  }
+  .step-num {
+    width: 72px; height: 72px;
+    border-radius: 18px;
+    background: linear-gradient(135deg, #1668FF 0%, #0A46C2 100%);
+    color: #FFFFFF;
+    font-family: 'LJInter', sans-serif;
+    font-size: 34px;
+    font-weight: 800;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+    box-shadow: 0 8px 18px rgba(15, 92, 232, 0.28);
+  }
+  .step-body h3 {
+    font-family: 'LJHeavy', 'PingFang SC', sans-serif;
+    font-size: 36px;
+    color: #0B1933;
+    margin-bottom: 10px;
+  }
+  .step-body p {
+    font-size: 27px;
+    line-height: 1.56;
+    color: #3E5374;
+    font-weight: 500;
+  }
+
+  /* ==================== CARD TYPE: case (Photo + Problem / Fix) ==================== */
+  .case-photo { height: 370px; margin-bottom: 28px; }
+  .case-box {
+    background: #FFFFFF;
+    border-radius: 22px;
+    padding: 26px 30px;
+    margin-bottom: 20px;
+    border: 2px solid rgba(15, 92, 232, 0.14);
+    box-shadow: 0 8px 24px rgba(12, 46, 118, 0.05);
+  }
+  .case-box.fix {
+    background: linear-gradient(135deg, #EEF5FF 0%, #FFFFFF 100%);
+    border-color: rgba(15, 92, 232, 0.38);
+  }
+  .case-tag {
+    display: inline-block;
+    padding: 6px 16px;
+    border-radius: 8px;
+    font-size: 22px;
+    font-weight: 800;
+    margin-bottom: 12px;
+  }
+  .case-tag.warn { background: #FFE8EC; color: #D1243E; }
+  .case-tag.ok   { background: #0F5CE8; color: #FFFFFF; }
+  .case-box p {
+    font-size: 27px;
+    line-height: 1.58;
+    color: #1F3252;
+    font-weight: 500;
+  }
+
+  /* ==================== CARD TYPE: checklist ==================== */
+  .chk-list {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    flex: 1;
+  }
+  .chk-item {
+    background: #FFFFFF;
+    border: 2px solid rgba(15, 92, 232, 0.14);
+    border-radius: 20px;
+    padding: 22px 26px;
+    display: flex;
+    align-items: flex-start;
+    gap: 20px;
+    box-shadow: 0 8px 20px rgba(12, 46, 118, 0.05);
+  }
+  .chk-icon {
+    width: 44px; height: 44px;
+    border-radius: 12px;
+    background: #0F5CE8;
+    color: #FFFFFF;
+    font-size: 26px;
+    font-weight: 900;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+  .chk-text strong {
+    display: block;
+    font-size: 31px;
+    color: #0B1933;
+    margin-bottom: 4px;
+  }
+  .chk-text span {
+    font-size: 24px;
+    line-height: 1.48;
+    color: #465C7E;
+    font-weight: 500;
+  }
+
+  /* ==================== CARD TYPE: outro ==================== */
+  .outro-photo { height: 430px; margin-bottom: 32px; }
+  .quote-card {
+    background: #FFFFFF;
+    border-left: 8px solid #0F5CE8;
+    border-radius: 0 22px 22px 0;
+    padding: 28px 32px;
+    margin-bottom: 24px;
+    box-shadow: 0 10px 28px rgba(12, 46, 118, 0.07);
+  }
+  .quote-card p {
+    font-size: 30px;
+    line-height: 1.62;
+    color: #162847;
+    font-weight: 600;
+  }
+  .cta-bar {
+    background: linear-gradient(135deg, #0F5CE8 0%, #093FA8 100%);
+    color: #FFFFFF;
+    border-radius: 20px;
+    padding: 24px 30px;
+    font-size: 27px;
+    line-height: 1.52;
+    font-weight: 600;
+    box-shadow: 0 12px 28px rgba(15, 92, 232, 0.28);
+  }
+
+  /* Takeaway strip */
+  .takeaway {
+    margin-top: 22px;
+    padding: 20px 26px;
+    border-radius: 18px;
+    background: #0B1933;
+    color: #EAF2FF;
+    font-size: 25px;
+    line-height: 1.5;
+    font-weight: 600;
+  }
+  .takeaway strong { color: #67B4FF; }
+</style>
+</head>
+<body>
+<div id="card">
+  <div class="top-stripe"></div>
+  <div class="inner" id="inner"></div>
+</div>
+
+<script>
+function esc(s) {
+  return String(s || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+}
+function renderCard(c) {
+  const root = document.getElementById('inner');
+  const header = `
+    <div class="header-row">
+      <div class="eyebrow"><span class="eyebrow-dot"></span><span>${esc(c.eyebrow)}</span></div>
+      <div class="page-num">${esc(c.page_num)}</div>
+    </div>`;
+  const footer = `
+    <div class="footer-row">
+      <span class="footer-brand">@阿兰 · 5G工程师实录</span>
+      <span>${esc(c.footer_hint || '建议收藏备用 · 左滑看下一页 →')}</span>
+    </div>`;
+
+  let body = '';
+  if (c.type === 'cover') {
+    const heroLines = (c.hero_lines || []).map((ln, idx) =>
+      idx === (c.highlight_line ?? 2) ? `<span class="blue-highlight">${esc(ln)}</span>` : esc(ln)
+    ).join('<br/>');
+    const chips = (c.chips || []).map(ch =>
+      `<div class="cover-chip"><div class="num">${esc(ch.num)}</div><div class="txt">${esc(ch.txt)}</div></div>`
+    ).join('');
+    body = `
+      <div class="cover-hero">${heroLines}</div>
+      <div class="cover-lead">${esc(c.lead)}</div>
+      <div class="photo-frame" style="height: 440px;">
+        <img src="${c.photo}" alt="cover visual" />
+        ${c.photo_caption ? `<div class="photo-caption">${esc(c.photo_caption)}</div>` : ''}
+      </div>
+      <div class="cover-chips">${chips}</div>`;
+  } else if (c.type === 'steps') {
+    const items = (c.steps || []).map(st => `
+      <div class="step-card">
+        <div class="step-num">${esc(st.num)}</div>
+        <div class="step-body">
+          <h3>${esc(st.title)}</h3>
+          <p>${esc(st.desc)}</p>
+        </div>
+      </div>`).join('');
+    body = `
+      <div class="h-title">${esc(c.title)} <span class="accent">${esc(c.title_accent || '')}</span></div>
+      <div class="h-sub">${esc(c.subtitle)}</div>
+      <div class="step-list">${items}</div>
+      ${c.takeaway ? `<div class="takeaway"><strong>💡 一句话总结：</strong>${esc(c.takeaway)}</div>` : ''}`;
+  } else if (c.type === 'case') {
+    body = `
+      <div class="h-title">${esc(c.title)} <span class="accent">${esc(c.title_accent || '')}</span></div>
+      <div class="h-sub">${esc(c.subtitle)}</div>
+      ${c.photo ? `<div class="photo-frame case-photo"><img src="${c.photo}" alt="case" />${c.photo_caption ? `<div class="photo-caption">${esc(c.photo_caption)}</div>` : ''}</div>` : ''}
+      <div class="case-box">
+        <span class="case-tag warn">${esc(c.problem_tag || '现场翻车原因')}</span>
+        <p>${esc(c.problem)}</p>
+      </div>
+      <div class="case-box fix">
+        <span class="case-tag ok">${esc(c.fix_tag || '救场与避坑原则')}</span>
+        <p>${esc(c.fix)}</p>
+      </div>`;
+  } else if (c.type === 'checklist') {
+    const items = (c.items || []).map(it => `
+      <div class="chk-item">
+        <div class="chk-icon">✓</div>
+        <div class="chk-text">
+          <strong>${esc(it.title)}</strong>
+          <span>${esc(it.desc)}</span>
+        </div>
+      </div>`).join('');
+    body = `
+      <div class="h-title">${esc(c.title)} <span class="accent">${esc(c.title_accent || '')}</span></div>
+      <div class="h-sub">${esc(c.subtitle)}</div>
+      <div class="chk-list">${items}</div>`;
+  } else if (c.type === 'outro') {
+    body = `
+      <div class="h-title">${esc(c.title)} <span class="accent">${esc(c.title_accent || '')}</span></div>
+      <div class="h-sub">${esc(c.subtitle)}</div>
+      ${c.photo ? `<div class="photo-frame outro-photo"><img src="${c.photo}" alt="outro" />${c.photo_caption ? `<div class="photo-caption">${esc(c.photo_caption)}</div>` : ''}</div>` : ''}
+      <div class="quote-card"><p>${esc(c.quote)}</p></div>
+      <div class="cta-bar">${esc(c.cta)}</div>`;
+  }
+
+  root.innerHTML = header + body + footer;
+}
+
+(function init() {
+  const p = new URLSearchParams(window.location.search);
+  if (p.has('cfg_b64')) {
+    const str = decodeURIComponent(escape(atob(p.get('cfg_b64'))));
+    renderCard(JSON.parse(str));
+  }
+})();
+</script>
+</body>
+</html>
