@@ -1,0 +1,498 @@
+#!/usr/bin/env python3
+"""
+ai-route — Cross-AI dynamic quota-aware router for your macOS machine.
+Reads ~/Library/Caches/com.user.aiquota-full.json (auto-refreshes if >30m stale),
+evaluates Codex / Antigravity / Grok Bot health + expiring/boost signals,
+prints human-in-the-loop confirmation cards, and dispatches single-hop CLI jobs
+with AI_ROUTED=1 loop protection.
+"""
+import argparse, datetime as dt, json, os, subprocess as sp, sys, time
+from pathlib import Path
+
+HOME = Path.home()
+FULL_CACHE = HOME / "Library/Caches/com.user.aiquota-full.json"
+RUNS_LOG = HOME / "Library/Caches/com.user.ai-runs.json"
+APP_RES = HOME / "Desktop/AI Quota.app/Contents/Resources"
+AI_HQ = HOME / "ai-hq"
+BJ = dt.timezone(dt.timedelta(hours=8))
+
+PLATFORMS = [
+    ("codex", "Codex", str(HOME / ".local/bin/codex")),
+    ("antigravity", "Antigravity", str(HOME / ".local/bin/agy")),
+    ("grok", "Grok Bot", str(HOME / ".local/bin/grok")),
+]
+ALIASES = {
+    "c": "codex", "codex": "codex", "gpt": "codex",
+    "a": "antigravity", "ag": "antigravity", "agy": "antigravity", "antigravity": "antigravity", "gemini": "antigravity",
+    "g": "grok", "grok": "grok", "grokbot": "grok",
+}
+
+def fmt_ts(ts, pattern="%m/%d %H:%M"):
+    if not ts:
+        return "未知"
+    return dt.datetime.fromtimestamp(float(ts), BJ).strftime(pattern)
+
+def fmt_cd(sec):
+    m = int((sec + 59) // 60)
+    if m <= 0:
+        return "已到点"
+    if m >= 1440:
+        d, h = m // 1440, (m % 1440) // 60
+        return f"{d}天{h}时" if h else f"{d}天"
+    return f"{m // 60}时{m % 60}分" if m >= 60 else f"{m}分"
+
+def refresh_snapshot():
+    """Fallback refresh via AI Quota's read.py + notices.py if cache is missing/stale."""
+    read_py = APP_RES / "read.py"
+    notices_py = APP_RES / "notices.py"
+    if not read_py.exists():
+        read_py = HOME / "ai-quota-router/read.py"
+        notices_py = HOME / "ai-quota-router/notices.py"
+
+    existing = {}
+    if FULL_CACHE.exists():
+        try:
+            existing = json.loads(FULL_CACHE.read_text()).get("platforms", {})
+        except Exception:
+            pass
+
+    feeds = json.loads(sp.check_output(["/usr/bin/python3", str(read_py)], timeout=35, text=True))
+    batches = None
+    if notices_py.exists():
+        try:
+            batches = json.loads(sp.check_output(["/usr/bin/python3", str(notices_py)], timeout=25, text=True))
+        except Exception:
+            batches = None
+
+    now = time.time()
+    out_platforms = {}
+    for i, (key, name, cli) in enumerate(PLATFORMS):
+        f = feeds[i] if i < len(feeds) else {"note": "查询失败"}
+        rows = f.get("rows") or []
+        weekly = next((r for r in rows if ("每周" in r.get("label", "") or "week" in r.get("label", "").lower()) and (i != 1 or "claude" not in r.get("label", "").lower())), None)
+        short = next((r for r in rows if ("5 小时" in r.get("label", "") or "5小时" in r.get("label", "")) and (i != 1 or "claude" not in r.get("label", "").lower())), None)
+        p = {
+            "name": name,
+            "cli": cli,
+            "at": f.get("at") or 0,
+            "failed": bool(f.get("note")),
+            "note": f.get("note") or "",
+            "rows": rows,
+        }
+        if weekly:
+            p["weekly"] = {
+                "label": weekly.get("label", "每周"),
+                "left": weekly.get("left"),
+                "end": weekly.get("end"),
+                "dayOnly": bool(weekly.get("day", False)),
+                "manual": weekly.get("at") is not None,
+            }
+        if short:
+            p["short"] = {
+                "label": short.get("label", "5 小时"),
+                "left": short.get("left"),
+                "end": short.get("end"),
+            }
+        # Merge notices
+        prev_p = existing.get(key, {})
+        if batches and i < len(batches) and batches[i].get("ok"):
+            for item in batches[i].get("items", []):
+                if item.get("ts", 0) > now:
+                    if item.get("kind") == "boost":
+                        p["boost"] = item
+                    else:
+                        p["tempReset"] = item
+        else:
+            for fld in ("tempReset", "boost"):
+                if isinstance(prev_p.get(fld), dict) and prev_p[fld].get("ts", 0) > now:
+                    p[fld] = prev_p[fld]
+        out_platforms[key] = p
+
+    snap = {
+        "version": 1,
+        "updatedAt": now,
+        "updatedAtBJ": fmt_ts(now, "%Y-%m-%d %H:%M:%S"),
+        "platforms": out_platforms,
+    }
+    FULL_CACHE.parent.mkdir(parents=True, exist_ok=True)
+    FULL_CACHE.write_text(json.dumps(snap, ensure_ascii=False, indent=2))
+
+    # Also sync compact cache for Hammerspoon floating widget so refresh works even if AI Quota.app is closed
+    compact = {}
+    for short_k, (key, _, _) in zip(("C", "A", "G"), PLATFORMS):
+        p = out_platforms.get(key, {})
+        w = p.get("weekly") or {}
+        if w.get("left") is not None:
+            compact[short_k] = {
+                "left": w["left"],
+                "at": p.get("at") or now,
+                "untilTime": w.get("end") or 4102444800,
+                "day": bool(w.get("dayOnly", False)),
+                "manual": bool(w.get("manual", False)),
+                "failed": bool(p.get("failed", False)),
+            }
+    if compact:
+        (HOME / "Library/Caches/com.user.aiquota.json").write_text(json.dumps(compact, ensure_ascii=False))
+    return snap
+
+def load_snapshot(force_refresh=False, max_age=1800):
+    if not force_refresh and FULL_CACHE.exists():
+        try:
+            snap = json.loads(FULL_CACHE.read_text())
+            if time.time() - float(snap.get("updatedAt", 0)) <= max_age and snap.get("platforms"):
+                return snap, False
+        except Exception:
+            pass
+    return refresh_snapshot(), True
+
+def evaluate(snap):
+    now = time.time()
+    plats = snap.get("platforms", {})
+    evals = []
+    for key, name, cli in PLATFORMS:
+        p = plats.get(key, {})
+        w = p.get("weekly") or {}
+        s = p.get("short") or {}
+        w_left = w.get("left")
+        w_end = w.get("end")
+        s_left = s.get("left")
+        s_end = s.get("end")
+        temp = p.get("tempReset") if isinstance(p.get("tempReset"), dict) and p["tempReset"].get("ts", 0) > now else None
+        boost = p.get("boost") if isinstance(p.get("boost"), dict) and p["boost"].get("ts", 0) > now else None
+
+        w_expired = bool(w_end and w_end <= now)
+        s_expired = bool(s_end and s_end <= now)
+        w_eff = None if w_expired else w_left
+        s_eff = None if s_expired else s_left
+
+        # Determine traffic light: green / yellow / red / unknown
+        short_reset_soon = bool(s_end and 0 < s_end - now <= 1800)
+        temp_reset_soon = bool(temp and 0 < temp["ts"] - now <= 7200)
+        short_reset_2h = bool(s_end and 0 < s_end - now <= 7200)
+
+        if w_eff is None and s_eff is None:
+            light = "unknown"
+        elif (w_eff is not None and w_eff <= 5 and not temp_reset_soon) or (s_eff is not None and s_eff <= 5 and not short_reset_soon):
+            light = "red"
+        elif (w_eff is not None and w_eff < 15 and not temp_reset_soon) or (s_eff is not None and s_eff < 20 and not short_reset_2h):
+            light = "yellow"
+        else:
+            light = "green"
+
+        # Anti-waste & promo signals
+        expiring_soon = bool(w_eff is not None and w_end and 0 < w_end - now <= 24 * 3600 and w_eff >= 30)
+        expiring_48h = bool(w_eff is not None and w_end and 0 < w_end - now <= 48 * 3600 and w_eff >= 40)
+
+        # Composite score for ranking
+        tier_score = {"green": 1000, "yellow": 500, "unknown": 250, "red": 0}[light]
+        w_num = float(w_eff) if w_eff is not None else 50.0
+        s_num = float(s_eff) if s_eff is not None else w_num
+        score = tier_score + w_num * 1.2 + s_num * 0.6
+        reasons = []
+        if expiring_soon:
+            score += 95
+            reasons.append(f"24h内周重置且剩{w_num:.0f}%（优先消耗防浪费）")
+        elif expiring_48h:
+            score += 30
+            reasons.append(f"48h内周重置且剩{w_num:.0f}%")
+        if boost:
+            score += 55
+            reasons.append("限时额度翻倍/加量中")
+        if temp:
+            reasons.append(f"临时重置 {fmt_ts(temp['ts'])}")
+        if light == "red":
+            reasons.append("额度告急/耗尽")
+        elif light == "yellow":
+            reasons.append("额度偏紧")
+
+        evals.append({
+            "key": key,
+            "name": name,
+            "cli": cli,
+            "light": light,
+            "icon": {"green": "🟢", "yellow": "🟡", "red": "🔴", "unknown": "⚪"}[light],
+            "score": round(score, 1),
+            "weeklyLeft": w_eff,
+            "weeklyReset": w_end,
+            "weeklyResetBJ": fmt_ts(w_end) if w_end else None,
+            "weeklyCountdown": fmt_cd(w_end - now) if (w_end and w_end > now) else None,
+            "shortLeft": s_eff,
+            "shortReset": s_end,
+            "shortResetBJ": fmt_ts(s_end, "%H:%M") if s_end else None,
+            "expiringSoon": expiring_soon,
+            "boost": boost,
+            "tempReset": temp,
+            "reasons": reasons,
+            "note": p.get("note", ""),
+        })
+    evals.sort(key=lambda x: -x["score"])
+    return evals
+
+def brief_line(e):
+    parts = []
+    if e["weeklyLeft"] is not None:
+        w = f"周 {e['weeklyLeft']:.1f}%"
+        if e["weeklyResetBJ"]:
+            w += f" ({e['weeklyResetBJ']})"
+        parts.append(w)
+    if e["shortLeft"] is not None:
+        s = f"5h {e['shortLeft']:.0f}%"
+        if e["shortResetBJ"]:
+            s += f" ({e['shortResetBJ']})"
+        parts.append(s)
+    if e["boost"]:
+        parts.append("2x翻倍中")
+    if e["expiringSoon"]:
+        parts.append("24h内重置防浪费")
+    if e["tempReset"]:
+        parts.append(f"⚡临时重置 {fmt_ts(e['tempReset']['ts'])}")
+    if not parts:
+        parts.append(e["note"] or "暂无数据")
+    return " · ".join(parts)
+
+def cmd_status(args):
+    snap, refreshed = load_snapshot(force_refresh=args.refresh)
+    evals = evaluate(snap)
+    if args.json:
+        print(json.dumps({
+            "updatedAtBJ": snap.get("updatedAtBJ"),
+            "refreshedNow": refreshed,
+            "routed": os.environ.get("AI_ROUTED") == "1",
+            "ranked": evals,
+        }, ensure_ascii=False, indent=2))
+        return
+    print(f"📊 AI 额度状态（更新时间：{snap.get('updatedAtBJ')}）")
+    for idx, e in enumerate(evals, 1):
+        print(f"  {idx}. {e['icon']} {e['name']:<11} | {brief_line(e)}")
+
+def cmd_suggest(args):
+    if os.environ.get("AI_ROUTED") == "1":
+        out = {"routedGuard": True, "needsConfirm": False, "message": "当前处于单跳子任务（AI_ROUTED=1），禁止二次转派，请直接执行并回写 ai-hq。"}
+        print(json.dumps(out, ensure_ascii=False, indent=2) if args.json else out["message"])
+        return
+
+    snap, _ = load_snapshot(force_refresh=args.refresh)
+    evals = evaluate(snap)
+    cur_key = ALIASES.get((args.current or "").lower())
+    cur_eval = next((e for e in evals if e["key"] == cur_key), None)
+    top = evals[0]
+
+    # Decide whether to bother the user with a confirmation card
+    triggers = []
+    if cur_eval and cur_eval["light"] in ("yellow", "red"):
+        triggers.append(f"当前入口 {cur_eval['name']} 额度{('告急' if cur_eval['light']=='red' else '偏紧')}")
+    if args.large:
+        triggers.append("大型/长耗时任务")
+    if any(e["expiringSoon"] for e in evals if e["key"] != cur_key):
+        triggers.append("有平台 24h 内重置且余额充裕（防浪费）")
+    if any(e["boost"] for e in evals if e["key"] != cur_key) and args.large:
+        triggers.append("有平台处于限时 2x 翻倍福利期")
+
+    # If current AI is green and this is NOT a large task and no expiring-soon trigger, silent pass!
+    needs_confirm = bool(triggers) or (cur_eval is None)
+    recommended = top if (needs_confirm or cur_eval is None) else cur_eval
+
+    if args.json:
+        print(json.dumps({
+            "task": args.task,
+            "current": cur_key,
+            "needsConfirm": needs_confirm,
+            "triggers": triggers,
+            "recommended": recommended["key"],
+            "ranked": evals,
+        }, ensure_ascii=False, indent=2))
+        return
+
+    if not needs_confirm and cur_eval:
+        print(f"✅ 无需切换：{cur_eval['name']} 当前绿灯（{brief_line(cur_eval)}），直接执行即可。")
+        return
+
+    print(f"📊 派活建议（任务：{args.task}）")
+    if triggers:
+        print(f"   触发原因：{'；'.join(triggers)}")
+    print(f"   - 推荐：{recommended['icon']} {recommended['name']}（{brief_line(recommended)}）")
+    others = [e for e in evals if e["key"] != recommended["key"]]
+    alt_str = " ｜ ".join(f"{e['icon']} {e['name']}（{brief_line(e)}）" for e in others)
+    print(f"   - 备选：{alt_str}")
+    print("   👉 回复：1 用 Codex / 2 用 Antigravity / 3 用 Grok Bot / 0 当前对话直接做")
+
+def load_runs():
+    if not RUNS_LOG.exists():
+        return []
+    try:
+        data = json.loads(RUNS_LOG.read_text())
+        return data if isinstance(data, list) else []
+    except Exception:
+        return []
+
+def save_runs(runs):
+    RUNS_LOG.parent.mkdir(parents=True, exist_ok=True)
+    RUNS_LOG.write_text(json.dumps(runs[-30:], ensure_ascii=False, indent=2))
+
+def pid_alive(pid):
+    if not pid:
+        return False
+    try:
+        os.kill(int(pid), 0)
+        return True
+    except OSError:
+        return False
+
+def cmd_runs(args):
+    runs = load_runs()
+    changed = False
+    for r in runs:
+        if r.get("status") == "running" and not pid_alive(r.get("pid")):
+            r["status"] = "ended"
+            r["endedAt"] = r.get("endedAt") or time.time()
+            changed = True
+    if changed:
+        save_runs(runs)
+
+    shown = [r for r in runs if r.get("status") == "running"] if args.running else list(reversed(runs[-15:]))
+    if args.json:
+        print(json.dumps(shown, ensure_ascii=False, indent=2))
+        return
+    if not shown:
+        print("📋 暂无正在运行或最近记录的跨 Agent 派活任务。" if not args.running else "📋 当前没有正在后台运行的跨 Agent 派活任务。")
+        return
+    print("📋 跨 Agent 派活账本（最近记录）：")
+    for r in shown:
+        st_icon = {"running": "🔄 运行中", "done": "✅ 已完成", "failed": "❌ 失败", "ended": "⏹ 已结束"}.get(r.get("status"), r.get("status", ""))
+        caller = r.get("caller") or "主入口"
+        target = r.get("targetName") or r.get("target")
+        task = r.get("task") or "临时任务"
+        summary = r.get("summary") or ""
+        t0 = fmt_ts(r.get("startedAt"))
+        dur = ""
+        if r.get("endedAt") and r.get("startedAt"):
+            dur = f" · 耗时 {int(r['endedAt'] - r['startedAt'])}s"
+        elif r.get("status") == "running" and r.get("startedAt"):
+            dur = f" · 已运行 {int(time.time() - r['startedAt'])}s (PID {r.get('pid')})"
+        print(f"  - [{st_icon}] {caller} → {target} | {task}" + (f" | {summary}" if summary else "") + f" | {t0}{dur}")
+
+def cmd_dispatch(args):
+    if os.environ.get("AI_ROUTED") == "1":
+        sys.exit("❌ 拦截：当前已在单跳子任务中（AI_ROUTED=1），禁止嵌套派活。")
+
+    target = ALIASES.get(args.target.lower())
+    if not target:
+        sys.exit(f"未知目标 AI：{args.target}（可选：codex / antigravity / grok）")
+
+    target_name = dict((k, n) for k, n, _ in PLATFORMS)[target]
+    task_ref = args.task
+    if task_ref and not task_ref.startswith("/"):
+        task_path = AI_HQ / task_ref
+    elif task_ref:
+        task_path = Path(task_ref)
+    else:
+        task_path = None
+
+    parts = []
+    if task_path:
+        parts.append(f"请先阅读 {task_path} 并按其中的「4. Handoff 交接卡」继续执行。")
+    if args.prompt:
+        parts.append(args.prompt)
+    parts.append(
+        "硬性要求：1) 当前处于单跳派活（AI_ROUTED=1），禁止再转派给其他 CLI；"
+        "2) 完成后自动将改动过的项目仓库 git add/commit/push；"
+        "3) 同步关键进展与「Agent 分工表」回 $HOME/ai-hq（对应任务单与 NOW.md）并 git commit && git push。"
+    )
+    full_prompt = "\n".join(parts)
+
+    cli = dict((k, c) for k, _, c in PLATFORMS)[target]
+    if target == "codex":
+        cmd = [cli, "exec", full_prompt]
+        if args.dir:
+            cmd = [cli, "exec", "-C", args.dir, full_prompt]
+    elif target == "antigravity":
+        cmd = [cli, "-p", full_prompt]
+        if args.dir:
+            cmd += ["--add-dir", args.dir]
+        if args.mode:
+            cmd += ["--mode", args.mode]
+    else: # grok
+        cmd = [cli, "-p", full_prompt]
+        if args.dir:
+            cmd += ["--add-dir", args.dir]
+
+    env = os.environ.copy()
+    env["AI_ROUTED"] = "1"
+
+    if args.dry_run:
+        print(f"DRY-RUN DISPATCH: {args.caller or '主入口'} → {target_name} | task={task_ref or '无'} | summary={args.summary or '无'}")
+        print("DRY-RUN ENV: AI_ROUTED=1")
+        print("DRY-RUN CMD:", " ".join(sp.list2cmdline([c]) if " " in c else c for c in cmd))
+        return
+
+    print(f"🚀 已派活：{args.caller or '主入口'} → {target_name} | 任务：{task_ref or '临时任务'}" + (f" | 分工：{args.summary}" if args.summary else ""), flush=True)
+    proc = sp.Popen(cmd, env=env, cwd=args.dir or None)
+    run_id = f"{int(time.time())}-{proc.pid}"
+    entry = {
+        "id": run_id,
+        "pid": proc.pid,
+        "caller": args.caller or "主入口",
+        "target": target,
+        "targetName": target_name,
+        "task": task_ref or "",
+        "summary": args.summary or "",
+        "workdir": args.dir or os.getcwd(),
+        "startedAt": time.time(),
+        "endedAt": None,
+        "status": "running",
+        "exitCode": None,
+    }
+    runs = load_runs()
+    runs.append(entry)
+    save_runs(runs)
+
+    rc = proc.wait()
+    runs = load_runs()
+    for r in runs:
+        if r.get("id") == run_id:
+            r["status"] = "done" if rc == 0 else "failed"
+            r["exitCode"] = rc
+            r["endedAt"] = time.time()
+            break
+    save_runs(runs)
+    print(f"{'✅' if rc == 0 else '❌'} {target_name} 执行结束（exit={rc}，耗时 {int(time.time() - entry['startedAt'])}s）", flush=True)
+    raise SystemExit(rc)
+
+def main():
+    p = argparse.ArgumentParser(prog="ai-route", description="Dynamic quota-aware cross-AI router")
+    sub = p.add_subparsers(dest="cmd", required=True)
+
+    ps = sub.add_parser("status", help="Show live quota health and ranking")
+    ps.add_argument("--refresh", action="store_true", help="Force live CLI query")
+    ps.add_argument("--json", action="store_true")
+    ps.set_defaults(func=cmd_status)
+
+    pg = sub.add_parser("suggest", help="Generate confirmation card for a task")
+    pg.add_argument("task", help="Short task description")
+    pg.add_argument("--current", default="", help="Current AI handling the conversation (codex/antigravity/grok)")
+    pg.add_argument("--large", action="store_true", help="Mark as large/long task (always show confirmation card)")
+    pg.add_argument("--refresh", action="store_true")
+    pg.add_argument("--json", action="store_true")
+    pg.set_defaults(func=cmd_suggest)
+
+    pd = sub.add_parser("dispatch", help="Dispatch a single-hop task to target CLI with AI_ROUTED=1")
+    pd.add_argument("target", help="Target AI: codex / antigravity / grok")
+    pd.add_argument("--caller", default="", help="Name of calling AI (e.g. Antigravity / Codex / BlueG)")
+    pd.add_argument("--summary", default="", help="1-line description of what this Agent owns")
+    pd.add_argument("--task", default="", help="Task file relative to ~/ai-hq or absolute path")
+    pd.add_argument("--dir", default="", help="Working directory for the target CLI")
+    pd.add_argument("--mode", default="accept-edits", help="Antigravity mode (default: accept-edits)")
+    pd.add_argument("--prompt", default="", help="Additional task instructions")
+    pd.add_argument("--dry-run", action="store_true", help="Print command without executing")
+    pd.set_defaults(func=cmd_dispatch)
+
+    pr = sub.add_parser("runs", help="Show active and recent cross-Agent dispatch records")
+    pr.add_argument("--running", action="store_true", help="Only show currently running dispatches")
+    pr.add_argument("--json", action="store_true")
+    pr.set_defaults(func=cmd_runs)
+
+    args = p.parse_args()
+    args.func(args)
+
+if __name__ == "__main__":
+    main()
