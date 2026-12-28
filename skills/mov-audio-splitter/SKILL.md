@@ -33,6 +33,21 @@ Once the recording stops, hand the file (or folder) to your AI agent and this sk
   - **Accidental short replays, false starts, or scrubber-seek artifacts** (must be skipped cleanly).
 - **Accurate Naming & Complete Tags**: Identify exact track titles, version/edition suffixes (e.g., `<Gv>`, `<TFSv>`, `Remix`, `Live`), and artists. Sanitize filesystem-unsafe characters (`/`, `:`, `<`, `>`), and embed complete `title`, `artist`, `album`, and `track` tags.
 
+## Reusable CLI Helper (`scripts/split_mov_audio.py`)
+
+Run directly to automate detection, preview sampling, and lossless metadata export:
+
+```bash
+# 1. Detect candidate silence boundaries (-45dB / 1.5s) and flag short (<60s) segments
+python3 scripts/split_mov_audio.py detect ~/Movies/session.mov --out segs.json
+
+# 2. Extract 30s lossless preview clips per segment for audition & song identification
+python3 scripts/split_mov_audio.py sample ~/Movies/session.mov --segments segs.json --out ./samples
+
+# 3. Losslessly split confirmed tracks (.m4a stream-copy) with 0.25s lead-in / 0.7s tail & full tags
+python3 scripts/split_mov_audio.py split ~/Movies/session.mov --tracks tracks.json --out ./OST_Audio
+```
+
 ## Standard Workflow
 
 1. **Locate the Source Recording**
